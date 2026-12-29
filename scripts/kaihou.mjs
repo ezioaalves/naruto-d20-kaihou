@@ -6,7 +6,6 @@ import {
   registerOccupationAutoRevert,
 } from "./grants/occupation-apply.mjs";
 import { registerQuestionFeatEffects } from "./grants/question-effects.mjs";
-import { registerStatusEffects } from "./setup/status-effects.mjs";
 import { registerKaihouCharacterSheet } from "./sheets/kaihou-character-sheet.mjs";
 import {
   disconnectDirectoryPortraits,
@@ -50,7 +49,6 @@ function connectSocket() {
   socketRegistered = true;
 }
 
-registerStatusEffects();
 Hooks.on("renderActorDirectory", renderActorDirectoryPortraits);
 Hooks.on("closeActorDirectory", disconnectDirectoryPortraits);
 Hooks.on("updateActor", refreshActorDirectoryPortrait);

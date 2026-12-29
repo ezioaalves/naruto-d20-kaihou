@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v2.1.29 — 2026-12-29
+
+- Restore the original Pathfinder and Naruto d20 condition icons on character sheets and token HUDs.
+
 ## v2.1.28 — 2026-12-29
 
 - Update the Databook, downtime, grants and portrait integration for Foundry 14.371, PF1 12.1 and Naruto D20 3.2.3.
