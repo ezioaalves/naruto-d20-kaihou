@@ -36,8 +36,12 @@ export async function runTechniqueAttempt({ submission, api, resolveItem }) {
   const { mode, itemUuid } = submission?.payload ?? {};
   const item = await resolveItem(itemUuid);
   if (!item) return { ok: false, reason: "item-missing" };
+  if (submission.actorUuid && (item.actor?.uuid !== submission.actorUuid || item.type !== api.TECHNIQUE_ITEM_TYPE)) {
+    return { ok: false, reason: "invalid-technique" };
+  }
   const fn = mode === "master-owned" ? api.attemptMasterTechnique : api.attemptLearnTechnique;
   if (typeof fn !== "function") return { ok: false, reason: "api-unavailable" };
   const result = await fn.call(api, item);
+  if (result == null) return { ok: false, reason: "no-roll" };
   return { ok: true, mode, chatMessageId: result?.message?.id ?? result?.messageId ?? null };
 }

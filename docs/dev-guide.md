@@ -4,7 +4,7 @@
 
 ```
 naruto-d20-kaihou/
-├── module.json           — Foundry manifest; declares dep on naruto-d20 ≥ 1.0.8
+├── module.json           — Foundry manifest; declares dep on naruto-d20 ≥ 3.2.3
 ├── scripts/
 │   ├── kaihou.mjs        — Single entry point registered in module.json
 │   ├── apps/wizard/      — 20 Questions wizard (ApplicationV2)
@@ -18,18 +18,17 @@ naruto-d20-kaihou/
 │   │   └── heritage-table.mjs            — Q18 heritage roll table + modifier extraction
 │   ├── grants/
 │   │   ├── item-grants.mjs               — findCompendiumItemByName, buildEmbeddedGrantData
-│   │   ├── school-apply.mjs              — Auto-apply school class skills on item create
+│   │   ├── school-apply.mjs              — Auto-apply school grants on item create
 │   │   └── occupation-apply.mjs          — Auto-apply occupation grants on item create
 │   └── theme/
 │       └── main.mjs      — Zen scroll theme; gates everything under body.naruto-zen
 ├── templates/apps/tqw-v2/   — Handlebars partials for the wizard UI
 ├── packs/_source/            — Compendium JSON (source of truth; LevelDB built from these)
 │   ├── questions/            — 20Q grant feats (Code Adherent, Parental Influence, etc.)
-│   ├── classes-basic/        — 6 base class JSONs (generated from vault YAML)
 │   ├── villages/             — Village trait items
 │   ├── schools/              — School feat items
 │   └── occupations/          — Occupation feat items
-├── generators/               — Python generators (classes from vault YAML)
+├── generators/               — Python generators for the four identity packs
 ├── tests/wizard/             — Vitest unit tests
 └── docs/                     — This guide and design specs
 ```
@@ -52,16 +51,14 @@ finishWizard(actor, state)          [finish-orchestrator.mjs]
   │      returns { updates, creates, deletes }
   │
   ├─ mergePlans()                   — merge all per-field plans into one
+  ├─ confirm removals before writing any data
+  ├─ persist narratives and migrate legacy biography region
   ├─ actor.update(updates)
   ├─ actor.createEmbeddedDocuments("Item", creates)
   ├─ actor.deleteEmbeddedDocuments("Item", deletes)
   │
   ├─ buildQ17Grant(actor)           — unconditional Parental Influence grant
-  ├─ actor.createEmbeddedDocuments("Item", [parentalInfluence])  (if not already present)
-  │
-  └─ renderBiography(state, opts)   [biography-renderer.mjs]
-       spliceBiography(bio, html)
-       actor.update({ biography: newBio })
+  └─ actor.createEmbeddedDocuments("Item", [parentalInfluence])  (if missing)
 ```
 
 ## Wizard Marker Pattern
@@ -123,20 +120,10 @@ Scenario: Q21 "What weapon do you carry?" grants a starting weapon from a drag-d
 
 ## Recipe: Add a Pack Item
 
-1. Determine the deterministic UUID: `python3 -c "import hashlib; print(hashlib.md5(b'my-item-slug').hexdigest()[:16])"`
-2. Create `packs/_source/<pack-name>/My_Item_<uuid>.json`:
-   ```json
-   {
-     "_id": "<uuid>",
-     "_key": "!items!<uuid>",
-     "name": "My Item",
-     "type": "feat",
-     "img": "icons/svg/book.svg",
-     "system": { "subType": "trait", "description": {"value": "..."} },
-     "flags": {}
-   }
-   ```
-3. Compile the pack: `npm run packs:compile` (runs `fvtt package workon` + `fvtt package pack`).
+1. Update the vault source and add a failing generator test.
+2. Generate into a staging folder. Verify the inventory and deterministic item IDs against
+   `packs/_source`. Check for missing inputs before replacing any existing content.
+3. Run `npm run validate:compendia` and compile in a disposable checkout.
 
 ## Recipe: Change a Wizard Question's Browse Target
 
@@ -165,50 +152,56 @@ them.
 | Hook | Module use |
 |------|-----------|
 | `init` | Register Handlebars helpers; preload wizard partials |
-| `ready` | Expose `game["naruto-d20-kaihou"].TwentyQuestionsWizard`; register school/occupation auto-apply + question-effects hooks |
-| `renderActorSheet` | Inject the two-column 20Q biography section (character + NPC sheets) |
-| `createItem` | `school-apply.mjs` — auto-apply class skills from school feats |
+| `ready` | Expose `game["naruto-d20-kaihou"].TwentyQuestionsWizard`; register grant hooks and downtime |
+| `renderActorSheetPF` | Inject the two-column 20Q biography section (character + NPC sheets) |
+| `createItem` | `school-apply.mjs` — apply feats and techniques from schools |
 | `createItem` | `occupation-apply.mjs` — auto-apply occupation grants |
 | `createItem` | `question-effects.mjs` — apply question-feat dictionary payloads |
 | `deleteItem` | `occupation-apply.mjs` — auto-revert occupation grants |
 | `deleteItem` | `question-effects.mjs` — revert question-feat dictionary payloads |
 
-## PF1e API Gotchas
+## PF1 12 conventions
 
-- **Class skills live on items, not on `actor.system.classSkills`**. PF1e aggregates from class/feat/race items. To grant a class skill, create a feat item with `system.classSkills: { skillKey: true }`.
-- **`system.skills.X.rank` is a user-editable field** tracked by PF1e's sheet. Don't write to it from wizard code unless you intend a permanent rank assignment. Prefer `bonusSkillRank` (via a feat item) for bonus-rank grants.
-- **`fromUuid()` requires the compendium to be open** (loaded in `game.packs`). The `naruto-d20-kaihou.questions` pack is always loaded on `ready` because it's declared in `module.json` `packs`.
-- **ApplicationV2 `render(true)`** opens the app; calling it again re-renders if already open. The wizard uses `_renderLock` to prevent re-entrant calls from double-clicks.
-- **Handlebars partials must be pre-registered**. The wizard calls `loadTemplates(WIZARD_PARTIALS)` in the `init` hook because `HandlebarsApplicationMixin` resolves partials by path at render time.
+See the [cross-module contract](cross-module-contract.md). In serialized pack sources,
+`system.classSkills` is a list such as `["perception", "knowledge.history"]` and
+`system.changes` is an object keyed by each change's `_id`. Preserve the original skill choice
+flags and normalize their IDs at the PF1 boundary.
 
-## Build, Test, Release
+## Build and test
 
-**No JS build step** — Foundry loads ESM directly. Reload Foundry (F5) to pick up changes.
+Foundry loads ESM directly. Use Node 22+, Python with pytest and PyYAML, and `npm ci`.
 
-**SCSS** — the theme layer uses Dart Sass with `@use`/`map.get`. Compile:
-```bash
-npm run build:scss   # one-shot
-npm run watch:scss   # watch mode
+```sh
+npm run build:css
+npm run watch:css
+npm run test:js:watch
+npm run validate:manifest
+npm run validate:compendia
+npm run lint
+npm test
 ```
 
-**Tests** — Vitest, Node environment:
-```bash
-npm test             # all tests
-npm test -- --watch  # watch mode
-npm test tests/wizard/state.test.mjs  # single file
+Use `npm run pack:all` in a disposable checkout. It removes existing compiled packs.
+Follow [RELEASE.md](../RELEASE.md) for packaging after testing on both fresh and migrated actors.
+
+### Offline sheet regression check
+
+Build the CSS first. The optional browser suite needs Playwright with Chromium installed and
+three unpacked directories. Use the Foundry v14 application root containing `client/`, `public/`
+and `node_modules/`, PF1 12.1 with `pf1.mjs.map`, and Naruto D20 3.2.3. If Playwright is installed
+outside this repository, point `NODE_PATH` at its parent `node_modules` directory.
+
+```sh
+node tools/check-sheet.mjs /path/to/foundry /path/to/pf1 /path/to/naruto-d20
 ```
 
-**Compile packs** (after editing `packs/_source/**/*.json`):
-```bash
-npm run packs:compile
-```
+Chromium loads local templates and styles against fictional actors without connecting to a world.
+The suite varies sheet size, permissions, language and theme, checks filter and edit state across
+redraws, and exercises PF1 action handlers with instrumented stand-ins for documents. Timings cover
+template redraws and tab layout only.
 
-**Release** — bump `module.json` + `package.json` + `CHANGELOG.md`, commit, tag `vX.Y.Z`, push tag. GitHub Actions builds the release zip and publishes it.
-
-## Vault Integration
-
-The Kaihou vault (`/home/ezioaalves/Documents/Kaihou (Naruto D20)/`) is the source of truth for gameplay rules. The module encodes only the mechanical hooks Foundry needs.
-
-- **Classes** — generated from vault YAMLs: `generators/generate-classes.py`
-- **Specs** — design specs live at `vault/docs/superpowers/specs/`
-- **Operational tickets** — `vault/Campaign Management/operational/tickets/`
+Before release, repeat the checks in an isolated licensed v14 world with fresh and migrated actors.
+Verify rolls and resource consumption, saved edits after reopening, GM preview and player access,
+portrait changes in chat and the directory, the wizard, occupation dialogs and downtime windows.
+Measure opening, editing, technique execution and redraw times with the same actors on all three
+sheet configurations.

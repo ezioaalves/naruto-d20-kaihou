@@ -12,10 +12,10 @@
       "Village",
       "20 Perguntas Q1"
     ],
-    "classSkills": {
-      "ath": true
-    },
-    "changes": []
+    "classSkills": [
+      "athletics"
+    ],
+    "changes": {}
   },
   "img": "modules/naruto-d20-kaihou/assets/theme/icons/villages/mantis.svg"
 }

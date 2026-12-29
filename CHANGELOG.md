@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v2.1.28 — 2026-12-29
+
+- Update the Databook, downtime, grants and portrait integration for Foundry 14.371, PF1 12.1 and Naruto D20 3.2.3.
+
 ## v2.1.25 — 2026-11-26
 
 ### Fixed
@@ -370,3 +374,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   talent-tree class features.
 
 [1.0.0]: https://github.com/ezioaalves/naruto-d20-kaihou/releases/tag/v1.0.0
+## v2.1.26 — 2026-12-09
+
+### Added
+- Added Goat / Ram, War Heroes, Armadillo / Pangolin, and Shadowlands portrait frames.
+- Added the Spider Pact portrait frame and portrait picker entry.

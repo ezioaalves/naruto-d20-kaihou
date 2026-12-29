@@ -12,16 +12,16 @@
       "Occupation",
       "Community Compendium"
     ],
-    "classSkills": {},
-    "changes": [
-      {
+    "classSkills": [],
+    "changes": {
+      "0b90ba58": {
         "_id": "0b90ba58",
         "formula": "1",
         "target": "bonusFeats",
         "operator": "add",
         "priority": 0
       }
-    ],
+    },
     "links": {
       "supplements": []
     }
@@ -45,17 +45,17 @@
           {
             "label": "Hide",
             "slug": "stealth",
-            "key": "ste"
+            "key": "stealth"
           },
           {
             "label": "Intimidate",
             "slug": "intimidate",
-            "key": "int"
+            "key": "intimidate"
           },
           {
             "label": "Knowledge (Ninja lore)",
             "slug": "knowledge-ninja-lore",
-            "key": "lor"
+            "key": "lore"
           },
           {
             "label": "Ninjutsu",
@@ -65,7 +65,7 @@
           {
             "label": "Survival",
             "slug": "survival",
-            "key": "sur"
+            "key": "survival"
           },
           {
             "label": "Taijutsu",

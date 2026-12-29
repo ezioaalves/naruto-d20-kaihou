@@ -26,15 +26,6 @@ export function buildEmbeddedGrantData(doc, flagPath, flagData) {
   return itemData;
 }
 
-export function linkRowFromDocument(doc) {
-  return {
-    _id: foundry.utils.randomID(8),
-    uuid: doc.uuid,
-    name: doc.name,
-    img: doc.img ?? "",
-  };
-}
-
 export function normalizeItemName(value) {
   return String(value ?? "")
     .normalize("NFD")
@@ -62,4 +53,16 @@ function findBestIndexMatch(index, targetName, type) {
       return candidate && target.includes(candidate);
     })
   );
+}
+
+// Foundry does not await createItem/deleteItem listeners. Queue read-modify-write
+// operations per actor to avoid losing one of two grants from the same batch.
+const writes = new WeakMap();
+export function queueActorWrite(actor, write) {
+  const previous = writes.get(actor) ?? Promise.resolve();
+  const pending = previous.then(write, write);
+  writes.set(actor, pending);
+  return pending.finally(() => {
+    if (writes.get(actor) === pending) writes.delete(actor);
+  });
 }

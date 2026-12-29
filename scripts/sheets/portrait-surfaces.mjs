@@ -5,21 +5,41 @@ function compactPortrait(actor, villageItem) {
   return renderPortrait(actor.img, actorPortraitView(actor, villageItem), { compact: true, editable: false });
 }
 
-export function renderActorDirectoryPortraits(directory, html) {
-  const root = html?.[0] ?? html;
-  for (const entry of root.querySelectorAll(".directory-item.entry[data-entry-id]")) {
-    const actor = directory.collection.get(entry.dataset.entryId);
-    if (!actor?.visible || entry.querySelector(":scope > .db-directory-portrait")) continue;
+// Directory redraws can be frequent during skill migrations. Leave offscreen
+// entries on Foundry's lazy thumbnails until their framed portraits are needed.
+const directoryObservers = new WeakMap();
 
-    // Keep Foundry's original thumbnail as the source for its drag preview.
-    entry.querySelector(":scope > .entry-name")?.insertAdjacentHTML(
-      "beforebegin", `<div class="db-directory-portrait">${compactPortrait(actor)}</div>`,
-    );
+export function renderActorDirectoryPortraits(directory, root) {
+  directoryObservers.get(directory)?.disconnect();
+  const observer = new IntersectionObserver(entries => {
+    for (const { target: entry, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(entry);
+      if (!entry.isConnected || entry.querySelector(":scope > .db-directory-portrait")) continue;
+      const actor = directory.collection.get(entry.dataset.entryId);
+      if (!actor?.visible) continue;
+
+      // Foundry still needs its thumbnail for the drag preview.
+      entry.querySelector(":scope > .entry-name")?.insertAdjacentHTML(
+        "beforebegin", `<div class="db-directory-portrait">${compactPortrait(actor)}</div>`,
+      );
+    }
+  });
+  directoryObservers.set(directory, observer);
+  for (const entry of root.querySelectorAll(".directory-item.entry[data-entry-id]")) {
+    observer.observe(entry);
   }
 }
 
+export function disconnectDirectoryPortraits(directory) {
+  directoryObservers.get(directory)?.disconnect();
+  directoryObservers.delete(directory);
+}
+
 export function refreshActorDirectoryPortrait(actor, changes) {
-  if (actor.isToken || actor.pack || !actor.visible || !("flags" in changes || "img" in changes)) return;
+  const flags = changes.flags?.["naruto-d20-kaihou"];
+  if (!("img" in changes || (flags && ("portrait" in flags || "-=portrait" in flags)))) return;
+  if (actor.isToken || actor.pack || !actor.visible) return;
 
   const selector = `.directory-item.entry.actor[data-entry-id="${CSS.escape(actor.id)}"] > .db-directory-portrait`;
   const slots = document.querySelectorAll(selector);

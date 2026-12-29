@@ -6,37 +6,45 @@
 
 Módulo de conteúdo dedicado à campanha **Kaihou — Silk, Steel and Seal** (Naruto D20 em PF1e).
 
-Este módulo é uma extensão privada do módulo público [`ezioaalves/naruto-d20`](https://github.com/ezioaalves/naruto-d20). Ele adiciona o conteúdo de identidade específico da campanha Kaihou: as 6 classes base (Strong, Fast, Tough, Smart, Dedicated, Charismatic Ninja). Conteúdo futuro: raças por vila, flaws, escolas, ocupações, bloodlines, classes avançadas (ver roadmap D2.2–D2.8).
+A versão em desenvolvimento requer **Foundry 14.371**, **PF1 12.1**, **Naruto D20 3.2.3**
+e **socketlib**. Use Calendaria para os períodos de atividade. O módulo inclui o Bingo-book,
+o assistente de 20 Perguntas, origens, escolas e ocupações da campanha.
 
-**Requer:** Foundry VTT v11+ (testado em v13), sistema `pf1` ≥ 11.11, módulo `naruto-d20` ≥ 1.0.8.
+Faça uma cópia do mundo antes de migrar. Após a migração, reative as dependências e o Kaihou.
+Para continuar no Foundry 13, mantenha a última versão compatível e o mundo original.
 
-### Instalação (repositório privado)
-
-O módulo é privado. Para instalar pelo manifest URL no Foundry, use um token GitHub (PAT) na URL:
-
-```
-https://<GITHUB_PAT>@github.com/ezioaalves/naruto-d20-kaihou/releases/latest/download/module.json
-```
-
-Alternativa: baixe o ZIP da release manualmente e instale via "Install Module from File" (se sua versão do Foundry permitir).
+Na ficha Kaihou, use **Visão geral** para gerenciar classes e **Biografia** para iniciar as
+20 Perguntas. Em modo de edição, a Visão geral permite exibir a aba de magias se houver um
+perfil. No **Bingo-book**, o mestre escolhe quais seções aparecem na visão limitada.
+Clique com o botão direito no retrato para ajustar a moldura e o recorte como mestre.
 
 ## English
 
-Dedicated content module for the **Kaihou — Silk, Steel and Seal** campaign (Naruto D20 in PF1e).
+The development version targets **Foundry 14.371**, **PF1 12.1**,
+[**Naruto D20 3.2.3**](https://github.com/joel-fmjr/naruto-d20) and **socketlib**.
+Install Calendaria for downtime block scheduling. Kaihou adds the Bingo-book sheet, 20 Questions
+wizard, downtime, village origins, schools and homebrew occupations.
 
-This module is a private extension of the public [`ezioaalves/naruto-d20`](https://github.com/ezioaalves/naruto-d20) module. It adds Kaihou-specific identity content: the 6 base classes (Strong, Fast, Tough, Smart, Dedicated, Charismatic Ninja). Future content: village races, flaws, schools, occupations, bloodlines, advanced classes (see D2.2–D2.8 roadmap).
+Back up the world first. After the core migration, re-enable dependencies and allow their GM
+migrations to finish before testing Kaihou. Choose the Kaihou Bingo-book on a character or NPC
+and open Biography to start the wizard. Keep the previous release and original data for v13.
 
-**Requires:** Foundry VTT v11+ (verified on v13), `pf1` system ≥ 11.11, `naruto-d20` module ≥ 1.0.8.
+### Using the sheet
 
-### Install (private repo)
+- Click current HP, chakra or reserve to enter a value or a relative adjustment such as `-3`.
+  Right-click a quick action to open its item. Overflow actions and tabs appear under **More**.
+- In **Edit** mode, open **Overview** for class management and the per-actor Spells toggle.
+  Spells requires an existing PF1 profile. Hiding the tab preserves profiles and spells.
+- Open **Chakra** for training, mastery details, affinities and learn checks. **Combat** lists
+  techniques Naruto permits the character to use. The actor's **Has Chakra** setting controls both.
+- Open **Bingo-book** for physical details, mission counts, party observations and personal notes.
+  **Notes** keeps the PF1 editor. The GM can right-click the portrait to set the frame and crop.
+- Limited viewers see the portrait, name, alias, rank, village and public profile. In **Edit** mode
+  the GM can reveal additional sections in **Bingo-book** and preview them from the window menu.
+  These controls govern the rendered sheet. Foundry document permissions still govern data access.
 
-The module is private. To install via Foundry manifest URL, use a GitHub PAT in the URL:
-
-```
-https://<GITHUB_PAT>@github.com/ezioaalves/naruto-d20-kaihou/releases/latest/download/module.json
-```
-
-Alternative: download the release ZIP manually and install via "Install Module from File".
+[Open the interactive design study](docs/design/mockups/06-v14-bingo-book.html) in a local browser
+to try the sample views without a running world.
 
 ## Bundled Zen Scroll Theme
 
@@ -54,30 +62,9 @@ If you had the standalone `naruto-d20-zen-theme` module installed alongside Kaih
 
 If you leave both modules enabled, Kaihou v2.0.0 fires a persistent warning notification on world load nudging you to disable the standalone theme. Duplicate styling is otherwise harmless (CSS just applies twice with identical effect).
 
-### Development
+## Development
 
-```bash
-git clone https://github.com/ezioaalves/naruto-d20-kaihou.git
-cd naruto-d20-kaihou
-npm install
-npm run generate-classes   # regenerate packs/_source/classes-basic/ from vault YAML
-npm run validate-output    # JSON schema check
-npm test                   # pytest suite
-npm run lint               # ESLint + Prettier + Stylelint
-npm run pack               # build LevelDB at packs/classes-basic/
-```
-
-The generator reads vault YAML from `$KAIHOU_VAULT_PATH` (defaults to `../Kaihou (Naruto D20)` relative to the script).
-
-See RELEASE.md (Task 18) for the release procedure.
-
-## Building from source
-
-```sh
-npm install                     # install dev dependencies (sass, vitest, eslint, etc.)
-npm run build:css               # compile scss/ → styles/
-npm run watch:css               # watch + recompile on save
-npm test                        # full test suite (pytest + vitest + CSS staleness check)
-```
-
-The compiled CSS in `styles/` is committed to git so end users don't need a build step.
+Run `npm ci`, install pytest and PyYAML, then run `npm test` and `npm run lint`.
+Use `npm run build:css` after SCSS changes. Run `npm run build` in an isolated checkout
+because it replaces the four LevelDB packs. See the [developer guide](docs/dev-guide.md)
+and [module contract](docs/cross-module-contract.md).

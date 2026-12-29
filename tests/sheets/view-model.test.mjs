@@ -3,6 +3,7 @@ import { describe, it, expect } from "vitest";
 import { buildKaihouViewModel, villageCrest, ABILITY_AXES, DISCIPLINE_AXES, MISSION_RANKS } from "../../scripts/sheets/view-model.mjs";
 
 const actor = {
+  getSkillInfo(key) { return this.system.skills[key]; },
   system: {
     abilities: { str: { total: 16 }, dex: { total: 14 }, con: { total: 15 }, int: { total: 13 }, wis: { total: 12 }, cha: { total: 17 } },
     skills: { nin: { rank: 8 }, fui: { rank: 5 }, ckc: { rank: 9 }, tai: { rank: 6 }, gnj: { rank: 7 } },

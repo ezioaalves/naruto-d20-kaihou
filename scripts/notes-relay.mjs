@@ -10,7 +10,7 @@
 //    GM's client (players can't write actor flags they don't own).
 
 const MODULE_ID = "naruto-d20-kaihou";
-const CHANNEL = `module.${MODULE_ID}`;
+let relay;
 const PUBLIC_FLAG = "publicNote";
 
 /** Per-user flag key holding this user's private note for a given actor. */
@@ -35,22 +35,21 @@ export function setPublicNote(actor, text) {
   if (actor.isOwner) {
     return actor.setFlag(MODULE_ID, PUBLIC_FLAG, text ?? "");
   }
-  if (!game.users.activeGM) {
-    ui.notifications?.warn("Party note needs a GM online to be saved.");
-    return undefined;
+  if (!relay || !game.users.activeGM) {
+    ui.notifications?.warn(game.i18n.localize("Kaihou.Sheet.NeedsGM"));
+    return;
   }
-  game.socket.emit(CHANNEL, { action: "setPublicNote", actorId: actor.id, text: text ?? "" });
-  return undefined;
+  return relay.executeAsGM("setPublicNote", actor.id, text ?? "");
 }
 
-/** Register the GM-side socket handler. Only the active GM applies the update. */
-export function registerNotesRelay() {
-  game.socket.on(CHANNEL, async (msg) => {
-    if (msg?.action !== "setPublicNote") return;
-    if (game.user !== game.users.activeGM) return; // exactly one applier
-    const actor = game.actors.get(msg.actorId);
-    if (!actor) return;
-    await actor.setFlag(MODULE_ID, PUBLIC_FLAG, msg.text ?? "");
+export function registerNotesRelay(socket) {
+  relay = socket;
+  socket.register("setPublicNote", async function (actorId, text) {
+    const sender = game.users.get(this.socketdata?.userId);
+    const actor = game.actors.get(actorId);
+    if (!game.user.isGM || !sender || typeof text !== "string") return false;
+    if (!actor?.testUserPermission(sender, "OBSERVER")) return false;
+    await actor.setFlag(MODULE_ID, PUBLIC_FLAG, text);
+    return true;
   });
-  console.log(`${MODULE_ID} | notes relay registered`);
 }

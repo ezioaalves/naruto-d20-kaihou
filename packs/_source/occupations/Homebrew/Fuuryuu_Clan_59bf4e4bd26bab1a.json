@@ -12,16 +12,16 @@
       "Occupation",
       "Homebrew"
     ],
-    "classSkills": {},
-    "changes": [
-      {
+    "classSkills": [],
+    "changes": {
+      "0b90ba58": {
         "_id": "0b90ba58",
         "formula": "1",
         "target": "bonusFeats",
         "operator": "add",
         "priority": 0
       }
-    ],
+    },
     "links": {
       "supplements": []
     }
@@ -45,7 +45,7 @@
           {
             "label": "Jump",
             "slug": "acrobatics",
-            "key": "acr"
+            "key": "acrobatics"
           },
           {
             "label": "Ninjutsu",

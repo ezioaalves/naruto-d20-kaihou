@@ -1,0 +1,14 @@
+<div class="kh-shortcuts">
+  <small>{{localize "PF1.QuickActions"}}</small>
+  <ol>
+    {{#each kaihou.shortcuts}}
+      <li class="item draggable" {{#if @root.play}}data-action="useQuickItem"{{/if}}
+          data-item-id="{{id}}" data-type="{{type}}" data-tooltip aria-label="{{name}}">
+        <img src="{{img}}" alt="" inert>
+        {{#if isCharged}}<span inert>{{#if recharging}}+{{uses}}{{else}}{{uses}}{{#if max}}/{{max}}{{/if}}{{/if}}</span>{{/if}}
+      </li>
+    {{/each}}
+  </ol>
+  <details hidden><summary>{{localize "Kaihou.Sheet.More"}}</summary><ol></ol></details>
+  {{#if editable}}<button type="button" data-action="rest"><i class="fa-solid fa-bed" inert></i>{{localize "PF1.Rest.Verb"}}</button>{{/if}}
+</div>

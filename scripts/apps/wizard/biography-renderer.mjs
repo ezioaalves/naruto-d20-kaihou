@@ -92,7 +92,7 @@ export function parse(html) {
   for (let i = 1; i <= 20; i++) narratives[`q${i}`] = "";
 
   // Extract narrative blocks
-  const narrativeRegex = /<h3 data-q="(\d+)">.*?<\/h3>\s*<p>(.*?)<\/p>/gs;
+  const narrativeRegex = /<h3\b[^>]*data-q="(\d+)"[^>]*>.*?<\/h3>\s*<p>(.*?)<\/p>/gs;
   let match;
   while ((match = narrativeRegex.exec(html)) !== null) {
     const qNum = parseInt(match[1], 10);
@@ -129,7 +129,7 @@ export function strip(currentBiography) {
   const endMarker = "<!-- 20Q:END -->";
   const startIdx = currentBiography.indexOf(startMarker);
   const endIdx = currentBiography.indexOf(endMarker);
-  if (startIdx === -1 || endIdx === -1) return currentBiography;
+  if (startIdx === -1 || endIdx < startIdx) return currentBiography;
   const afterEnd = endIdx + endMarker.length;
   // Swallow an optional newline immediately after the end marker so we don't
   // leave a stray blank line when the region was the only content.

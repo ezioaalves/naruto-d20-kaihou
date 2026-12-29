@@ -12,16 +12,16 @@
       "Occupation",
       "Homebrew"
     ],
-    "classSkills": {},
-    "changes": [
-      {
+    "classSkills": [],
+    "changes": {
+      "0b90ba58": {
         "_id": "0b90ba58",
         "formula": "1",
         "target": "bonusFeats",
         "operator": "add",
         "priority": 0
       }
-    ],
+    },
     "links": {
       "supplements": []
     }
@@ -40,7 +40,7 @@
           {
             "label": "Bluff",
             "slug": "bluff",
-            "key": "blf"
+            "key": "bluff"
           },
           {
             "label": "Chakra Control",
@@ -50,7 +50,7 @@
           {
             "label": "Craft (painting)",
             "slug": "craft-calligraphy",
-            "key": "crf"
+            "key": "craft"
           },
           {
             "label": "Genjutsu",
@@ -60,7 +60,7 @@
           {
             "label": "Knowledge (behavioral science)",
             "slug": "sense-motive",
-            "key": "sen"
+            "key": "senseMotive"
           }
         ],
         "featSelectCount": 1,

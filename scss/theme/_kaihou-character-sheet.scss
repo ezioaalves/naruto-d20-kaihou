@@ -1,20 +1,3 @@
-// scss/theme/_kaihou-character-sheet.scss
-//
-// Bespoke databook character sheet (own-template build). GLOBAL, scoped only by
-// `.kaihou-databook-form` — the class hardcoded on the <form> in our template
-// (templates/actor/kaihou-character-sheet.hbs). This is deliberately INDEPENDENT
-// of the theme's body.naruto-zen / .naruto-zen-target render-hook tagging: the
-// sheet's own structure must lay out correctly whether or not the zen theme is
-// enabled, and the form class is guaranteed present (it's in the template HTML),
-// unlike the runtime-tagged target class.
-//
-// Layout note: PF1e renders the form as `display:flex; flex-flow:column; height:
-// 100%` with `.sheet-navigation{flex:0}` and `.primary-body{flex:1; overflow:
-// hidden}`. We add the databook band as a flex child above the nav and an
-// Identity dossier tab inside primary-body. We deliberately do NOT repaint
-// PF1e's functional tabs (summary/combat/skills/…) — they keep their native
-// look; the databook identity is the band + Identity tab + the red tab strip.
-
 .db-portrait {
   position: relative;
   aspect-ratio: 2 / 3;
@@ -183,928 +166,695 @@
   select, input { width: 100%; }
 }
 
-.kaihou-databook-form {
-  // --- Phase 2 (option B): functional-tab palette re-skin ----------------------
-  // Remap PF1e's OWN custom properties so its existing markup (skills tables,
-  // item lists, section headers, controls) repaints databook with zero per-rule
-  // overrides. These inherit to every PF1e element inside the form; PF1e keeps
-  // all its DOM/layout/mechanics, so this stays resilient across PF1e upgrades.
-  --pf1-sheet-background: var(--k-paper);
-  --pf1-header-background: var(--k-seal);
-  --pf1-header-text: #fff;
-  --pf1-header-shadow: none;
-  --pf1-olive: var(--k-ink); // control glyph colour
-  --pf1-control-color: var(--k-seal);
-  --pf1-tan: var(--k-rule);
-  --pf1-beige: var(--k-rule);
-  --pf1-faint: var(--k-rule-soft);
-  --pf1-item-list-bg: var(--k-stripe-odd);
-  --pf1-item-list-bg-alt: var(--k-stripe-even);
-  --pf1-item-list-hover-bg: var(--k-row-hover);
-  --pf1-color-text-hover: var(--k-seal);
 
-  // Inner summary tables (Hit Points / Speed / Defenses / Hero Statistics /
-  // Classes) are PF1e `.info-box`-derived and read Foundry-CORE vars the block
-  // above never set — which is why they stayed vanilla gold-trimmed parchment.
-  // Repointing these repaints all of them at once, by inheritance, no new
-  // selectors (scoped to the form, so the blast radius is our sheet only).
-  // Fewer colours, more contrast: one two-step hierarchy across every band —
-  // sumi-ink TITLE bars (h3) over crab-slate SUB-LABEL bands (h5), bright text
-  // on both, parchment cells with sumi data. Removes the leftover PF1e grays.
-  --color-border-dark-3: var(--k-ink);       // info-box edge → sumi
-  --pf1-bg-dark-4: var(--k-ink);             // TITLE bars (Hit Points, Chakra Pool) → sumi
-  --pf1-bg-dark-3: var(--k-crab);            // SUB-LABEL bands (CURRENT…) → crab indigo-dusk
-  --color-text-light-highlight: #f7f1e1;     // band text → bright parchment (high contrast)
-  --color-shadow-dark: transparent;          // kill the black header drop-shadow
-  --pf1-bg-dark-0: var(--k-paper-sunken);    // number-input wells
-  --pf1-bg-dark-1: rgba(44, 38, 28, 0.06);
-  --pf1-bg-dark-2: rgba(44, 38, 28, 0.1);
-  --pf1-border-groove: 1px solid var(--k-rule); // flatten gold 3-D groove → flat rule
-
-  // Align the zen theme's sheet tokens to databook. These flip the zen-themed
-  // layer (skill names use --zen-ink; their hover uses --zen-ink-accent; the
-  // section headers use --zen-font-display) purely by custom-property
-  // inheritance — no specificity overrides, no fighting the zen partials.
-  --zen-ink: var(--k-ink); // calmer than zen's terracotta rgb(118,79,64)
-  --zen-ink-mute: var(--k-ink-mute);
-  --zen-ink-accent: var(--k-seal); // hover/active accent
-  --zen-font-display: var(--k-font-util); // section headers → databook sans
-  --zen-font-body: var(--k-font-body); // body/table text → databook serif (was PatrickHand)
-
-  // Washed-parchment base behind PF1e's mostly-translucent panels. The form
-  // fills .window-content and covers it, so the texture must live HERE or it
-  // only peeks through the scrollbar gutter. Washed (66% cream) for legibility.
-  background-color: var(--k-paper);
-  background-image: var(--k-surface-washed);
-  background-size: cover;
-  background-position: center;
-  color: var(--k-ink);
-
-  // --- Type-size STANDARD applied to PF1e's summary tables --------------------
-  // PF1e's column labels (CURRENT/FORTITUDE…) shipped thin + over-tracked + drop-
-  // shadowed and read poorly on the crab-slate bands. Re-set them to the record
-  // standard: SemiSans 600, tighter tracking, no shadow, light-on-slate. Module
-  // CSS loads after pf1.css so these win the specificity tie by source order.
-  // Bands are DARK → text must be LIGHT (set explicitly, never rely on a PF1e
-  // var that may resolve dark). Cells are LIGHT → text stays sumi.
-  // Info-box TITLES (Hit Points / Speed / Chakra Pool …) are compact band
-  // headers, NOT page sections — bold-sans uppercase, not the big serif. The
-  // theme's `.tab.summary h3` rule (specificity 0,5,2) otherwise colours these
-  // dark (invisible on the sumi band) and serifs them, so !important on the
-  // three contested properties is the decisive, consistent override (summary
-  // AND chakra tabs alike).
-  .info-box-header > h3 {
-    display: flex;            // vertically centre the title (was sitting high)
-    align-items: center;
-    justify-content: center;
-    gap: 0.3em;
-    font-family: var(--k-font-body) !important;
-    font-size: var(--k-type-body) !important;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    color: var(--k-on-dark) !important;
-    text-shadow: none;
-  }
-  .info-box > h5 {
-    font-family: var(--k-font-body);
-    font-size: var(--k-type-label);
-    font-weight: var(--k-weight-label);
-    letter-spacing: var(--k-track-label);
-    text-transform: uppercase;
-    color: var(--k-on-dark);
-    text-shadow: none;
-  }
-  .info-box .value {
-    font-family: var(--k-font-body);
-    font-size: var(--k-type-numeric);
-    font-weight: var(--k-weight-value);
-    font-variant-numeric: tabular-nums;
-    color: var(--k-ink);
-  }
-
-  // --- Header band: a databook registry card — portrait · identity · stats ----
-  .db-band {
-    flex: 0 0 auto;
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) minmax(280px, auto);
-    align-items: center;
-    gap: var(--k-space-4);
-  }
-  .db-band__portrait { position: relative; flex: 0 0 auto; }
-  .db-band__id { min-width: 0; }
-  .db-band__name {
-    line-height: 1.04;
-    max-width: 100%;
-    overflow-wrap: anywhere;
-    word-break: normal;
-  }
-  .db-band__badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: var(--k-space-2); }
-  .db-natures { display: flex; gap: 8px; align-items: center; margin-top: var(--k-space-2); }
-  .db-natures__lbl { font: var(--k-text-xs) var(--k-font-util); text-transform: uppercase; letter-spacing: 0.07em; color: var(--k-ink-mute); }
-  .db-natures__void-sep { width: 1px; height: 26px; background: var(--k-rule); margin: 0 2px; }
-
-  // Natures + KKG slot are larger than the base 26px chip for legibility.
-  .db-nat { width: 36px; height: 36px; }
-
-  // Basic natures: vendored nature symbols (assets/theme/icons/natures/).
-  // Unowned natures are faded; owned keep the highlighted .db-nat--on ring.
-  .db-nat--basic {
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: 66% auto;
-  }
-  .db-nat--basic[data-nature="fire"] { background-image: url("../../assets/theme/icons/natures/fire.svg"); }
-  .db-nat--basic[data-nature="water"] { background-image: url("../../assets/theme/icons/natures/water.svg"); }
-  .db-nat--basic[data-nature="wind"] { background-image: url("../../assets/theme/icons/natures/wind.svg"); }
-  .db-nat--basic[data-nature="earth"] { background-image: url("../../assets/theme/icons/natures/earth.svg"); }
-  .db-nat--basic[data-nature="lightning"] { background-image: url("../../assets/questions/elements/lightning.png"); }
-  .db-nat--basic:not(.db-nat--on) { opacity: 0.4; }
-
-  // KKG / void slot: the void mark replaces the dashed double-ring.
-  .db-nat--void {
-    border: none;
-    background-image: url("../../assets/theme/icons/rings/void.svg");
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: 88%;
-  }
-  .db-nat--void.db-nat--locked { opacity: 0.5; }
-
-  // Village crest in the header badge.
-  .db-badge--village { gap: 6px; }
-  .db-badge__crest { width: 22px; height: 22px; object-fit: contain; }
-
-  // _normalizeSummaryTab moves the framed portrait beside the quick-actions dock.
-  .db-dock {
-    flex: 0 0 auto;
-    display: flex;
-    align-items: stretch;
-    width: 100%;
-    border-bottom: 2px solid var(--k-seal);
-    background: var(--k-paper-raised);
-  }
-  .db-dock > .db-band__portrait {
-    flex: 0 0 clamp(96px, 22%, 160px);
-    align-self: center;
-  }
-  .db-dock__main {
-    flex: 1 1 auto;
+.pf1.actor .tab.kh-biography.active {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  grid-template-rows: minmax(0,1fr) var(--kh-answers-row,auto);
+  gap: 12px;
+  overflow: auto;
+  &:has(> .kh-profile) { grid-template-rows: auto minmax(0,1fr) var(--kh-answers-row,auto); }
+  &:has(> .kh-answers[open]) { --kh-answers-row: minmax(0,1fr); }
+  > prose-mirror { min-height: 0; }
+  .kh-answers {
+    overflow: auto;
     min-width: 0;
+    padding: 8px;
+    details { border-bottom: 1px solid #978565; padding: 8px 0; }
+    summary { cursor: pointer; }
+    p { white-space: pre-wrap; overflow-wrap: anywhere; }
   }
+}
 
-  .db-footer {
-    flex: 0 0 auto; // ignored inside the dock; covers the no-JS fallback
-    display: flex;
-    align-items: stretch;
-    background: var(--k-paper-raised);
-  }
-  // The band is a vertical stack: title (name · alias · village) over vitals.
-  .db-footer .db-band {
-    flex: 1 1 auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: var(--k-space-1);
-    min-width: 0;
-    border-bottom: none;
-    border-top: none;
-    padding: var(--k-space-1) var(--k-space-3);
-    // Aged-parchment wash — texture washed with cream so dense data stays legible.
-    background:
-      linear-gradient(rgba(236, 228, 210, 0.8), rgba(236, 228, 210, 0.8)),
-      var(--k-surface-image) center / cover;
-  }
-  .db-band__title {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
-  }
-  .db-footer .db-band__name {
-    font-family: var(--k-font-display);
-    font-size: var(--k-text-xl);
-    font-weight: var(--k-weight-title);
-    line-height: 1.02;
-  }
-  .db-footer .db-band__badges { margin-top: 2px; }
-  // Fallback only (no-JS): if the portrait is never relocated it stays in the
-  // band — keep it from ballooning.
-  .db-footer .db-band__portrait { align-self: flex-start; width: 88px; }
+// Foundry 14 renders main into .window-content itself. The header and the
+// navigation must stay outside each tab's scrolling area, including without Zen.
+.application.pf1.sheet.actor.kaihou-databook-form {
+  --kh-line: 1px solid var(--k-rule);
+  --kh-red: #8d3027;
+  --kh-ink: #30271f;
+  --kh-paper: #f6efdb;
+  --kh-font: var(--k-font-util, system-ui);
+  --kh-display: var(--k-font-display, Georgia);
 
-  // Vitals panel — three gauges stacked over the defense strip.
-  .db-band__vitals {
-    align-self: stretch; // fill the band width so the gauges/strip don't shrink-center
-    display: flex;
-    flex-direction: column;
-    gap: var(--k-space-2);
-    min-width: 0;
-  }
-  .db-vitals__bars {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--k-space-2);
-  }
-
-  // HP / Chakra / Reserve gauges — the loud element. A tinted fill behind the
-  // readout reflects value/max; the value stays inline-editable (db-pip__in).
-  .db-bar {
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: 36px;
-    padding: 3px 8px;
-    background: var(--k-paper-sunken);
-    border: 1px solid var(--k-rule);
-    border-radius: var(--k-radius-md);
-  }
-  .db-bar__fill {
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    transition: width 0.2s ease;
-  }
-  .db-bar--hp .db-bar__fill { background: rgba(178, 58, 46, 0.22); }
-  .db-bar--chakra .db-bar__fill { background: rgba(61, 83, 102, 0.24); }
-  .db-bar--reserve .db-bar__fill { background: rgba(61, 83, 102, 0.12); }
-  .db-bar__label {
-    position: relative;
-    font: var(--k-weight-label) var(--k-text-xs) / 1 var(--k-font-util);
-    text-transform: uppercase;
-    letter-spacing: var(--k-track-label);
-    color: var(--k-ink-mute);
-  }
-  .db-bar__readout {
-    position: relative;
-    display: inline-flex;
-    align-items: baseline;
-    gap: 1px;
-    margin-top: 2px;
-    font-family: var(--k-font-display);
-    font-size: var(--k-text-lg);
-    font-weight: 700;
-    line-height: 1.05;
-    color: var(--k-ink);
-    font-variant-numeric: tabular-nums;
-  }
-  .db-bar__in {
-    width: 2.2em;
-    text-align: right;
-    border: none;
-    background: transparent;
-    font: inherit;
-    color: var(--k-ink);
-    padding: 0;
-  }
-  .db-bar__in:focus { outline: 1px solid var(--k-seal); background: var(--k-paper-stamp); border-radius: 2px; }
-  .db-bar__max { font-size: var(--k-text-sm); font-weight: 400; color: var(--k-ink-soft); }
-  .db-bar__tap { margin-left: 5px; color: var(--k-seal); cursor: pointer; align-self: center; font-size: var(--k-text-sm); }
-  .db-bar__tap:hover { color: var(--k-seal-deep); }
-
-  // Defense strip — six rollable cells, hairline-divided. The whole cell is a
-  // button that fires a native PF1e roll (AC→defenses, Init, saves, Per).
-  .db-vitals__strip {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    background: var(--k-paper-stamp);
-    border: 1px solid var(--k-rule);
-    border-radius: var(--k-radius-md);
-    overflow: hidden;
-  }
-  .db-stat {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 2px 2px;
-    text-align: center;
-    min-width: 0;
-  }
-  .db-stat--roll {
-    appearance: none;
-    background: transparent;
-    border: none;
-    font: inherit;
-    cursor: pointer;
-    transition: background 0.12s ease;
-  }
-  .db-stat--roll:hover { background: var(--k-row-hover); }
-  .db-stat--roll:focus-visible { outline: 2px solid var(--k-seal); outline-offset: -2px; }
-  .db-stat:not(:last-child) { border-right: 1px solid var(--k-rule); }
-  .db-stat__v {
-    font-family: var(--k-font-display);
-    font-size: var(--k-text-base);
-    font-weight: 700;
-    line-height: 1;
-    color: var(--k-ink);
-    font-variant-numeric: tabular-nums;
-  }
-  .db-stat--roll:hover .db-stat__v { color: var(--k-seal); }
-  .db-stat__k {
-    margin-top: 3px;
-    font: var(--k-weight-label) var(--k-text-xs) / 1 var(--k-font-util);
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    color: var(--k-ink-mute);
-  }
-
-  // Rest button — relocated to the end of the quick-actions strip as a small
-  // circular icon FAB (db-rest--fab added by the sheet).
-  .db-rest {
-    align-self: center;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--k-seal);
-    color: #fff;
-    border: none;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .db-rest:hover { background: var(--k-seal-deep); }
-  .db-rest--fab {
-    flex: 0 0 auto;
-    width: 24px;
-    height: 24px;
-    padding: 0;
-    border-radius: 50%;
-    font-size: var(--k-text-xs);
-  }
-  .db-rest--fab i { margin: 0; }
-
-  // --- Databook-red tab strip — equal-width, labels only, no icons -----------
-  // The primary nav is a fixed-height flex child between the warning strip and
-  // the tab body, so moving the header band into the footer cannot collapse it.
-  > .sheet-navigation.tabs[data-group="primary"] {
-    flex: 0 0 28px;
-    min-height: 28px;
-    display: flex;
-    align-items: stretch;
-    background: #e3d7b8;
-    border-bottom: 2px solid var(--k-seal);
-    flex-wrap: nowrap;
-    column-gap: 1px;
-    overflow-x: auto;
-    overflow-y: visible;
-    scrollbar-width: thin;
-  }
-  > .sheet-navigation.tabs[data-group="primary"] .item {
-    flex: 1 1 58px;
-    min-width: 58px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 4px;
-    min-height: 26px;
-  }
-  > .sheet-navigation.tabs[data-group="primary"] .item .db-tab-label {
-    white-space: nowrap;
-    font-family: var(--k-font-util);
-    font-size: 0.66rem;
-    line-height: 1;
-    opacity: 0.7;
-    transition: opacity 0.18s ease;
-  }
-  > .sheet-navigation.tabs[data-group="primary"] .item.active .db-tab-label,
-  > .sheet-navigation.tabs[data-group="primary"] .item:hover .db-tab-label { opacity: 1; }
-  > .sheet-navigation.tabs[data-group="primary"] .item.active { background: var(--k-seal); color: #fff; border-radius: 8px 8px 0 0; }
-
-  // --- Identity dossier tab: the one tab we own and fully style ---
-  .tab.identity {
-    overflow-y: auto;
-    background: var(--k-paper);
-    color: var(--k-ink);
-  }
-
-  .db-frontmatter { padding: var(--k-space-3); display: flex; flex-direction: column; gap: var(--k-space-3); }
-
-  .db-identity-hero {
-    display: grid;
-    grid-template-columns: 25% minmax(0, 1fr);
-    gap: var(--k-space-3);
-    align-items: stretch;
-  }
-  .db-identity-portrait {
-    align-self: start;
-    min-width: 0;
-    width: min(100%, 200px);
-    justify-self: center;
-  }
-  .db-identity-info {
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-  }
-  .db-identity-info textarea,
-  .db-identity-info__read {
-    flex: 1 1 auto;
-    min-height: 120px;
-    width: 100%;
-    resize: vertical;
-    background: #fff7e6;
-    border: 1px solid var(--k-rule);
-    border-radius: var(--k-radius-sm);
-    color: var(--k-ink);
-    font: var(--k-text-sm)/1.35 var(--k-font-body);
-    padding: 6px 8px;
-    white-space: pre-wrap;
-  }
-
-  .db-identity-edit { display: flex; gap: var(--k-space-3); }
-  .db-identity-edit label { flex: 1; font: var(--k-text-xs)/1.4 var(--k-font-util); text-transform: uppercase; letter-spacing: 0.06em; color: var(--k-ink-mute); }
-  .db-identity-edit input { width: 100%; background: #fff7e6; border: 1px solid var(--k-rule); border-radius: var(--k-radius-sm); color: var(--k-ink); padding: 2px 6px; }
-  .db-identity-ro { display: block; font: var(--k-text-sm)/1.4 var(--k-font-body); color: var(--k-ink); padding: 2px 0; }
-
-  // Compact inline input for the Clan field in the Data panel.
-  .db-data__input { width: 18ch; max-width: 60%; background: #fff7e6; border: 1px solid var(--k-rule); border-radius: var(--k-radius-sm); color: var(--k-ink); font: inherit; text-align: right; padding: 1px 4px; }
-
-  // Slug labels beside discipline radar icons.
-  .db-radar__slug { font: 600 8px/1 var(--k-font-util); fill: var(--k-ink-mute); }
-
-  .db-radars { display: grid; grid-template-columns: 1fr 1fr; gap: var(--k-space-3); }
-  .db-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--k-space-3); }
-
-  .db-missions { display: grid; grid-template-rows: repeat(6, minmax(28px, 1fr)); gap: 3px; text-align: center; }
-  .db-mission-row { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; min-height: 28px; background: #e7dcbf; border: 1px solid var(--k-rule); border-radius: var(--k-radius-sm); padding: 2px 6px; }
-  .db-missions b { display: block; font-size: var(--k-text-base); }
-  .db-missions small { font-size: var(--k-text-xs); color: var(--k-ink-mute); }
-  .db-mission { width: 100%; text-align: right; border: none; background: transparent; font-size: var(--k-text-base); color: var(--k-ink); }
-
-  .db-line { min-height: 28px; display: flex; align-items: center; justify-content: space-between; gap: var(--k-space-2); font-size: var(--k-text-xs); padding: 2px 0; border-bottom: 1px dotted var(--k-rule-soft); }
-
-  // Collaborative notes (Identity tab).
-  .db-notes__hint { font-weight: 400; font-size: var(--k-text-xs); color: var(--k-ink-mute); text-transform: none; letter-spacing: 0; }
-  .db-notes textarea {
-    width: 100%;
-    resize: vertical;
-    background: #fff7e6;
-    border: 1px solid var(--k-rule);
-    border-radius: var(--k-radius-sm);
-    color: var(--k-ink);
-    font: var(--k-text-xs)/1.45 var(--k-font-body);
-    padding: 5px 7px;
-  }
-  .db-notes textarea:focus { outline: 1px solid var(--k-seal); }
-
-  .db-biography {
-    flex: 1 1 auto;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--k-space-3);
-    padding: var(--k-space-3);
-  }
-  .db-bio-field { display: flex; gap: var(--k-space-3); align-items: center; padding: 2px 0; }
-  .db-bio-field label { flex: 0 0 9rem; font: var(--k-text-xs)/1.4 var(--k-font-util); text-transform: uppercase; letter-spacing: 0.06em; color: var(--k-ink-mute); }
-  .db-bio-field input {
-    flex: 1;
-    min-width: 0;
-    background: #fff7e6;
-    border: 1px solid var(--k-rule);
-    border-radius: var(--k-radius-sm);
-    color: var(--k-ink);
-    padding: 2px 6px;
-  }
-  .db-bio-field span { flex: 1; min-width: 0; font: var(--k-text-sm)/1.4 var(--k-font-body); color: var(--k-ink); }
-  .db-bio-item {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--k-space-2);
-    padding: 2px 0;
-  }
-  .db-bio-item .item-controls {
-    flex: 0 0 auto;
-    display: inline-flex;
-    gap: 6px;
-  }
-  .db-bio-classes { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; }
-  .db-bio-classes .item-name { flex: 1 1 auto; min-width: 0; }
-  .db-bio-classes .item-name h4 { margin: 0; font: var(--k-text-sm)/1.2 var(--k-font-body); color: var(--k-ink); }
-  .db-bio-classes .class-level { flex: 0 0 52px; text-align: center; font: var(--k-text-xs)/1 var(--k-font-util); color: var(--k-ink-mute); }
-  .db-bio-class-icon { flex: 0 0 28px; width: 28px; height: 28px; object-fit: contain; border-radius: var(--k-radius-sm); border: 1px solid var(--k-rule); }
-  .db-bio-classes-panel .db-panel__header-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: var(--k-space-2);
-    .db-panel__h { margin: 0; }
-    .db-bio-class-add { display: inline-flex; gap: 6px; }
-  }
-  // Let the editor use the remaining Biography-column height instead of
-  // stopping at its minimum height when ProseMirror enters edit mode.
-  .db-bio-notes { min-height: 180px; flex: 1 1 auto; display: flex; flex-direction: column; }
-  .db-bio-notes .editor,
-  .db-bio-notes .editor-content { flex: 1 1 auto; min-height: 140px; }
-  .db-bio-20q { margin-top: var(--k-space-3); }
-
-  // Collapsible toggle for the relocated Summary defense notes. (The Buffs
-  // conditions toggle is a button — styled below; the Chakra Learn toggle is
-  // themed in _naruto-module.scss, scoped under the naruto-zen target.)
-  .tab.summary .defense-notes details > summary {
-    display: block;
-    text-align: left;
-    cursor: pointer;
-    font: 700 var(--k-type-label)/1 var(--k-font-util);
-    text-transform: uppercase;
-    letter-spacing: var(--k-track-label);
-    color: var(--k-ink-mute);
-    padding: var(--k-space-1) 0;
-  }
-
-  .tab.combat {
-    font-family: var(--k-font-body);
-    font-size: var(--k-text-sm);
-  }
-  .tab.combat .item-list-header h3 {
-    font-family: var(--k-font-util);
-    font-size: var(--k-text-base);
-    line-height: 1.1;
-  }
-
-  // Relocated combat content now lives in Summary's defenses column. The
-  // Defenses header row carries the title + Natural Armor AC + Spell Resistance
-  // inline; PF1e's `.tab.summary .attributes{flex-flow:row}` makes the <ul> a
-  // row, and these rules keep each label/input compact so all three fit.
-  .tab.summary ul.attributes > li.generic-defenses {
-    flex: 0 0 auto;
-  }
-  // Each row keeps its label beside its field (flexrow can get flipped to a
-  // column when the <li> is narrow, so pin the direction explicitly).
-  .tab.summary ul.attributes > li.natural-armor,
-  .tab.summary ul.attributes > li.db-sr {
-    flex: 1 1 auto;
-    display: flex;
-    flex-flow: row nowrap;
-    align-items: center;
-    gap: var(--k-space-1);
-    min-width: 0;
-  }
-  .tab.summary ul.attributes > li.natural-armor h3,
-  .tab.summary ul.attributes > li.db-sr h3,
-  .tab.summary .defense-notes h3 {
-    flex: 0 0 auto;
-    white-space: nowrap;
-    font-family: var(--k-font-util);
-    font-size: var(--k-text-base);
-    line-height: 1.1;
-  }
-  .tab.summary ul.attributes > li.natural-armor input,
-  .tab.summary ul.attributes > li.db-sr input {
-    flex: 1 1 4rem;
-    min-width: 2.5rem;
-    font-size: var(--k-text-xs);
-  }
-
-  // Offensive metrics: BAB / CMB / Initiative on the first row, with Melee /
-  // Ranged dropped to a full-width second row beneath them. CSS `order` keeps
-  // Initiative ahead of the melee+ranged wrapper despite DOM order.
-  .tab.summary .db-offensive-row {
-    display: flex;
-    flex-flow: row wrap;
-    gap: 3px;
-    align-items: stretch;
-    margin: 0;
-
-    > .info-box.bab { order: 1; }
-    > .info-box.cmb { order: 2; }
-    > .info-box.initiative { order: 3; }
-    > .info-box.bab,
-    > .info-box.cmb,
-    > .info-box.initiative {
-      flex: 1 1 0;
-      min-width: 0;
-    }
-    > .info-box-joined.generic-attacks {
-      order: 4;
-      flex: 0 0 100%;
-      display: flex;
-      flex-flow: row nowrap;
-      gap: 3px;
-
-      > .info-box {
-        flex: 1 1 0;
-        min-width: 0;
-      }
-    }
-  }
-
-  // Defense notes: when several are expanded at once, cap the block and let it
-  // scroll instead of pushing the footer off-screen.
-  .tab.summary .defense-notes {
-    max-height: 11rem;
-    overflow-y: auto;
-  }
-
-  // All skill rows — same single border-bottom regardless of origin (compendium vs naruto-d20 custom)
-  .tab.skills ul.skills-list li.skill {
-    border-bottom: 1px solid var(--k-rule-soft) !important;
-    border-top: none !important;
-  }
-  .tab.skills .controls.skills,
-  .tab.skills .controls.skills .control,
-  .tab.skills .skill-create {
-    font-family: var(--k-font-util);
-    font-size: var(--k-text-xs);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
-  // ── Meta rail: a quiet ledger COLUMN at the far right of the footer ────────
-  // Holds the Level cell plus naruto-d20's Action Points / Reputation / Wealth
-  // block (#naruto-hero-statistics), relocated here by the renderActorSheetPF
-  // hook. Cells stack vertically, value over label, hairline-divided.
-  .db-meta-rail {
-    flex: 0 0 auto;
-    display: flex;
-    flex-direction: column;
-    width: 56px; // ~1/4 of the previous width; labels are abbreviated to fit
-    border-left: 1px solid var(--k-rule);
-    background: var(--k-paper-raised);
-  }
-  .db-meta__cell {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 2px var(--k-space-1);
-    text-align: center;
-    border-bottom: 1px solid var(--k-rule);
-    min-width: 0;
-  }
-  .db-meta__v {
-    font-family: var(--k-font-display);
-    font-size: var(--k-text-base);
-    font-weight: 700;
-    line-height: 1;
-    color: var(--k-ink);
-    font-variant-numeric: tabular-nums;
-  }
-  .db-meta__k {
-    margin-top: 3px;
-    font: var(--k-weight-label) var(--k-text-xs) / 1.05 var(--k-font-util);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--k-ink-mute);
-  }
-
-  // naruto-d20 appends #naruto-hero-statistics with its own h3 + hr + flexrow
-  // info-box layout. We suppress that chrome and stack its three cells as the
-  // remaining rail rows, value-over-label to match the Level cell. The crab
-  // sub-label band (--pf1-bg-dark-3) is reset to transparent so the labels
-  // read as plain captions, not dark pills.
-  .db-meta-rail #naruto-hero-statistics {
-    flex: 3;
-    display: flex;
-    margin: 0;
-    padding: 0;
-    min-width: 0;
-
-    h3 { display: none; }
-    .naruto-summary-divider { display: none; }
-
-    .naruto-summary-stats {
-      flex: 1;
-      flex-direction: column;
-      gap: 0;
-      width: 100%;
-      margin: 0;
-
-      .info-box {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        background: transparent;
-        border: none;
-        border-bottom: 1px solid var(--k-rule);
-        border-radius: 0;
-        box-shadow: none;
-        padding: 2px var(--k-space-1);
-        text-align: center;
-        min-width: 0;
-
-        &:last-child { border-bottom: none; }
-
-        h5 {
-          order: 2;
-          margin: 3px 0 0;
-          background: transparent; // reset the inherited crab sub-label band
-          font: var(--k-weight-label) var(--k-text-xs) / 1.05 var(--k-font-util);
-          text-transform: uppercase;
-          letter-spacing: 0.04em;
-          color: var(--k-ink-mute);
-          text-shadow: none;
-
-          a { color: inherit; text-decoration: none; }
-          a:hover { color: var(--k-seal); }
-        }
-
-        input.value {
-          order: 1;
-          font-family: var(--k-font-display);
-          font-size: var(--k-text-base);
-          font-weight: 700;
-          line-height: 1;
-          color: var(--k-ink);
-          background: transparent;
-          border: none;
-          text-align: center;
-          padding: 0;
-          width: 100%;
-          min-height: 0;
-          font-variant-numeric: tabular-nums;
-        }
-      }
-    }
-  }
-
-  // ─── Quick Actions strip (dock right column, row 1) ────────────────────────
-  .db-quick-actions-strip {
-    flex: 0 0 auto;
-    display: flex;
-    flex-flow: row wrap;
-    align-items: center;
-    gap: var(--k-space-2);
-    padding: 2px var(--k-space-3);
-    min-height: 32px;
-    border-top: 1px solid var(--k-rule); // divider up to the band above it
-    background: var(--k-paper-raised);
-    overflow: visible;
-
-    > h3 {
-      font-family: var(--k-font-util);
-      font-size: var(--k-text-xs);
-      text-transform: uppercase;
-      letter-spacing: var(--k-track-label);
-      color: var(--k-ink-mute);
-      margin: 0;
-      flex: 0 0 auto;
-    }
-
-    > ol.quick-actions {
-      display: flex;
-      flex-flow: row wrap;
-      gap: var(--k-space-1);
-      margin: 0;
-      padding: 0;
-      list-style: none;
-
-      li {
-        border: 1px solid var(--k-rule);
-        border-radius: var(--k-radius-sm);
-        cursor: pointer;
-
-        &:hover {
-          border-color: var(--k-seal);
-          box-shadow: var(--k-glow);
-        }
-      }
-    }
-  }
-
-  // ─── Typography — kill hardcoded PF1e drop-shadows ─────────────────────────
-  // PF1e hardcodes text-shadow with literal colors on several headers/cells;
-  // the remap block neutralizes --color-shadow-dark + --pf1-header-shadow but
-  // not these which bypass the variable system entirely.
-
-  // Attributes tab: ability-scores link-group heading
-  .tab.settings .ability-scores > .links > div h3 {
-    color: var(--k-ink);
-    text-shadow: none;
-    font-family: var(--k-font-body);
-  }
-
-  // Summary tab: pseudo-table section headers (e.g. "Speed", "Defenses" labels)
-  .tab.summary .pseudo-table .header,
-  .tab.summary .pseudo-table .sub-header {
-    color: var(--k-ink-mute);
-    text-shadow: none;
-  }
-
-  // Generic table th (PF1e uses white text + black shadow on dark bg)
-  table tbody th {
-    text-shadow: none;
-    color: var(--k-ink-mute);
-  }
-
-  // Buffs tab: active condition (PF1e: 0 0 8px red)
-  .tab.buffs .condition.active {
-    text-shadow: none;
-    font-weight: 600;
-  }
-
-  // ─── Combat tab: note fields full-width ────────────────────────────────────
-  // The defense notes were relocated to Summary, where _collapsibleNotes wraps
-  // each .flexrow in a <details> (h3 becomes <summary>). The .flexrow then
-  // holds only <textarea class="context-text">. Stack the row vertically so the
-  // textarea fills the full container width.
-  .tab.summary .defense-notes {
-    // .defense-notes also carries PF1e's `.attributes` class, whose Summary
-    // rule (.tab.summary .attributes{flex-flow:row}) would lay the four note
-    // rows out horizontally. Force the column stack the notes need.
-    flex-flow: column nowrap !important;
-
-    details {
-      width: 100%;
-    }
-
-    .flexrow {
-      flex-flow: column nowrap;
-      width: 100%;
-
-      textarea.context-text {
-        width: 100% !important;
-        min-height: 3rem;
-        resize: vertical;
-        text-align: left;
-        box-sizing: border-box;
-      }
-    }
-  }
-
-  // Biography tab: let its content scroll within the fixed sheet height rather
-  // than overflowing (the tab is the flex child of .primary-body{overflow:hidden}).
-  .tab.biography {
-    overflow-y: auto;
-    min-height: 0;
-  }
-
-  // ─── Buffs tab: compact, collapsible conditions panel ──────────────────────
-  .tab.buffs {
-    // Pin the wrapper to its content height. Without this it flex-grows to a
-    // fixed slot, leaving the toggle on top of empty space when collapsed (the
-    // blank band) instead of shrinking to just the header.
-    .db-conditions {
-      flex: 0 0 auto;
-    }
-    // Button-driven collapse (native <details> was unreliable for this panel).
-    // The collapsed class fully controls the panel's display, so it genuinely
-    // reclaims its space when closed.
-    .db-conditions__toggle {
+  .window-content {
+    container-type: inline-size;
+    grid: "notifications" auto "band" auto "navigation" auto "content" minmax(0, 1fr) / minmax(0, 1fr);
+    gap: 0;
+    > .tab { min-height: 0; min-width: 0; }
+    > .tab:not(.active) { display: none; }
+    > .tab:is(.summary, .combat, .buffs, .identity).active {
       display: block;
-      width: 100%;
-      text-align: left;
-      background: none;
-      border: 0;
-      cursor: pointer;
-      font: 700 var(--k-type-label)/1 var(--k-font-util);
+      overflow: auto;
+      scrollbar-gutter: stable;
+    }
+    > .tab:is(.combat, .buffs, .summary, .chakra, .skills) [hidden],
+    :is(.kh-nav, .kh-shortcuts) [hidden] { display: none !important; }
+  }
+
+  &.limited {
+    .toggle-mode { display: none; }
+    .window-content { display: block; overflow: auto; max-height: 80vh; }
+  }
+
+  :is(.kh-band, .kh-book, .kh-nav, .kh-overview, .kh-ready, .kh-effects, .kh-catalogue, .kh-resistances) {
+    color-scheme: light;
+    color: var(--kh-ink);
+    background: var(--k-paper) var(--k-surface-washed) center/cover;
+    font: 14px/1.3 var(--kh-font);
+    font-variant-numeric: tabular-nums;
+    --color-text-primary: var(--kh-ink);
+    --color-text-secondary: #544331;
+    --color-text-emphatic: var(--kh-ink);
+    --color-text-subtle: #6b533e;
+    --input-text-color: var(--kh-ink);
+    --input-background-color: var(--kh-paper);
+    --input-border-color: #b9a881;
+    --pf1-control-color: var(--kh-ink);
+    --pf1-tan: #674736;
+    --pf1-table-border: var(--k-rule);
+    --pf1-bg-dark-0: #4635240d;
+    --pf1-bg-dark-1: #46352414;
+    --pf1-bg-dark-2: #46352422;
+
+    img { border: 0; }
+    a { color: inherit; }
+    a:hover { color: var(--kh-red); text-shadow: none; }
+    [data-action], summary, [data-discipline], a[class*="shinobi-"] { cursor: pointer; }
+    h3 {
+      font: bold 13px/1.3 var(--kh-font);
+      letter-spacing: .06em;
       text-transform: uppercase;
-      letter-spacing: var(--k-track-label);
-      color: var(--k-ink-mute);
-      padding: var(--k-space-1) 0;
+      color: var(--kh-red);
+      margin: 0 0 6px;
+      text-shadow: none;
+      border-bottom: var(--kh-line);
+      a { float: right; font-size: 12px; }
+    }
+    input:not([type="checkbox"]), select, textarea {
+      color: var(--kh-ink);
+      min-width: 0;
+      border: var(--kh-line);
+      background: #fff9ea;
+      padding: 2px 5px;
+      font: inherit;
+    }
+    button {
+      flex: none;
+      width: auto;
+      min-width: 24px;
+      height: 26px;
+      padding: 0 8px;
+      line-height: normal;
+      background: var(--kh-red);
+      color: #fff9ea;
+      border: none;
+      font: bold 13px var(--kh-font);
+      &:hover { background: #66261f; }
+    }
+  }
 
-      &::before {
-        content: "▾ ";
-        font-size: 0.85em;
-      }
-    }
-    .db-conditions.is-collapsed .db-conditions__toggle::before {
-      content: "▸ ";
-    }
-    .db-conditions.is-collapsed .buffs-conditions {
-      display: none;
-    }
-    .db-conditions:not(.is-collapsed) .buffs-conditions {
+  .window-content > .kh-band {
+    grid-area: band;
+    border-top: 3px solid var(--kh-red);
+    padding: 2px 10px;
+    position: relative;
+    z-index: 5;
+    .kh-heading {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-      gap: 2px;
-      max-height: 180px;
-      overflow-y: auto;
-      margin-top: var(--k-space-1);
+      grid-template-columns: 52px minmax(0, 1fr) 46%;
+      gap: 9px;
+      align-items: center;
+      height: 78px;
     }
+    .db-portrait { width: 52px; }
+    .kh-title { min-width: 0; }
+    .kh-title > :is(strong, em, input) {
+      display: block;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .kh-title > strong { font: bold 22px/1.12 var(--kh-display); }
+    .kh-title input { height: 24px; width: 100%; }
+    .kh-title .kh-badges { overflow: hidden; }
+    .kh-title em { color: var(--kh-red); font-size: 14px; }
+    .kh-badges { flex-wrap: nowrap; gap: 4px; }
+    .kh-badges b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .kh-badges span { white-space: nowrap; }
+  }
 
-    .condition {
-      border-radius: var(--k-radius-sm);
+  .kh-badges, .kh-toolbar, .kh-filters, .kh-rolls, .kh-shortcuts {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    img { width: 21px; height: 21px; object-fit: contain; flex: none; }
+  }
+  .kh-badges {
+    flex-wrap: wrap;
+    font-size: 13px;
+    margin-top: 3px;
+    b, span { border-radius: 2px; padding: 1px 6px; background: var(--k-paper-sunken); }
+    b { color: white; background: var(--kh-red); }
+  }
+  .kh-gauge {
+    display: grid;
+    grid-template-columns: 65px minmax(32px, 1fr) 46px 47px;
+    align-items: center;
+    gap: 4px;
+    height: 24px;
+    b { font-size: 13px; }
+    progress {
+      appearance: none;
+      height: 9px;
+      width: 100%;
+      border: 0;
+      border-radius: 2px;
+      overflow: hidden;
+      &::-webkit-progress-bar { background: #d8ccb0; }
+      &::-webkit-progress-value { background: var(--fill, #a23c30); }
+    }
+    &.kh-chakra { --fill: #236b71; }
+    &.kh-reserve { --fill: #66517d; }
+    .text-box, input {
+      cursor: text;
+      font-weight: bold;
+      background: #fff9eab3;
+      border-radius: 2px;
+      text-align: center;
+      width: 100%;
+      height: 21px;
+      line-height: 21px;
+    }
+  }
+  .kh-rolls {
+    height: 24px;
+    border-block: var(--kh-line);
+    a { flex: 1; text-align: center; white-space: nowrap; font-size: 13px; }
+    b { color: var(--kh-red); font-size: 15px; }
+    a + a { border-left: var(--kh-line); }
+  }
+  .kh-shortcuts {
+    height: 38px;
+    small { font-weight: bold; text-transform: uppercase; letter-spacing: .05em; }
+    ol { list-style: none; display: flex; flex: 1; min-width: 0; gap: 3px; padding: 0; margin: 0; }
+    li.item {
+      display: block;
+      flex: 0 0 31px;
+      width: 31px;
+      height: 31px;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      position: relative;
+      img { width: 100%; height: 100%; border-radius: 3px; }
+      span { position: absolute; bottom: 0; right: 0; background: #211a17e6; color: white; font: bold 11px system-ui; }
+      &:hover { outline: 2px solid var(--kh-red); }
+    }
+    details ol { flex-wrap: wrap; width: min(300px, 60cqw); }
+  }
+  .kh-nav, .kh-shortcuts {
+    details { position: relative; flex: none; }
+    summary { padding: 4px; white-space: nowrap; }
+    details > :is(div, ol) {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      z-index: 6;
+      min-width: 150px;
+      padding: 8px;
+      background: var(--kh-paper);
+      color: var(--kh-ink);
+      box-shadow: 0 7px 20px #25190445;
+      max-height: min(300px, 40vh);
+      overflow: auto;
+    }
+  }
+  .window-content > .kh-nav {
+    grid-area: navigation;
+    position: relative;
+    z-index: 4;
+    color: var(--kh-ink);
+    background: var(--k-paper-sunken);
+    border: 0;
+    border-bottom: 2px solid var(--kh-red);
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 0;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    min-height: 30px;
+    > a.item, details, details a.item {
+      background: transparent;
+      border-radius: 0;
+      color: var(--kh-ink);
+      height: auto;
+      max-height: none;
+      text-shadow: none;
+      flex: 1 0 auto;
+      display: block;
+      text-align: center;
+      white-space: nowrap;
+      margin: 0;
+      border: none;
+      font: bold 13px/1.2 var(--kh-font);
+      padding: 7px 8px;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    details { padding: 0; }
+    details a.item { text-align: left; }
+    a.item.active, a.item:hover { background: var(--kh-red); color: white; text-shadow: none; }
+  }
 
-      a.checkbox {
-        gap: 3px;
-        padding: 2px 3px;
+  .kh-overview, .db-frontmatter {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    padding: 10px;
+    .kh-wide { grid-column: 1 / -1; }
+    article, #naruto-hero-statistics {
+      min-width: 0;
+      border: var(--kh-line);
+      border-radius: 3px;
+      padding: 8px;
+      background: #fff9e980;
+      margin: 0;
+    }
+  }
 
-        > img {
-          width: 20px;
-          height: 20px;
-          flex: 0 0 20px;
-        }
+  .tab.summary .kh-overview {
+    .naruto-summary-divider, .info-box.placeholder { display: none; }
+    .naruto-summary-stats { margin: 0; }
+    .kh-health .speed-details .info-box:not(.land):has(.placeholder) { display: none; }
+    .kh-health .speed-details:not(:has(.fly .value:not(.placeholder))) .maneuverability-details { display: none; }
+    .info-box-joined, .info-box, .info-box-header {
+      height: auto;
+      min-height: 0;
+      border: 0;
+    }
+    .info-box .value { height: 21px; line-height: 21px; min-height: 0; }
+    .info-box-joined, .hd-level .inputs, .naruto-summary-stats {
+      display: flex;
+      gap: 3px;
+      align-items: stretch;
+      flex-wrap: wrap;
+    }
+    .info-box {
+      flex: 1 1 auto;
+      min-width: 42px;
+      padding: 2px;
+      background: var(--k-paper-sunken);
+      text-align: center;
+      color: var(--kh-ink);
+      h5 {
+        background: none;
+        text-shadow: none;
+        font: bold 12px/1.25 var(--kh-font);
+        color: #563d30;
+        white-space: normal;
+        margin: 0;
+      }
+      .value, .text-box { color: inherit; font-size: 16px; }
+      input.value { width: 100%; height: 23px; }
+    }
+    .naruto-summary-stats .info-box { flex: 1 1 26%; }
+    .naruto-action-point-roll { text-decoration: underline; color: var(--kh-red); }
+    .hd-level { display: block; }
+    .hd-level .inputs > .level { flex: 1; }
+    .hd-level .experience { flex: 2; }
+    .experience .value { justify-content: center; flex-wrap: wrap; }
+    .kh-defense :is(.defenses, .ac-cmd, .saves-sr) {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3px;
+    }
+    .kh-defense .saves-sr { grid-template-columns: minmax(0, 3fr) 1fr; }
+    .saves-sr .sr { min-width: 0; }
+    .kh-defense .info-box h5 { overflow-wrap: anywhere; }
+    .kh-health .health-details h3, .kh-health .speed-details h3 {
+      background: transparent;
+      border: none;
+      border-bottom: var(--kh-line);
+    }
+    .kh-health .speed-details { margin-top: 6px; }
+    .speed-details .info-box { flex: 1 1 25%; }
+    .classes-body, .classes-body .item-groups-list { display: block; overflow: visible; height: auto; }
+    .classes-body .item-list { margin: 0; padding: 0; }
+    .classes-body .item-name { min-width: 75px; flex: 1 1 75px; }
+    .classes-body :is(.item, .item-list-header) { flex-wrap: wrap; height: auto; min-height: 30px; }
+    .classes-body :is(.item-name, h4) { white-space: normal; overflow-wrap: anywhere; color: var(--kh-ink); }
+    .classes-body .level-up { font-size: 12px; }
+    .classes-body .item-subtype { display: none; }
+    .classes-body .item-feat-level { flex: 0 0 38px; }
+    .classes-body .item-list-header { background: var(--k-paper-sunken); color: var(--kh-ink); }
+    .classes-body .item-controls { flex-basis: 58px; }
+    .kh-configuration { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: center; }
+    .kh-configuration .race { gap: 4px; }
+  }
 
-        .name {
-          font-size: var(--k-text-xs);
-          line-height: 1.2;
-        }
+  .kh-effects, .kh-frequent, .kh-resistances, .kh-ready {
+    padding: 8px;
+    margin: 6px 0;
+    border: var(--kh-line);
+    > span, > a.item { display: inline-flex; gap: 5px; align-items: center; margin: 3px 10px 3px 0; }
+    img { width: 26px; height: 26px; border-radius: 3px; }
+  }
+  .kh-resistances:empty, .kh-resistances:not(:has(span)) { display: none; }
+  .kh-defense .kh-resistances { margin: 0; padding: 2px; border: none; background: none; }
 
-        > .details > .sources {
-          font-size: 0.6rem;
-        }
+  .tab.combat .info-box > h5 {
+    background: #45382c;
+    color: #fff9e9;
+    text-shadow: none;
+  }
+  .tab:is(.combat, .buffs) {
+    .attacks-body, .buffs-body, .item-groups-list { display: block; overflow: visible; height: auto; }
+    .item-list { max-height: none; }
+    details > summary { padding: 6px; font-weight: bold; cursor: pointer; }
+  }
+  .tab.buffs .conditions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 4px;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    .condition { width: auto; height: auto; min-width: 0; }
+    .condition.active { outline: 2px solid var(--k-seal); }
+  }
+  .tab.buffs .conditions .condition img, .kh-effects img {
+    background-color: #e5d2a8;
+    opacity: 1 !important;
+    filter: none !important;
+    object-fit: contain;
+    &[src$=".svg"] { background-color: #66594b; }
+  }
+  .tab.skills {
+    [data-kh-search] { width: 100%; margin: 3px 0; }
+    .skill-mod, .skill-rank { font-variant-numeric: tabular-nums; }
+  }
+  .tab.features .item-name small { display: block; font-size: 11px; }
+  .tab.notes > a { flex: none; padding: 6px; }
+
+  [data-disc="nin"] { --discipline: #983c27; }
+  [data-disc="tai"] { --discipline: #246251; }
+  [data-disc="gnj"] { --discipline: #6a3d8f; }
+  [data-disc="ckc"] { --discipline: #245875; }
+  [data-disc="fui"] { --discipline: #75501a; }
+  .kh-ready { max-height: 270px; overflow: auto; }
+  .kh-ready-row {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr) 18% 14% 12% auto;
+    align-items: center;
+    padding: 4px 7px;
+    gap: 6px;
+    border-bottom: var(--kh-line);
+    border-left: 3px solid var(--discipline, #66594b);
+    strong { overflow-wrap: anywhere; }
+  }
+
+  .kh-catalogue.active {
+    display: flex;
+    flex-flow: column nowrap;
+    padding: 6px;
+    gap: 4px;
+    height: 100%;
+    min-height: 0;
+    overflow: auto;
+    --support: #69513c;
+    > .attributes {
+      display: grid;
+      grid-template-columns: 1fr 1.22fr 1.2fr 1.45fr;
+      flex: none;
+      gap: 6px;
+      margin: 0;
+      .info-box-header {
+        display: grid;
+        grid-template-rows: 24px 1fr;
+        margin: 0;
+        gap: 0;
+        min-width: 0;
+        border: var(--kh-line);
+        border-radius: 4px;
+        background: var(--k-paper-sunken);
+      }
+      h3 {
+        font-size: 12px;
+        line-height: 23px;
+        height: auto;
+        margin: 0;
+        border: none;
+        border-bottom: var(--kh-line);
+        color: var(--kh-ink);
+        &[data-tooltip] { cursor: pointer; color: var(--kh-red); }
+        &[data-tooltip]:hover { text-decoration: underline; }
+      }
+      .info-box-joined, .info-box {
+        border: none;
+        background: transparent;
+        margin: 0;
+        padding: 0;
+        gap: 0;
+        min-width: 0;
+        height: auto;
+      }
+      .info-box-joined { display: flex; }
+      .info-box { flex: 1; text-align: center; padding: 2px; }
+      .info-box + .info-box { border-left: var(--kh-line); }
+      .info-box > h5 { background: transparent; color: var(--support); font-size: 11px; }
+      .info-box .value { width: 100%; height: 26px; font: bold 18px/26px var(--kh-font); color: var(--kh-ink); }
+      select { font: 13px var(--kh-font); width: 100%; height: 26px; }
+    }
+    input:not([type=checkbox]), select {
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      &:enabled {
+        border-bottom: var(--kh-line);
+        &:hover, &:focus { border-color: var(--kh-red); background: #ad703314; }
       }
     }
+    .kh-training, .kh-fold { flex: none; }
+    .kh-fold summary { padding: 5px; background: var(--k-paper-sunken); font-weight: bold; }
+    .kh-fold .kh-fields { padding-block: 5px; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; }
+    .kh-check {
+      text-align: center;
+      font-size: 12px;
+      & + .kh-check { border-left: var(--kh-line); }
+      span, label { display: flex; align-items: center; justify-content: center; gap: 4px; }
+      img { width: 15px; height: 15px; }
+      a { font: bold 20px/1.25 var(--kh-font); color: var(--kh-ink); }
+      .shinobi-roll:hover { color: var(--discipline, var(--kh-red)); }
+      label, small { color: var(--support); }
+      input { width: 36px; height: 21px; text-align: center; padding: 0; }
+    }
+    .kh-toolbar, .kh-filters, .kh-disciplines, .kh-results {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+    .kh-toolbar {
+      input { flex: 1 1 135px; height: 26px; }
+      select { width: auto; max-width: 22%; height: 26px; }
+    }
+    button:is(.technique-browse, [data-clear]) {
+      background: transparent;
+      color: var(--support);
+      padding: 0 4px;
+      border: none;
+      &:hover { color: var(--kh-red); text-decoration: underline; }
+    }
+    .kh-filters {
+      margin-top: 5px;
+      justify-content: space-between;
+      a { display: inline-flex; align-items: center; gap: 3px; padding: 4px 2px; color: var(--kh-ink); }
+      img { width: 15px; height: 15px; }
+      a.selected { box-shadow: inset 0 -2px var(--discipline, var(--kh-red)); }
+      label { display: flex; align-items: center; }
+    }
+    .kh-results [data-count] { margin-inline: 4px; }
+    .kh-results { color: var(--support); margin-left: auto; }
+    .techniques-body { flex: 1 1 auto; min-height: 135px; overflow: auto; padding: 0; }
+    .kh-rank-list { display: block; margin: 0; padding: 0; }
+    .kh-rank, .technique-row {
+      display: grid;
+      grid-template-columns: 19px 29px minmax(0, 1fr) 46px 64px 54px 58px 78px 66px 21px;
+      gap: 4px;
+      align-items: center;
+      padding: 4px 5px;
+      border-left: 3px solid transparent;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+    .kh-rank {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: #44372d;
+      color: #fff4da;
+      font: bold 13px/1.2 var(--kh-font);
+      span:first-child { grid-column: 1 / 4; text-align: left; }
+      div { grid-column: 9 / -1; display: flex; justify-content: space-evenly; }
+      a:hover { color: white; text-decoration: underline; }
+    }
+    .technique-row {
+      height: auto;
+      min-height: 41px;
+      font-size: 12px;
+      border-left-color: var(--discipline, #65574a);
+      border-bottom: 1px solid #69513c35;
+      > span, small { color: var(--support); }
+      .item-image { width: 29px; height: 29px; }
+      .item-name { display: block; min-width: 0; overflow: visible; white-space: normal; text-align: left; }
+      h4 { font: bold 14px/1.2 var(--kh-font); white-space: normal; margin: 0; color: var(--kh-ink); }
+      small { font: 12px/1.2 var(--kh-font); }
+      .kh-use { display: grid; gap: 3px; }
+      .kh-use button { display: grid; place-items: center; width: 64px; height: 26px; padding: 0; margin: 0; }
+      .kh-controls { display: flex; }
+      .kh-controls a {
+        width: 22px;
+        padding-block: 5px;
+        &:not(:hover,:focus-visible) { color: var(--support) !important; }
+      }
+      .kh-star { font-size: 19px; }
+      .item-summary, details::details-content { grid-column: 1 / -1; text-align: left; }
+      details { display: contents; }
+      details:not([open])::details-content { display: none; }
+      summary { list-style: none; grid-column: 10; grid-row: 1; }
+      details[open] > div { display: flex; flex-wrap: wrap; gap: 10px; padding: 7px; background: var(--k-paper-sunken); }
+    }
+    @container (max-width: 850px) {
+      .kh-filters img { display: none; }
+      .kh-filters, .kh-disciplines, .kh-results { font-size: 12px; gap: 2px; }
+    }
+    @container (max-width: 640px) {
+      > .attributes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kh-fold .kh-fields { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
+      .kh-toolbar input { flex-basis: 100%; }
+      .kh-rank, .technique-row { grid-template-columns: 16px 29px 1fr 34px 64px 32px 36px 54px 66px 18px; gap: 2px; }
+    }
+  }
+
+  .kh-fields {
+    display: grid;
+    gap: 6px;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    label { display: block; }
+    b { display: block; color: var(--kh-ink); }
+  }
+  .db-frontmatter {
+    padding: 14px;
+    gap: 12px;
+    overflow-wrap: anywhere;
+    line-height: 1.45;
+    .kh-book-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      grid-column: 1 / -1;
+      padding: 0 8px 5px;
+      font: bold 21px var(--kh-display);
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      border-bottom: 2px solid var(--kh-red);
+      span { display: flex; align-items: center; gap: 6px; font: bold 14px var(--kh-font); letter-spacing: 0; }
+      img { width: 38px; height: 38px; }
+    }
+    .kh-record {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(105px, 22%) minmax(0, 1fr);
+      align-items: center;
+      gap: 18px;
+      padding: 0 12px;
+      .db-portrait { width: 100%; max-width: 165px; }
+      &:has(input) .db-portrait__art { cursor: pointer; }
+      strong, em { display: block; }
+      strong { font: bold 26px var(--kh-display); }
+      em { color: var(--kh-red); font-size: 17px; }
+      p { margin: 12px 50px 10px 0; white-space: pre-wrap; font: 16px/1.5 var(--k-font-body); }
+    }
+    label { color: var(--k-seal-deep); font-weight: bold; }
+    input:not([type="checkbox"]), textarea { width: 100%; font-weight: normal; }
+    textarea { min-height: 74px; resize: vertical; }
+    .db-missions {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 3px;
+      text-align: center;
+      label { background: var(--k-paper-sunken); padding: 6px 0; font-size: 12px; }
+      b { display: block; font-size: 17px; color: var(--kh-ink); }
+    }
+    .db-radar { display: block; width: 100%; height: clamp(165px, 28cqw, 230px); }
+    .db-radar__grid { fill: none; stroke: #baa883; }
+    .db-radar__plot--ability { fill: #a735292f; stroke: #a73529; stroke-width: 1.6; }
+    .db-radar__plot--discipline { fill: #6a3d8f33; stroke: var(--k-void); stroke-width: 1.6; }
+    .db-radar__slug, .db-radar__axis { font: bold 10px var(--kh-font); fill: var(--kh-ink); }
+  }
+  @container (max-width: 720px) {
+    .window-content .kh-nav :is(a.item, details, details a.item) { font-size: 12px; padding-inline: 5px; }
+    .kh-shortcuts small { display: none; }
+    .kh-gauge { grid-template-columns: 52px minmax(20px, 1fr) 40px 40px; }
+    .kh-overview { gap: 5px; padding: 5px; }
+  }
+  @container (max-width: 565px) {
+    .db-frontmatter, .kh-overview { grid-template-columns: minmax(0, 1fr); }
+    .db-frontmatter .kh-book-title { flex-wrap: wrap; font-size: 18px; }
+  }
+}
+
+.application.pf1.sheet.actor.kaihou-databook-form {
+  .window-header button.toggle-mode { min-width: 70px; padding: 0; }
+  .window-header .toggle-mode .sheet-mode { padding: 4px 8px; }
+  .kh-badges [data-action=settings], [data-kh-action], .kh-controls a, details summary { cursor: pointer; }
+  .tab :is(.item-control,.item-controls a,.control,.trait-selector,[data-action^=edit],[data-action=createItem],.kh-controls a,.kh-star) {
+    color: #793022 !important;
+    opacity: 1;
+    text-shadow: none;
+    &:is(:hover,:focus-visible) { color: #491405 !important; background: #d6b587; outline: 1px solid #793022; }
+    &:is(.disabled,[aria-disabled=true]) { opacity: .55; cursor: default; }
+  }
+  .tab:not(.summary) .info-box > h5 { color: #fff7df; background: #49392e; text-shadow: none; }
+  .kh-overview .kh-classes { grid-column: 2; grid-row: 1 / 3; }
+  .kh-overview:has(.kh-progress) .kh-classes { grid-row: 2; }
+  .kh-offense header, .tab.combat details > header {
+    display: flex; gap: 3px; flex-wrap: wrap;
+    > * { flex: 1 1 auto; }
+    .generic-attacks { display: flex; }
+  }
+  .kh-effects .kh-effect {
+    display: grid; grid-template-columns: 25px 1fr auto; align-items:center; gap:5px;
+    border-bottom: var(--kh-line); padding: 4px; overflow-wrap:anywhere;
+    &:hover { background: #dac8a8; }
+  }
+  .tab.combat > details, .kh-answers { border-top: var(--kh-line); padding: 6px; }
+  .tab.combat > details > summary, .kh-answers > summary { color:#782b1e; font-weight:bold; padding:4px; background:#e2d5b8; }
+  .kh-profile { border: var(--kh-line); padding:10px; background:#fff8e590; }
+  .kh-profile :is(input,textarea) { width:100%; color:var(--kh-ink); background:#fff8e5; }
+  .kh-biography prose-mirror { min-height:260px; }
+  .db-frontmatter .kh-record {
+    background:linear-gradient(115deg,#d8c29670,#fffaeb80);
+    border-block:var(--kh-line); padding:14px;
+    strong { font-size:30px; letter-spacing:.03em; }
+    p { margin-right:0; }
+  }
+  .kh-origin > div { padding:5px 8px; border-bottom:var(--kh-line); }
+  .kh-origin > div:first-of-type { font: bold 18px var(--kh-display); color:var(--kh-red); }
+  .db-frontmatter .kh-origin .kh-badges img { width:26px; height:26px; }
+  .db-frontmatter article { border-top:2px solid #9a5943; }
+}
+.application.pf1.sheet.actor.kaihou-databook-form {
+  .kh-gauge [data-resource] { cursor:pointer; }
+  .kh-gauge [data-resource]:hover { outline:1px solid var(--kh-red); }
+  .tab.combat > details > .kh-effects > h3 { display:none; }
+  .db-frontmatter .db-radar__axis, .db-frontmatter .db-radar__slug { font-size:11px; }
+  @container (max-width: 565px) {
+    .kh-overview .kh-classes, .kh-overview:has(.kh-progress) .kh-classes { grid-column:1; grid-row:auto; }
   }
 }

@@ -500,12 +500,13 @@ def _description_to_html(occupation: dict[str, Any]) -> str:
 def generate_one(occupation: dict[str, Any]) -> dict[str, Any]:
     """Generate one PF1e trait item from canonical occupation data."""
     uuid = generate_uuid(occupation["slug"])
+    bonus = _bonus_feat_change()
     system = {
         "subType": "trait",
         "description": {"value": _description_to_html(occupation)},
         "tags": occupation.get("tags", []),
-        "classSkills": {},
-        "changes": [_bonus_feat_change()] if occupation["feat_options"] else [],
+        "classSkills": [],
+        "changes": {bonus["_id"]: bonus} if occupation["feat_options"] else {},
         "links": {"supplements": []},
     }
     return {

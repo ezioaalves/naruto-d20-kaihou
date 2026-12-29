@@ -12,19 +12,19 @@
       "Village",
       "20 Perguntas Q1"
     ],
-    "classSkills": {
-      "acr": true,
-      "kdu": true
-    },
-    "changes": [
-      {
+    "classSkills": [
+      "acrobatics",
+      "knowledge.dungeoneering"
+    ],
+    "changes": {
+      "25a85776": {
         "_id": "25a85776",
         "formula": "2",
         "target": "mhp",
         "operator": "add",
         "priority": 0
       }
-    ]
+    }
   },
   "img": "modules/naruto-d20-kaihou/assets/theme/icons/villages/crab.svg"
 }

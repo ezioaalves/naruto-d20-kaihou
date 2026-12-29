@@ -1,0 +1,35 @@
+<header class="kh-band">
+  <div class="kh-heading">
+    {{{kaihou.portrait}}}
+    <div class="kh-title">
+      {{#if edit}}<input name="name" value="{{actor.name}}" aria-label="{{localize 'PF1.Name'}}">
+      {{else}}<strong title="{{actor.name}}">{{actor.name}}</strong>{{/if}}
+      {{#if kaihou.identity.alias}}<em>「{{kaihou.identity.alias}}」</em>{{/if}}
+      <div class="kh-badges">
+        <a {{#if editable}}data-action="settings"{{else}}hidden{{/if}} title="{{localize 'PF1.Settings'}}" aria-label="{{localize 'PF1.Settings'}}"><i class="fa-solid fa-gear" inert></i></a>
+        {{#if kaihou.crest}}<img src="modules/naruto-d20-kaihou/assets/theme/icons/villages/{{kaihou.crest}}.svg" alt="{{kaihou.village}}" title="{{kaihou.village}}">{{/if}}
+        {{#if kaihou.identity.rank}}<b>{{kaihou.identity.rank}}</b>{{/if}}
+        <span>{{#if isCharacter}}{{localize "PF1.Level"}}{{else}}{{localize "PF1.HitDie.Abbr.one"}}{{/if}} {{kaihou.resources.level}}</span>
+        {{> "modules/naruto-d20-kaihou/templates/actor/emblems.hbs" icons=kaihou.emblems}}
+      </div>
+    </div>
+    <div class="kh-gauges">
+      {{#each kaihou.gauges}}
+        <div class="kh-gauge kh-{{id}}">
+          <b>{{localize label}}</b><progress value="{{value}}" max="{{#if max}}{{max}}{{else}}1{{/if}}"></progress>
+          <span {{#if @root.editable}}class="value text-box direct allow-relative" {{#if (eq id "hp")}}name="{{path}}" data-dtype="Number"{{else}}data-resource="{{path}}"{{/if}} tabindex="0"{{/if}} aria-label="{{localize label}}">{{value}}</span>
+          <span>/ {{max}}</span>
+        </div>
+      {{/each}}
+    </div>
+  </div>
+  <div class="kh-rolls">
+    <a {{#if play}}data-action="defensesCard"{{/if}} data-tooltip-extended="ac.normal">{{localize "Kaihou.Sheet.AC"}} <b>{{kaihou.resources.ac}}</b></a>
+    <a {{#if play}}data-action="rollInit"{{/if}} data-tooltip-extended="init">{{localize "Kaihou.Sheet.Init"}} <b>{{numberFormat kaihou.resources.init sign=true}}</b></a>
+    {{#each kaihou.resources.saves}}
+      <a {{#if @root.play}}data-action="rollSave"{{/if}} data-save="{{@key}}" data-tooltip-extended="save.{{@key}}">{{localize (concat "Kaihou.Sheet." @key)}} <b>{{numberFormat this sign=true}}</b></a>
+    {{/each}}
+    <a {{#if play}}data-action="rollSkill"{{/if}} data-skill="perception" data-tooltip-extended="skill.perception">{{localize "Kaihou.Sheet.Per"}} <b>{{numberFormat kaihou.resources.per sign=true}}</b></a>
+  </div>
+  {{> "modules/naruto-d20-kaihou/templates/actor/quick-actions.hbs"}}
+</header>

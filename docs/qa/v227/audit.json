@@ -1,0 +1,8931 @@
+{
+  "changelog": {
+    "open": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-receipt",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "window-content"
+      ]
+    }
+  },
+  "class": {
+    "open": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-graduation-cap",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header class-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "description": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-graduation-cap",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header class-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "details": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-graduation-cap",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header class-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "changes": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-graduation-cap",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header class-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "links": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-graduation-cap",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header class-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "advanced": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-graduation-cap",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header class-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    }
+  },
+  "race": {
+    "open": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-children",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header race-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "description": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-children",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header race-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "details": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-children",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header race-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "changes": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-children",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header race-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "links": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-children",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ],
+        [
+          "image",
+          "[object Object]"
+        ],
+        [
+          "image",
+          "[object Object]"
+        ],
+        [
+          "image",
+          "[object Object]"
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header race-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "advanced": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-children",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header race-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    }
+  },
+  "feat": {
+    "open": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw pf-icon pf-magic-palm",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header feat-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "description": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw pf-icon pf-magic-palm",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header feat-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "details": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw pf-icon pf-magic-palm",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header feat-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "changes": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw pf-icon pf-magic-palm",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header feat-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "links": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw pf-icon pf-magic-palm",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header feat-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "advanced": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw pf-icon pf-magic-palm",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header feat-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    }
+  },
+  "attack": {
+    "open": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw pf-icon pf-all-for-one",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header attack-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "description": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw pf-icon pf-all-for-one",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header attack-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "details": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw pf-icon pf-all-for-one",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header attack-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "links": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw pf-icon pf-all-for-one",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header attack-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "advanced": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw pf-icon pf-all-for-one",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header attack-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    }
+  },
+  "spell": {
+    "open": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-hand-sparkles",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/Monsters/Mantis%20Shrimp.png"
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header spell-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "description": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-hand-sparkles",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/Monsters/Mantis%20Shrimp.png"
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header spell-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "details": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-hand-sparkles",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/Monsters/Mantis%20Shrimp.png"
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header spell-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "links": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-hand-sparkles",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/Monsters/Mantis%20Shrimp.png"
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header spell-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "advanced": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-hand-sparkles",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/Monsters/Mantis%20Shrimp.png"
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header spell-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    }
+  },
+  "weapon": {
+    "open": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw pf-icon pf-gavel",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header weapon-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "description": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw pf-icon pf-gavel",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header weapon-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "details": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw pf-icon pf-gavel",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header weapon-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "changes": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw pf-icon pf-gavel",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header weapon-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "links": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw pf-icon pf-gavel",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header weapon-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "advanced": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw pf-icon pf-gavel",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header weapon-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    }
+  },
+  "equipment": {
+    "open": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw pf-icon pf-battle-gear",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header equipment-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "description": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw pf-icon pf-battle-gear",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header equipment-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "details": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw pf-icon pf-battle-gear",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header equipment-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "changes": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw pf-icon pf-battle-gear",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header equipment-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "links": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw pf-icon pf-battle-gear",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header equipment-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "advanced": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw pf-icon pf-battle-gear",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header equipment-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    }
+  },
+  "implant": {
+    "open": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-dna",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header implant-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "description": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-dna",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header implant-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "details": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-dna",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header implant-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "changes": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-dna",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header implant-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "links": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-dna",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header implant-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "advanced": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-dna",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header implant-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    }
+  },
+  "consumable": {
+    "open": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-flask",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "systems/pf2e/icons/equipment/consumables/fulus/fulu-fancy.webp"
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header consumable-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "description": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-flask",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "systems/pf2e/icons/equipment/consumables/fulus/fulu-fancy.webp"
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header consumable-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "details": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-flask",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "systems/pf2e/icons/equipment/consumables/fulus/fulu-fancy.webp"
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header consumable-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "links": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-flask",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "systems/pf2e/icons/equipment/consumables/fulus/fulu-fancy.webp"
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header consumable-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "advanced": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-flask",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "systems/pf2e/icons/equipment/consumables/fulus/fulu-fancy.webp"
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header consumable-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    }
+  },
+  "loot": {
+    "open": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-gem",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header loot-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "description": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-gem",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header loot-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "details": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-gem",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header loot-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "changes": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-gem",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header loot-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "links": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-gem",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header loot-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "advanced": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-gem",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header loot-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    }
+  },
+  "container": {
+    "open": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-box",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header container-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "description": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-box",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header container-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "contents": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-box",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header container-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "details": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-box",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header container-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "changes": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-box",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header container-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "advanced": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-box",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header container-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    }
+  },
+  "buff": {
+    "open": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-heart-pulse",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header buff-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "description": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-heart-pulse",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header buff-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "details": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-heart-pulse",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header buff-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "changes": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-heart-pulse",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header buff-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "links": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-heart-pulse",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header buff-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "advanced": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-heart-pulse",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header buff-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    }
+  },
+  "ammo": {
+    "open": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw pf-icon pf-spear-head",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header ammo-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "description": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw pf-icon pf-spear-head",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header ammo-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "details": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw pf-icon pf-spear-head",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header ammo-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "links": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw pf-icon pf-spear-head",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header ammo-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "advanced": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw pf-icon pf-spear-head",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header ammo-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    }
+  },
+  "skill": {
+    "open": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-regular fa-lightbulb",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header",
+        "window-content"
+      ]
+    }
+  },
+  "spellcasting": {
+    "open": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-book",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header",
+        "window-content standard-form"
+      ]
+    }
+  },
+  "naruto-d20.technique": {
+    "open": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-scroll",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "learning-progress-line",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "learning-progress-line",
+          3.6,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header technique-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "description": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-scroll",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "learning-progress-line",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "learning-progress-line",
+          3.6,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header technique-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "details": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-scroll",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "learning-progress-line",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "learning-progress-line",
+          3.6,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header technique-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "changes": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-scroll",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "learning-progress-line",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "learning-progress-line",
+          3.6,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header technique-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "links": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-scroll",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "learning-progress-line",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "learning-progress-line",
+          3.6,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header technique-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "advanced": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-scroll",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "learning-progress-line",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "learning-progress-line",
+          3.6,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header technique-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    },
+    "automation": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-scroll",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "H5",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "learning-progress-line",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "learning-progress-line",
+          3.6,
+          4.5
+        ],
+        [
+          "estimate",
+          "damage-control",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "damage-control",
+          3.91,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "sheet-header technique-header flexrow",
+        "window-content standard-form editable",
+        "item active"
+      ]
+    }
+  },
+  "actor-character": {
+    "open": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-person",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "sheet-mode play-mode",
+          1.14,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-dice-d20",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/PC/Suigin.jpeg"
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/icons/techs/Chakra_Scalpel.webp"
+        ]
+      ],
+      "review": [
+        "window-header",
+        "window-content"
+      ]
+    },
+    "summary": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-person",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "sheet-mode play-mode",
+          1.14,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-dice-d20",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/PC/Suigin.jpeg"
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/icons/techs/Chakra_Scalpel.webp"
+        ]
+      ],
+      "review": [
+        "window-header",
+        "window-content"
+      ]
+    },
+    "combat": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-person",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "sheet-mode play-mode",
+          1.14,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-dice-d20",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/PC/Suigin.jpeg"
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/icons/techs/Chakra_Scalpel.webp"
+        ]
+      ],
+      "review": [
+        "window-header",
+        "window-content"
+      ]
+    },
+    "chakra": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-person",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "sheet-mode play-mode",
+          1.14,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-dice-d20",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/PC/Suigin.jpeg"
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/icons/techs/Chakra_Scalpel.webp"
+        ]
+      ],
+      "review": [
+        "window-header",
+        "window-content"
+      ]
+    },
+    "skills": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-person",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "sheet-mode play-mode",
+          1.14,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-dice-d20",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/PC/Suigin.jpeg"
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/icons/techs/Chakra_Scalpel.webp"
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.36,
+          3
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.37,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.36,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.36,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.37,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.36,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.37,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.36,
+          3
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.37,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.36,
+          3
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.37,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.36,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ],
+        [
+          "estimate",
+          "sub-skill-marker",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.37,
+          3
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "sub-skill-marker",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.36,
+          3
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ],
+        [
+          "estimate",
+          "sub-skill-marker",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.37,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "sub-skill-marker",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.36,
+          3
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ],
+        [
+          "estimate",
+          "sub-skill-marker",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.37,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "sub-skill-marker",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.36,
+          3
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.36,
+          3
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.37,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.36,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.37,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.36,
+          3
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.37,
+          3
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.36,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.36,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "window-content",
+        "item active"
+      ]
+    },
+    "inventory": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-person",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "sheet-mode play-mode",
+          1.14,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-dice-d20",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/PC/Suigin.jpeg"
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/icons/techs/Chakra_Scalpel.webp"
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-people-arrows fa-fw",
+          2.7,
+          3
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "sep",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "max",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-people-arrows fa-fw",
+          2.7,
+          3
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "sep",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "max",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-people-arrows fa-fw",
+          2.7,
+          3
+        ],
+        [
+          "estimate",
+          "unit",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "unit",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "unit",
+          3.46,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "window-content"
+      ]
+    },
+    "identity": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-person",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "sheet-mode play-mode",
+          1.14,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-dice-d20",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/PC/Suigin.jpeg"
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/icons/techs/Chakra_Scalpel.webp"
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/PC/Suigin.jpeg"
+        ]
+      ],
+      "review": [
+        "window-header",
+        "window-content",
+        "kh-record"
+      ]
+    },
+    "attributes": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-person",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "sheet-mode play-mode",
+          1.14,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-dice-d20",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/PC/Suigin.jpeg"
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/icons/techs/Chakra_Scalpel.webp"
+        ],
+        [
+          "estimate",
+          "unit",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "placeholder",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "placeholder",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "placeholder",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "placeholder",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-edit fa-fw",
+          2.65,
+          3
+        ],
+        [
+          "estimate",
+          "placeholder",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-edit fa-fw",
+          2.65,
+          3
+        ],
+        [
+          "estimate",
+          "placeholder",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-edit fa-fw",
+          2.65,
+          3
+        ],
+        [
+          "estimate",
+          "fa-solid fa-edit fa-fw",
+          2.7,
+          3
+        ],
+        [
+          "estimate",
+          "placeholder",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-edit fa-fw",
+          2.65,
+          3
+        ],
+        [
+          "estimate",
+          "fa-solid fa-edit fa-fw",
+          2.7,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "window-content"
+      ]
+    },
+    "feats": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-person",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "sheet-mode play-mode",
+          1.14,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-dice-d20",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/PC/Suigin.jpeg"
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/icons/techs/Chakra_Scalpel.webp"
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "H5",
+          4.01,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "window-content"
+      ]
+    },
+    "buffs": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-person",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "sheet-mode play-mode",
+          1.14,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-dice-d20",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/PC/Suigin.jpeg"
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/icons/techs/Chakra_Scalpel.webp"
+        ]
+      ],
+      "review": [
+        "window-header",
+        "window-content"
+      ]
+    },
+    "biography": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-person",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "sheet-mode play-mode",
+          1.14,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-dice-d20",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/PC/Suigin.jpeg"
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/icons/techs/Chakra_Scalpel.webp"
+        ],
+        [
+          "estimate",
+          "placeholder",
+          3.46,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "window-content"
+      ]
+    },
+    "notes": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-person",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "sheet-mode play-mode",
+          1.14,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-dice-d20",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/PC/Suigin.jpeg"
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/icons/techs/Chakra_Scalpel.webp"
+        ],
+        [
+          "estimate",
+          "A",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "P",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "P",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "P",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "P",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "P",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "P",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "P",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "P",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "P",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "P",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "P",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "P",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "P",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "P",
+          3.91,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "window-content"
+      ]
+    }
+  },
+  "actor-npc": {
+    "open": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-person",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "sheet-mode play-mode",
+          1.14,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-dice-d20",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/Monsters/Jesus%20Amado/Fuck.jpg"
+        ]
+      ],
+      "review": [
+        "window-header",
+        "window-content"
+      ]
+    },
+    "summary": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-person",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "sheet-mode play-mode",
+          1.14,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-dice-d20",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/Monsters/Jesus%20Amado/Fuck.jpg"
+        ]
+      ],
+      "review": [
+        "window-header",
+        "window-content"
+      ]
+    },
+    "combat": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-person",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "sheet-mode play-mode",
+          1.14,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-dice-d20",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/Monsters/Jesus%20Amado/Fuck.jpg"
+        ]
+      ],
+      "review": [
+        "window-header",
+        "window-content"
+      ]
+    },
+    "chakra": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-person",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "sheet-mode play-mode",
+          1.14,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-dice-d20",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/Monsters/Jesus%20Amado/Fuck.jpg"
+        ]
+      ],
+      "review": [
+        "window-header",
+        "window-content"
+      ]
+    },
+    "skills": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-person",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "sheet-mode play-mode",
+          1.14,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-dice-d20",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/Monsters/Jesus%20Amado/Fuck.jpg"
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.36,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.37,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.36,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.36,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.37,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.36,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.37,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.36,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.37,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.36,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.37,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.36,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ],
+        [
+          "estimate",
+          "sub-skill-marker",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.37,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "sub-skill-marker",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.36,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ],
+        [
+          "estimate",
+          "sub-skill-marker",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.37,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "sub-skill-marker",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.36,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ],
+        [
+          "estimate",
+          "sub-skill-marker",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.37,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "sub-skill-marker",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.36,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.36,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.37,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.36,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.37,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.36,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.37,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.36,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-book fa-fw",
+          1.36,
+          3
+        ],
+        [
+          "estimate",
+          "skill-rank  disabled",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "ABBR",
+          3.72,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "window-content",
+        "item active"
+      ]
+    },
+    "inventory": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-person",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "sheet-mode play-mode",
+          1.14,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-dice-d20",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/Monsters/Jesus%20Amado/Fuck.jpg"
+        ],
+        [
+          "estimate",
+          "unit",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "unit",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "unit",
+          3.46,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "window-content"
+      ]
+    },
+    "identity": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-person",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "sheet-mode play-mode",
+          1.14,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-dice-d20",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/Monsters/Jesus%20Amado/Fuck.jpg"
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/Monsters/Jesus%20Amado/Fuck.jpg"
+        ]
+      ],
+      "review": [
+        "window-header",
+        "window-content",
+        "kh-record"
+      ]
+    },
+    "attributes": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-person",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "sheet-mode play-mode",
+          1.14,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-dice-d20",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/Monsters/Jesus%20Amado/Fuck.jpg"
+        ],
+        [
+          "estimate",
+          "hint",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "unit",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "placeholder",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "placeholder",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "placeholder",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "placeholder",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-edit fa-fw",
+          2.65,
+          3
+        ],
+        [
+          "estimate",
+          "placeholder",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-edit fa-fw",
+          2.65,
+          3
+        ],
+        [
+          "estimate",
+          "placeholder",
+          3.29,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-edit fa-fw",
+          2.65,
+          3
+        ],
+        [
+          "estimate",
+          "placeholder",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-edit fa-fw",
+          2.7,
+          3
+        ]
+      ],
+      "review": [
+        "window-header",
+        "window-content"
+      ]
+    },
+    "feats": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-person",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "sheet-mode play-mode",
+          1.14,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-dice-d20",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/Monsters/Jesus%20Amado/Fuck.jpg"
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "window-content"
+      ]
+    },
+    "buffs": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-person",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "sheet-mode play-mode",
+          1.14,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-dice-d20",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/Monsters/Jesus%20Amado/Fuck.jpg"
+        ]
+      ],
+      "review": [
+        "window-header",
+        "window-content"
+      ]
+    },
+    "biography": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-person",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "sheet-mode play-mode",
+          1.14,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-dice-d20",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/Monsters/Jesus%20Amado/Fuck.jpg"
+        ],
+        [
+          "estimate",
+          "placeholder",
+          3.46,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "window-content"
+      ]
+    },
+    "notes": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-person",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "sheet-mode play-mode",
+          1.14,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-dice-d20",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/Monsters/Jesus%20Amado/Fuck.jpg"
+        ],
+        [
+          "estimate",
+          "A",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "placeholder",
+          3.46,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "window-content"
+      ]
+    }
+  },
+  "actor-vehicle": {
+    "open": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-ship",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "sheet-mode play-mode",
+          1.14,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-dice-d20",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/PC/Crab_Clan_mon.webp"
+        ],
+        [
+          "estimate",
+          "unit",
+          3.46,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "window-content",
+        "item active"
+      ]
+    },
+    "summary": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-ship",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "sheet-mode play-mode",
+          1.14,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-dice-d20",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/PC/Crab_Clan_mon.webp"
+        ],
+        [
+          "estimate",
+          "unit",
+          3.46,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "window-content",
+        "item active"
+      ]
+    },
+    "inventory": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-ship",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "sheet-mode play-mode",
+          1.14,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-dice-d20",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/PC/Crab_Clan_mon.webp"
+        ],
+        [
+          "estimate",
+          "unit",
+          3.46,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "window-content",
+        "item active"
+      ]
+    },
+    "description": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-ship",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "sheet-mode play-mode",
+          1.14,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-dice-d20",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/PC/Crab_Clan_mon.webp"
+        ],
+        [
+          "estimate",
+          "unit",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "item",
+          1.16,
+          4.5
+        ],
+        [
+          "estimate",
+          "item active",
+          2.39,
+          4.5
+        ],
+        [
+          "estimate",
+          "placeholder",
+          3.46,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "window-content",
+        "item active"
+      ]
+    },
+    "notes": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-ship",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "sheet-mode play-mode",
+          1.14,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-dice-d20",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "image",
+          "worlds/kaihou/assets/PC/Crab_Clan_mon.webp"
+        ],
+        [
+          "estimate",
+          "unit",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "item",
+          1.16,
+          4.5
+        ],
+        [
+          "estimate",
+          "item active",
+          2.39,
+          4.5
+        ],
+        [
+          "estimate",
+          "placeholder",
+          3.46,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "window-content",
+        "item active"
+      ]
+    }
+  },
+  "actor-haunt": {
+    "open": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-ghost",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "sheet-mode play-mode",
+          1.14,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-dice-d20",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "system.details.cl",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "placeholder",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "placeholder",
+          3.46,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "item active",
+        "window-content"
+      ]
+    },
+    "summary": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-ghost",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "sheet-mode play-mode",
+          1.14,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-dice-d20",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "system.details.cl",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "placeholder",
+          3.46,
+          4.5
+        ],
+        [
+          "estimate",
+          "placeholder",
+          3.46,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "item active",
+        "window-content"
+      ]
+    },
+    "notes": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-ghost",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "sheet-mode play-mode",
+          1.14,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-dice-d20",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "item",
+          1.16,
+          4.5
+        ],
+        [
+          "estimate",
+          "item active",
+          2.39,
+          4.5
+        ],
+        [
+          "estimate",
+          "SPAN",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "system.details.cl",
+          3.91,
+          4.5
+        ],
+        [
+          "estimate",
+          "placeholder",
+          3.46,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "window-content",
+        "item active"
+      ]
+    }
+  },
+  "actor-trap": {
+    "open": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-skull",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "sheet-mode play-mode",
+          1.14,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-dice-d20",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "placeholder",
+          3.46,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "window-content",
+        "item active"
+      ]
+    },
+    "summary": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-skull",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "sheet-mode play-mode",
+          1.14,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-dice-d20",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "placeholder",
+          3.46,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "window-content",
+        "item active"
+      ]
+    },
+    "notes": {
+      "problems": [
+        [
+          "estimate",
+          "window-icon fa-fw fa-solid fa-skull",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "window-title",
+          1.12,
+          4.5
+        ],
+        [
+          "estimate",
+          "sheet-mode play-mode",
+          1.14,
+          4.5
+        ],
+        [
+          "estimate",
+          "fa-solid fa-dice-d20",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-ellipsis-vertical",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control fa-solid fa-passport icon",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "header-control icon fa-solid fa-xmark",
+          1.14,
+          3
+        ],
+        [
+          "estimate",
+          "item",
+          1.16,
+          4.5
+        ],
+        [
+          "estimate",
+          "item active",
+          2.39,
+          4.5
+        ],
+        [
+          "estimate",
+          "placeholder",
+          3.46,
+          4.5
+        ]
+      ],
+      "review": [
+        "window-header",
+        "window-content",
+        "item active"
+      ]
+    }
+  }
+}

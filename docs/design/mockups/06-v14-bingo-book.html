@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <title>Kaihou · Shinobi record</title>
+  <style>
+    @font-face {
+      font-family: Hiro;
+      src: url(../../../assets/theme/fonts/HiroshigeStd-Bold.otf);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 24px auto;
+      width: min(94vw, 800px);
+      background: #252624;
+      color: #32251e;
+      font:
+        15px Georgia,
+        serif;
+    }
+    aside,
+    nav,
+    header,
+    .line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    aside {
+      color: #fbf1d6;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    main {
+      background: #efe5cc url(../../../assets/theme/textures/parchment-grain.png);
+      border-top: 4px solid #992f22;
+      box-shadow: 0 10px 62px #0008;
+    }
+    header {
+      padding: 6px 16px;
+    }
+    header > div {
+      flex: 1;
+    }
+    img {
+      width: 28px;
+      vertical-align: middle;
+    }
+    .portrait {
+      width: 54px;
+      aspect-ratio: 2/3;
+      background:
+        url(../../../assets/portrait_frames/crane.png) center/contain no-repeat,
+        url(../../../assets/theme/icons/actors/traditional-japanese-woman.svg) center/76% auto
+          no-repeat;
+    }
+    strong {
+      font:
+        24px Hiro,
+        Georgia;
+    }
+    em,
+    b,
+    h3 {
+      color: #943624;
+    }
+    small,
+    h3,
+    button,
+    aside {
+      font: 600 13px system-ui;
+    }
+    h3 {
+      margin: 0 0 7px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    meter {
+      width: 50%;
+      height: 20px;
+    }
+    meter::-webkit-meter-optimum-value {
+      background: #953629;
+    }
+    label + label meter::-webkit-meter-optimum-value {
+      background: #287575;
+    }
+    nav,
+    .line {
+      justify-content: space-around;
+      gap: 0;
+    }
+    nav {
+      background: #352b23;
+    }
+    button {
+      cursor: pointer;
+      border: 0;
+      background: none;
+      padding: 8px;
+      color: inherit;
+    }
+    nav button {
+      color: #fff6dd;
+      flex: auto;
+    }
+    button:hover,
+    button[aria-pressed="true"] {
+      background: #923629;
+      color: white;
+    }
+    section {
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    article {
+      border: 1px solid #cabc99;
+      padding: 14px;
+      background: #fff9e967;
+      line-height: 1.9;
+    }
+    .wide {
+      grid-column: 1/-1;
+    }
+    .line {
+      border-block: 1px solid #cdbc99;
+    }
+    section .portrait {
+      width: 150px;
+      margin: auto;
+    }
+    svg {
+      display: block;
+      width: 172px;
+      margin: auto;
+      fill: #ae372637;
+      stroke: #ae3726;
+    }
+    article + article svg {
+      fill: #764c8d48;
+      stroke: #764c8d;
+    }
+    aside,
+    nav {
+      flex-wrap: wrap;
+    }
+    nav details {
+      position: relative;
+      color: #fff6dd;
+    }
+    nav summary {
+      cursor: pointer;
+      padding: 8px;
+    }
+    nav details div {
+      position: absolute;
+      right: 0;
+      background: #352b23;
+      width: 156px;
+      z-index: 1;
+    }
+    nav details button,
+    textarea {
+      display: block;
+      width: 100%;
+      text-align: left;
+    }
+    textarea {
+      background: #fff9e9;
+      padding: 8px;
+      font: inherit;
+      color: inherit;
+    }
+    [hidden] {
+      display: none;
+    }
+    input {
+      padding: 5px;
+      max-width: 140px;
+    }
+  </style>
+  <aside>
+    KAIHOU　 /　 SHINOBI RECORD
+    <select id="actor">
+      <option>Aki Shirogane</option>
+      <option>Ren Hayashi</option>
+    </select>
+    <label><input type="checkbox" id="magic" />Show Spells</label>
+    <label><input type="checkbox" id="limited" />Limited</label>
+    <label><input type="checkbox" id="chakra" checked />Has Chakra</label>
+  </aside>
+  <main>
+    <div id="play">
+      <header>
+        <div class="portrait" style="flex: none"></div>
+        <div>
+          <strong class="name"></strong><br /><em>「Winter Reed」</em><br />
+          <img src="../../../assets/theme/icons/villages/crane.svg" alt="" /> Tsurugakure · Chūnin ·
+          6
+        </div>
+        <div>
+          <label>HP <meter value="34" max="42"></meter>34 / 42</label>
+          <label data-chakra>Chakra <meter value="19" max="26"></meter>19 / 26</label>
+          <label data-chakra>Reserve <meter value="9" max="12"></meter>9 / 12</label>
+        </div>
+      </header>
+      <div class="line">
+        <small>AC　18</small><small>Init　+7</small><small>Fort　+5</small><small>Ref　+9</small
+        ><small>Will　+4</small><small>Per　+8</small>
+      </div>
+      <div class="line">
+        <b>Quick actions</b><span id="quick"></span><button id="rest">Rest</button>
+      </div>
+      <nav>
+        <button>Overview</button><button>Combat</button><button data-chakra>Chakra</button
+        ><button>Skills</button><button>Inventory</button><button>Bingo-book</button>
+        <details id="overflow">
+          <summary>More</summary>
+          <div>
+            <button>Attributes</button><button>Features</button><button>Buffs</button
+            ><button>Biography</button><button>Notes</button><button hidden>Spells</button>
+          </div>
+        </details>
+      </nav>
+    </div>
+    <section>
+      <article>
+        <h3>Hero statistics</h3>
+        Action points　5　 ·　 Rep　3　 ·　 Wealth　8
+      </article>
+      <article>
+        <h3>Progression</h3>
+        Level 6　　<meter value="17" max="23"></meter>　17k / 23k
+      </article>
+      <article>
+        <h3>Defenses</h3>
+        Armor　18　　 Touch　14　　 Flat-footed　14<br />CMD　20　　 SR　12　　 Fire　5
+      </article>
+      <article>
+        <h3>Classes</h3>
+        Strong Ninja　　4<br />Fast Ninja　　　 2
+      </article>
+      <article>
+        <h3>Movement & health</h3>
+        Land　30 ft　 ·　 Temp　2　 ·　 Nonlethal　0
+      </article>
+      <article class="effects"></article>
+      <article class="wide">
+        <h3>Frequent actions</h3>
+        Kunai　 ·　 Shortbow　 ·　 <span data-chakra>Mist veil</span>
+      </article>
+    </section>
+    <section hidden>
+      <article class="wide">
+        <h3>Offense</h3>
+        BAB +5　　 Melee +7　　 Ranged +9　　 CMB +7　　 Initiative +7
+      </article>
+      <article class="wide">
+        <h3>Attacks</h3>
+        Kunai　　 +9　　 1d4 + 2　　 10 ft<br />Shortbow　　 +9　　 1d6　　 60 ft　　 15 arrows
+      </article>
+      <article class="wide" data-chakra>
+        <h3>Ready techniques</h3>
+        Mist veil　　 Ninjutsu　　 Rank 2　　 5 CP
+      </article>
+      <article>
+        <h3>Defenses</h3>
+        AC 18　 ·　 Touch 14　 ·　 CMD 20
+      </article>
+      <article class="effects"></article>
+    </section>
+    <section hidden>
+      <article class="wide">
+        <h3>Tap reserves　　 Empathy 3　　 水 風</h3>
+        <label>Techniques <input id="search" placeholder="Search" /></label>
+        <div id="list"></div>
+        <details>
+          <summary>Shinobi learn checks</summary>
+          Ninjutsu +8　 ·　 Taijutsu +4
+        </details>
+      </article>
+    </section>
+    <section hidden>
+      <article class="wide" data-chakra>
+        <h3>Shinobi disciplines</h3>
+        Ninjutsu +8 · Taijutsu +4 · Genjutsu +6 · Fūinjutsu +5 · Control +9
+      </article>
+      <article class="wide">
+        <h3>General skills</h3>
+        <input
+          type="search"
+          placeholder="Find a skill"
+          aria-label="Find a skill"
+          oninput="
+            for (const row of this.parentElement.querySelectorAll('.line'))
+              row.hidden = !row.textContent.toLowerCase().includes(this.value.toLowerCase());
+          "
+        />
+        <div class="line">Acrobatics <span>6 ranks</span><b>+10</b></div>
+        <div class="line">Perception <span>5 ranks</span><b>+8</b></div>
+        <div class="line">Stealth <span>6 ranks</span><b>+10</b></div>
+      </article>
+    </section>
+    <section hidden>
+      <article>
+        <h3>Equipped</h3>
+        Kunai × 3<br />Shortbow · 18 arrows<br />Flak jacket
+      </article>
+      <article>
+        <h3>Pack</h3>
+        Field rations × 4<br />Smoke bombs × 2<br />Wire · 30 ft
+      </article>
+      <article class="wide">
+        <h3>Load</h3>
+        Light · 24 / 38 lb <meter value="24" max="38"></meter> 320 ryō
+      </article>
+    </section>
+    <section hidden>
+      <article class="wide">
+        <h3>
+          Bingo-book　　　　　　　　　　　<img
+            src="../../../assets/theme/icons/villages/crane.svg"
+            alt=""
+          />
+          Tsurugakure
+        </h3>
+        <div class="line">
+          <div class="portrait"></div>
+          <div>
+            <strong class="name"></strong><br /><em>「Winter Reed」</em>　 ·　 Chūnin
+            <p>A courier who remembers the old river crossings.</p>
+          </div>
+        </div>
+      </article>
+      <article>
+        <h3>Ability scores</h3>
+        <svg viewBox="0 0 180 180">
+          <polygon fill="none" points="90,10 159,50 159,130 90,170 21,130 21,50" />
+          <polygon points="90,50 151,55 132,114 90,131 35,122 58,72" />
+        </svg>
+      </article>
+      <article>
+        <h3>Shinobi disciplines</h3>
+        <svg viewBox="0 0 180 180">
+          <polygon fill="none" points="90,10 166,65 137,155 43,155 14,65" />
+          <polygon points="90,24 134,76 110,118 56,137 70,83" />
+        </svg>
+      </article>
+      <article>
+        <h3>Mission record</h3>
+        D 12　 C 8　 B 3　 A 1　 S 0　 ·　 24
+      </article>
+      <article>
+        <h3>Origin & path</h3>
+        River Watch · Courier
+      </article>
+    </section>
+    <section hidden>
+      <article>
+        <h3>Physical abilities</h3>
+        Strength 14 (+2)<br />Dexterity 18 (+4)<br />Constitution 14 (+2)
+      </article>
+      <article>
+        <h3>Mental abilities</h3>
+        Intelligence 12 (+1)<br />Wisdom 16 (+3)<br />Charisma 10 (+0)
+      </article>
+      <article class="wide">
+        <h3>Progression</h3>
+        Strong Ninja 4 · Fast Ninja 2 · 17,000 XP
+      </article>
+    </section>
+    <section hidden>
+      <article>
+        <h3>Class features</h3>
+        <details open>
+          <summary>Evasion · Fast Ninja</summary>
+          A successful Reflex save can prevent damage.
+        </details>
+      </article>
+      <article>
+        <h3>Feats</h3>
+        Point-Blank Shot<br />Quick Draw
+      </article>
+      <article>
+        <h3>School</h3>
+        River Watch · Water survival
+      </article>
+      <article>
+        <h3>Occupation</h3>
+        Courier · Route knowledge
+      </article>
+    </section>
+    <section hidden>
+      <article class="effects wide"></article>
+      <article class="wide">
+        <details open>
+          <summary>Conditions</summary>
+          Exhausted · Prone · Stunned · Unconscious
+        </details>
+      </article>
+      <article class="wide">
+        <h3>Buffs</h3>
+        Fleet step　 ·　 4 rounds
+      </article>
+    </section>
+    <section hidden>
+      <article class="wide">
+        <h3>Biography</h3>
+        <textarea aria-label="Biography" rows="4">
+I learned the river routes from my grandmother. By thirteen I could carry a message across the valley before the morning mist lifted.</textarea
+        >
+      </article>
+      <article class="wide">
+        <h3>20 Questions</h3>
+        <details open>
+          <summary>Who taught you?</summary>
+          The ferrymen of the River Watch.
+        </details>
+        <details>
+          <summary>What do you fear?</summary>
+          Arriving too late.
+        </details>
+      </article>
+    </section>
+    <section hidden>
+      <article class="wide">
+        <h3>Combat notes</h3>
+        <textarea aria-label="Combat notes">Keep a clear line of sight to the bridge.</textarea>
+      </article>
+      <article>
+        <h3>Party notes</h3>
+        <textarea aria-label="Party notes">Meet at the east landing.</textarea>
+      </article>
+      <article>
+        <h3>Private notes</h3>
+        <textarea aria-label="Private notes">Ask the ferryman about the missing seal.</textarea>
+      </article>
+    </section>
+    <section hidden>
+      <article class="wide">
+        <h3>Spellbook · Wizard</h3>
+        Intelligence · Caster level 2
+      </article>
+      <article>
+        <h3>Cantrips</h3>
+        Light<br />Detect magic
+      </article>
+      <article>
+        <h3>Level 1</h3>
+        <label>Shield <input type="checkbox" checked /> Prepared</label>
+      </article>
+    </section>
+  </main>
+  <script>
+    const tabs = [...document.querySelectorAll("nav button")],
+      sections = [...document.querySelectorAll("section")];
+    function select(index) {
+      overflow.open = false;
+      overflow.querySelector("summary").textContent =
+        index >= 6 ? "More · " + tabs[index].textContent : "More";
+      tabs.forEach((tab, i) => {
+        tab.setAttribute("aria-pressed", i === index);
+        sections[i].hidden = i !== index;
+      });
+    }
+    tabs.forEach((tab, i) => (tab.onclick = () => select(i)));
+    document
+      .querySelectorAll(".effects")
+      .forEach(
+        (el) =>
+          (el.innerHTML =
+            '<h3>Active effects</h3><img src="../../../assets/theme/icons/conditions/prone.webp" alt=""> Prone　 ·　 Fleet step (4 rounds)'),
+      );
+    quick.innerHTML = ["sword", "bow", "bamboo", "fire", "water", "ninja", "helm", "scroll"]
+      .map((icon) => `<img src="../../../assets/theme/icons/${icon}.png" alt="${icon}">`)
+      .join("　");
+    list.innerHTML = [
+      "Mist veil",
+      "River crossing",
+      "Frost needle",
+      "Hollow echo",
+      "Mirror step",
+      "Swift current",
+    ]
+      .map(
+        (name, i) =>
+          `<details><summary>${name}　　 Rank ${3 - Math.floor(i / 2)}　　 ${i + 1} CP</summary>${i % 2 ? "Training 2/5" : "Learned · Standard action"}</details>`,
+      )
+      .join("");
+    search.oninput = () =>
+      [...list.children].forEach(
+        (el) => (el.hidden = !el.textContent.toLowerCase().includes(search.value.toLowerCase())),
+      );
+    rest.onclick = () =>
+      document.querySelectorAll("meter").forEach((el) => {
+        if (el.closest("header")) {
+          el.value = el.max;
+          el.nextSibling.textContent = el.max + " / " + el.max;
+        }
+      });
+    function refresh() {
+      document.querySelectorAll(".name").forEach((el) => (el.textContent = actor.value));
+      document.querySelectorAll("[data-chakra]").forEach((el) => (el.hidden = !chakra.checked));
+      play.hidden = limited.checked;
+      [...sections[5].children].slice(1).forEach((el) => (el.hidden = limited.checked));
+      select(limited.checked ? 5 : 0);
+    }
+    magic.onchange = () => {
+      tabs[11].hidden = !magic.checked;
+      if (!magic.checked && !sections[11].hidden) select(0);
+    };
+    actor.onchange = limited.onchange = chakra.onchange = refresh;
+    refresh();
+  </script>
+</html>

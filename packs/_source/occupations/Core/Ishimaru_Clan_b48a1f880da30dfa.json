@@ -12,16 +12,16 @@
       "Occupation",
       "Core"
     ],
-    "classSkills": {},
-    "changes": [
-      {
+    "classSkills": [],
+    "changes": {
+      "0b90ba58": {
         "_id": "0b90ba58",
         "formula": "1",
         "target": "bonusFeats",
         "operator": "add",
         "priority": 0
       }
-    ],
+    },
     "links": {
       "supplements": []
     }
@@ -40,17 +40,17 @@
           {
             "label": "Climb",
             "slug": "climb",
-            "key": "clm"
+            "key": "climb"
           },
           {
             "label": "Hide",
             "slug": "stealth",
-            "key": "ste"
+            "key": "stealth"
           },
           {
             "label": "Jump",
             "slug": "acrobatics",
-            "key": "acr"
+            "key": "acrobatics"
           },
           {
             "label": "Ninjutsu",
@@ -60,7 +60,7 @@
           {
             "label": "Survival",
             "slug": "survival",
-            "key": "sur"
+            "key": "survival"
           },
           {
             "label": "Taijutsu",

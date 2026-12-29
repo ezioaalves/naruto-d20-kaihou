@@ -12,16 +12,16 @@
       "Occupation",
       "Core"
     ],
-    "classSkills": {},
-    "changes": [
-      {
+    "classSkills": [],
+    "changes": {
+      "0b90ba58": {
         "_id": "0b90ba58",
         "formula": "1",
         "target": "bonusFeats",
         "operator": "add",
         "priority": 0
       }
-    ],
+    },
     "links": {
       "supplements": []
     }
@@ -45,22 +45,22 @@
           {
             "label": "Craft (calligraphy)",
             "slug": "craft-calligraphy",
-            "key": "crf"
+            "key": "craft"
           },
           {
             "label": "Decipher Script",
             "slug": "linguistics",
-            "key": "lin"
+            "key": "linguistics"
           },
           {
             "label": "Disable Device",
             "slug": "disable-device",
-            "key": "dev"
+            "key": "disableDevice"
           },
           {
             "label": "Disguise",
             "slug": "disguise",
-            "key": "dis"
+            "key": "disguise"
           },
           {
             "label": "Genjutsu",
@@ -70,32 +70,32 @@
           {
             "label": "Hide",
             "slug": "stealth",
-            "key": "ste"
+            "key": "stealth"
           },
           {
             "label": "Knowledge (earth and life science)",
             "slug": "knowledge-nature",
-            "key": "kna"
+            "key": "knowledge.nature"
           },
           {
             "label": "Knowledge (ninja lore)",
             "slug": "knowledge-ninja-lore",
-            "key": "lor"
+            "key": "lore"
           },
           {
             "label": "Knowledge (popular culture)",
             "slug": "knowledge-local",
-            "key": "klo"
+            "key": "knowledge.local"
           },
           {
             "label": "Knowledge (technology)",
             "slug": "knowledge-engineering",
-            "key": "ken"
+            "key": "knowledge.engineering"
           },
           {
             "label": "Listen",
             "slug": "perception",
-            "key": "per"
+            "key": "perception"
           },
           {
             "label": "Ninjutsu",
@@ -105,17 +105,17 @@
           {
             "label": "Perform",
             "slug": "perform",
-            "key": "prf"
+            "key": "perform"
           },
           {
             "label": "Profession",
             "slug": "profession",
-            "key": "pro"
+            "key": "profession"
           },
           {
             "label": "Treat Injury",
             "slug": "heal",
-            "key": "hea"
+            "key": "heal"
           }
         ],
         "featSelectCount": 1,

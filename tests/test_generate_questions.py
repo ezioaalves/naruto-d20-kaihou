@@ -66,7 +66,7 @@ def test_doc_only_kind_has_no_mechanical_effect(tmp_path):
     )
     data = generate_questions.generate_one(fp, MAPPING_PATH)
     # doc_only must NOT produce changes or flags
-    assert data["system"].get("changes", []) == []
+    assert data["system"]["changes"] == {}
     assert "flags" not in data["system"]
     # Description survives
     assert "Player picks something" in data["system"]["description"]["value"]

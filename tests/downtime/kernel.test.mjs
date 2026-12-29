@@ -40,7 +40,7 @@ function makeSettings(store = {}) {
 }
 
 function makeSocket() {
-  const handlers = {};
+  const handlers = { socketdata: { userId: "u1" } };
   return {
     register: vi.fn((name, fn) => { handlers[name] = fn; }),
     executeForEveryone: vi.fn(),
@@ -68,6 +68,7 @@ function openRecord(id = "greg:1-1-1:sunrise") {
 function validSubmission(over = {}) {
   return {
     id: "sub1",
+    blockId: "greg:1-1-1:sunrise",
     userId: "u1",
     actorUuid: "Actor.a",
     actorName: "A",
@@ -223,8 +224,12 @@ describe("socket handler: onSubmitAction", () => {
     const socket = makeSocket();
     registerDowntimeSocket(socket);
 
-    await socket.handlers.submitAction(validSubmission());
-
+    const results = await Promise.all([
+      socket.handlers.submitAction(validSubmission()),
+      socket.handlers.submitAction(validSubmission({ id: "sub2" })),
+    ]);
+    expect(results).toEqual([true, false]);
+    expect(settings.set).toHaveBeenCalledTimes(1);
     expect(settings.set).toHaveBeenCalledWith(
       MODULE_ID,
       "downtimeLedger",

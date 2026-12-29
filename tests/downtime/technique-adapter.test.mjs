@@ -85,3 +85,16 @@ describe("runTechniqueAttempt", () => {
     expect(r).toEqual({ ok: false, reason: "api-unavailable" });
   });
 });
+
+it("refuses another actor's technique and reports a cancelled roll", async () => {
+  const api = { TECHNIQUE_ITEM_TYPE: "naruto-d20.technique", attemptLearnTechnique: vi.fn() };
+  const item = { type: api.TECHNIQUE_ITEM_TYPE, actor: { uuid: "Actor.other" } };
+  const attempt = () => runTechniqueAttempt({
+    api, resolveItem: async () => item,
+    submission: { actorUuid: "Actor.mine", payload: { mode: "learn-owned", itemUuid: "Item.test" } },
+  });
+  expect(await attempt()).toEqual({ ok: false, reason: "invalid-technique" });
+  expect(api.attemptLearnTechnique).not.toHaveBeenCalled();
+  item.actor.uuid = "Actor.mine";
+  expect(await attempt()).toEqual({ ok: false, reason: "no-roll" });
+});

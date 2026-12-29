@@ -113,6 +113,7 @@ export default class DowntimePrompt extends KaihouApplication {
     }
     const submission = {
       id: foundry.utils.randomID(),
+      blockId: this.#record.id,
       userId: game.user.id,
       actorUuid: this.#actor.uuid,
       actorName: this.#actor.name,
@@ -123,9 +124,12 @@ export default class DowntimePrompt extends KaihouApplication {
       note: data.get("note") ?? "",
       rollPolicy: decideRollPolicy(action, requestScene),
     };
-    await submitDowntimeAction(submission);
-    this.close();
-    DowntimePrompt.#submitting = false;
+    try {
+      if (await submitDowntimeAction(submission)) await this.close();
+      else ui.notifications.warn(game.i18n.localize("Kaihou.SubmissionRejected"));
+    } finally {
+      DowntimePrompt.#submitting = false;
+    }
   }
 
   async _onClose(options) {

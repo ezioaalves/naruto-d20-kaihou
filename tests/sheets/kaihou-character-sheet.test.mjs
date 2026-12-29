@@ -6,33 +6,25 @@ import {
   registerKaihouCharacterSheet,
 } from "../../scripts/sheets/kaihou-character-sheet.mjs";
 
-class CharacterBase {}
+class CharacterBase {
+  static PARTS = { main: { root: true }, summary: {} };
+  _getTabsConfig() { return { tabs: [{ id: "summary" }, { id: "chakra" }] }; }
+  async _prepareContext() { return { native: true }; }
+}
 class NpcBase {}
 
 beforeEach(() => {
   globalThis.pf1 = {
     applications: {
       actor: {
-        ActorSheetPFCharacter: CharacterBase,
-        ActorSheetPFNPC: NpcBase,
+        CharacterSheetPF: CharacterBase,
+        NPCSheetPF: NpcBase,
       },
     },
   };
   globalThis.Actor = class Actor {};
   globalThis.foundry = {
     applications: { apps: { DocumentSheetConfig: { registerSheet: vi.fn() } } },
-    utils: {
-      mergeObject: (a, b) => ({ ...a, ...b }),
-      flattenObject: (obj, prefix = "") => Object.entries(obj ?? {}).reduce((out, [key, value]) => {
-        const path = prefix ? `${prefix}.${key}` : key;
-        if (value && typeof value === "object" && !Array.isArray(value)) {
-          Object.assign(out, globalThis.foundry.utils.flattenObject(value, path));
-        } else {
-          out[path] = value;
-        }
-        return out;
-      }, {}),
-    },
   };
   globalThis.game = {
     i18n: { localize: (key) => key },
@@ -53,28 +45,33 @@ describe("Kaihou actor sheet classes", () => {
 
 
 
-  it("skips actor sheet rerenders for learning-only embedded item updates", () => {
+  it("inherits late Naruto parts and leaves native refresh behavior intact", () => {
     const Sheet = getKaihouCharacterSheetClass();
+    CharacterBase.PARTS.chakra = { template: "chakra.hbs" };
+    expect(Sheet.PARTS.chakra).toBe(CharacterBase.PARTS.chakra);
+    expect(Sheet.PARTS.main.root).toBe(true);
+    expect(Sheet.PARTS.identity.template).toContain("identity.hbs");
+    expect(CharacterBase.PARTS.identity).toBeUndefined();
+    expect(Object.hasOwn(Sheet.prototype, "render")).toBe(false);
     const sheet = new Sheet();
-
-    expect(sheet._shouldSkipKaihouRender(false, {
-      renderContext: "updateItem",
-      renderData: { system: { learning: { attemptsUsed: 2, progress: 1 } } },
-    })).toBe(true);
-
-    expect(sheet._shouldSkipKaihouRender(false, {
-      renderContext: "updateItem",
-      renderData: { system: { learning: { attemptsUsed: 2 }, name: "Changed" } },
-    })).toBe(false);
+    expect(sheet._getTabsConfig("primary").tabs.map(t => t.id)).toEqual(["summary", "chakra", "identity"]);
+    expect(sheet._getTabsConfig("skills").tabs).toHaveLength(2);
   });
 
-  it("suppresses immediate document-update renders after action-style sheet clicks", () => {
-    const Sheet = getKaihouCharacterSheetClass();
-    const sheet = new Sheet();
-    sheet._suppressKaihouUpdateRenderUntil = Date.now() + 750;
+  it("skips Databook work on unrelated partial renders", async () => {
+    const sheet = new (getKaihouCharacterSheetClass())();
+    expect(await sheet._prepareContext({ parts: ["inventory"] })).toEqual({ native: true });
+  });
 
-    expect(sheet._shouldSkipKaihouRender(false, { renderContext: "updateActor", renderData: {} })).toBe(true);
-    expect(sheet._shouldSkipKaihouRender(false, { renderContext: "deleteItem", renderData: {} })).toBe(false);
+  it("preserves the limited sheet without exposing additional context", async () => {
+    const sheet = new (getKaihouCharacterSheetClass())();
+    sheet.limited = true;
+    sheet.actor = { name: "Public", items: [], flags: {}, system: {} };
+    const context = await sheet._prepareContext({});
+    expect(context.kaihou.book.name).toBe("Public");
+    expect(Object.keys(context)).toEqual(["limited", "editable", "kaihou"]);
+    expect(sheet._getTabsConfig("primary").tabs).toHaveLength(0);
+    expect(Object.keys(sheet._configureRenderParts({}))).toEqual(["limited"]);
   });
 
   it("registers the Kaihou sheet for characters and NPCs with the default setting", () => {
@@ -84,5 +81,25 @@ describe("Kaihou actor sheet classes", () => {
     expect(calls).toHaveLength(2);
     expect(calls[0][3]).toMatchObject({ types: ["character"], makeDefault: true });
     expect(calls[1][3]).toMatchObject({ types: ["npc"], makeDefault: true });
+  });
+});
+
+it("prepares NPC damage and energy resistance without PF1's invalid actor reference", async () => {
+  class Npc extends CharacterBase {
+    async _prepareContext() { return { abstractItems: [] }; }
+  }
+  globalThis.pf1.applications.actor.NPCSheetPF = Npc;
+  globalThis.pf1.utils = { internal: { parseResistances: (values,key) => [key + values[0]] } };
+  const sheet = new (getKaihouNpcSheetClass())();
+  sheet.actor = { items: [], effects: [], statuses: [], flags: {}, system: {
+    traits: { dr: [5], eres: [10] },
+    _getDefenseNotes({damageResistances}) {
+      expect(damageResistances).toBe(false);
+      return { immunities: [{ text: "sleep" }] };
+    },
+  } };
+  const result = await sheet._prepareContext({parts:["combat"]});
+  expect(result.kaihou.defenses).toEqual({
+    dr:[{text:"dr5"}], eres:[{text:"eres10"}], immunities:[{text:"sleep"}],
   });
 });

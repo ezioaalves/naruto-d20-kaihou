@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kaihou · Databook for Foundry 14 — layout study</title>
+  <style>
+    @font-face {
+      font-family: Hiro;
+      src: url(../../../assets/theme/fonts/HiroshigeStd-Bold.otf);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #242725;
+      color: #30271f;
+      font:
+        16px/1.45 Georgia,
+        serif;
+    }
+    main,
+    footer {
+      max-width: 850px;
+      margin: auto;
+    }
+    main {
+      background: #f6efd9;
+      box-shadow: 0 15px 60px #0005;
+      border-top: 5px solid #a33426;
+    }
+    footer,
+    .toolbar {
+      color: #eee6d4;
+      font: 14px/1.5 system-ui;
+      padding: 18px 8px;
+    }
+    .toolbar,
+    header,
+    nav,
+    section,
+    article,
+    .meters {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .toolbar {
+      max-width: 866px;
+      margin: auto;
+      justify-content: space-between;
+    }
+    header {
+      padding: 18px 24px;
+    }
+    img {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1,
+    h2 {
+      font:
+        28px Hiro,
+        Georgia;
+    }
+    h2 {
+      font-size: 21px;
+    }
+    small,
+    dt,
+    summary,
+    b,
+    button {
+      font: 600 12px/1.5 system-ui;
+      letter-spacing: 0.05em;
+    }
+    small,
+    dt,
+    b {
+      text-transform: uppercase;
+      color: #883526;
+    }
+    .meters {
+      margin-left: auto;
+      gap: 20px;
+    }
+    .meters strong {
+      display: block;
+      font: 22px Georgia;
+      border-bottom: 3px solid #96382c;
+      padding-bottom: 4px;
+    }
+    .meters span + span strong {
+      border-color: #34736e;
+    }
+    nav {
+      background: #30271f;
+      gap: 0;
+    }
+    button,
+    summary {
+      cursor: pointer;
+    }
+    button {
+      border: 0;
+      background: none;
+      color: #fff7e3;
+      padding: 13px 16px;
+    }
+    button:hover,
+    button[aria-pressed="true"] {
+      background: #9c3728;
+    }
+    button:focus-visible {
+      outline: 3px solid #edbb50;
+      outline-offset: -4px;
+    }
+    section {
+      padding: 24px;
+      align-items: start;
+      gap: 24px;
+    }
+    [hidden] {
+      display: none;
+    }
+    article {
+      flex: 1 1 270px;
+      display: block;
+      min-width: 0;
+    }
+    h2 {
+      border-bottom: 2px solid;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+    }
+    dl {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      margin: 0 0 22px;
+    }
+    dt,
+    dd,
+    details {
+      padding: 9px 0;
+      margin: 0;
+      border-bottom: 1px solid #c9bda1;
+    }
+    summary {
+      font-size: 14px;
+    }
+    p {
+      margin: 10px 0 16px;
+    }
+    blockquote {
+      font-size: 20px;
+      font-style: italic;
+      margin: 18px 0 24px;
+      border-left: 3px solid #993b29;
+      padding-left: 16px;
+    }
+    ol {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      display: grid;
+      grid-template-columns: 7em 1fr 2em;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 0;
+    }
+    meter {
+      width: 100%;
+      height: 16px;
+    }
+    meter::-webkit-meter-optimum-value {
+      background: #625074;
+    }
+    aside {
+      margin: 0 24px 20px;
+      padding: 14px 0;
+      border-top: 1px solid #a7987d;
+      font-size: 14px;
+    }
+    main {
+      display: flow-root;
+    }
+    @media (max-width: 620px) {
+      .meters {
+        margin-left: 0;
+        width: 100%;
+      }
+      button {
+        padding: 10px;
+      }
+      section {
+        padding: 16px;
+      }
+    }
+  </style>
+  <div class="toolbar">
+    KAIHOU　/　FOUNDRY 14　·　Layout study
+    <label><input type="checkbox" id="chakra" checked /> Has Chakra</label>
+  </div>
+  <main>
+    <header>
+      <img src="../../../assets/theme/icons/villages/crane.svg" alt="Crane crest" />
+      <div>
+        <small>Tsurugakure　 /　 Chūnin</small>
+        <h1>Aki Shirogane</h1>
+      </div>
+      <div class="meters">
+        <span><small>HP</small><strong>34 / 42</strong></span>
+        <span data-chakra><small>Chakra</small><strong>18 / 26</strong></span>
+        <span data-chakra><small>Reserve</small><strong>9 / 12</strong></span>
+      </div>
+    </header>
+    <nav aria-label="Sample sheet views">
+      <button aria-controls="summary">Summary</button>
+      <button aria-controls="identity" aria-pressed="true">Databook</button>
+      <button aria-controls="combat">Combat</button>
+      <button aria-controls="techniques" data-chakra>Chakra</button>
+      <button aria-controls="bio">Biography</button>
+    </nav>
+    <section id="identity">
+      <article>
+        <small>01　/　Identity</small>
+        <blockquote>“The river remembers every footstep.”</blockquote>
+        <h2>Origin &amp; path</h2>
+        <dl>
+          <dt>Village</dt>
+          <dd>Tsurugakure</dd>
+          <dt>School</dt>
+          <dd>River Watch</dd>
+          <dt>Occupation</dt>
+          <dd>Courier</dd>
+          <dt>Affinity</dt>
+          <dd>Water</dd>
+        </dl>
+        <h2>Mission record</h2>
+        <p>D　12　 /　 C　8　 /　 B　3　 /　 A　1　 /　 S　0</p>
+      </article>
+      <article>
+        <h2>Discipline ranks</h2>
+        <ol>
+          <li>Ninjutsu <meter max="10" value="8"></meter> 8</li>
+          <li>Fūinjutsu <meter max="10" value="3"></meter> 3</li>
+          <li>Chakra control <meter max="10" value="7"></meter> 7</li>
+          <li>Genjutsu <meter max="10" value="5"></meter> 5</li>
+          <li>Taijutsu <meter max="10" value="4"></meter> 4</li>
+        </ol>
+        <h2>Field notes</h2>
+        <details open>
+          <summary>Party notes</summary>
+          <p>Meet the ferry at dusk. Bring the second map.</p>
+        </details>
+        <details>
+          <summary>My notes</summary>
+          <p>Ask the ferryman about the missing seal.</p>
+        </details>
+      </article>
+    </section>
+    <section id="summary" hidden>
+      <article>
+        <h2>Character summary</h2>
+        <dl>
+          <dt>Level</dt>
+          <dd>6</dd>
+          <dt>AC</dt>
+          <dd>18</dd>
+          <dt>Initiative</dt>
+          <dd>+4</dd>
+        </dl>
+        PF1 keeps its portrait, name editor and quick actions here.
+      </article>
+      <article>
+        <h2>Hero statistics</h2>
+        <dl>
+          <dt>Action points</dt>
+          <dd>5</dd>
+          <dt>Reputation</dt>
+          <dd>3</dd>
+          <dt>Wealth</dt>
+          <dd>8</dd>
+        </dl>
+        Naruto manages these controls on Summary.
+      </article>
+    </section>
+    <section id="combat" hidden>
+      <article>
+        <h2>Attacks</h2>
+        <dl>
+          <dt>Kunai</dt>
+          <dd>+8　 /　 1d4 + 2</dd>
+          <dt>Unarmed</dt>
+          <dd>+6　 /　 1d3 + 2</dd>
+        </dl>
+      </article>
+      <article>
+        <h2>Defenses</h2>
+        <p>PF1 retains attack rolls, defenses and combat actions together on this tab.</p>
+      </article>
+    </section>
+    <section id="techniques" hidden>
+      <article>
+        <h2>Techniques</h2>
+        <details open>
+          <summary>Rank 1　 /　 Mist veil</summary>
+          <p>Learned　 ·　 Water　 ·　 3 chakra</p>
+        </details>
+      </article>
+      <article>
+        <h2>Chakra</h2>
+        Try switching off Has Chakra. The resource readouts and tab disappear together.
+      </article>
+    </section>
+    <section id="bio" hidden>
+      <article>
+        <h2>Biography</h2>
+        <p>
+          Aki grew up ferrying letters across the flooded valley. Her first mission took her beyond
+          the last bridge.
+        </p>
+        <small>PF1 rich text editor</small>
+      </article>
+      <article>
+        <h2>20 Questions</h2>
+        <details open>
+          <summary>01　 /　 Where are you from?</summary>
+          <p>The house beneath the red bridge in Tsurugakure.</p>
+        </details>
+        <details>
+          <summary>02　 /　 What did you do before?</summary>
+          <p>I carried letters for the village.</p>
+        </details>
+      </article>
+    </section>
+    <aside>
+      Proposed layout with fictional data. Five sample tabs shown. All PF1 tabs remain available in
+      the full sheet.
+    </aside>
+  </main>
+  <footer>
+    Switch tabs to compare the persistent header with each work area. This local preview does not
+    connect to Foundry.
+  </footer>
+  <script>
+    const buttons = document.querySelectorAll("button");
+    function selectView(id) {
+      for (const button of buttons) {
+        const selected = button.getAttribute("aria-controls") === id;
+        button.setAttribute("aria-pressed", String(selected));
+        document.getElementById(button.getAttribute("aria-controls")).hidden = !selected;
+      }
+    }
+    for (const button of buttons) {
+      button.onclick = () => selectView(button.getAttribute("aria-controls"));
+    }
+    document.getElementById("chakra").onchange = (event) => {
+      const enabled = event.target.checked;
+      for (const node of document.querySelectorAll("[data-chakra]")) node.hidden = !enabled;
+      if (!enabled && !document.getElementById("techniques").hidden) selectView("summary");
+    };
+  </script>
+</html>

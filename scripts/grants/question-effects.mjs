@@ -15,7 +15,7 @@
  * wizard or a manual compendium drag, and revert on any deletion path.
  */
 
-import { MODULE_ID } from "./item-grants.mjs";
+import { MODULE_ID, queueActorWrite } from "./item-grants.mjs";
 
 const REPUTATION_PATH = "flags.naruto-d20.reputation";
 const ACTION_POINTS_PATH = "flags.naruto-d20.actionPoints";
@@ -52,21 +52,13 @@ export function buildEffectUpdates(actor, deltas, sign) {
 }
 
 export function registerQuestionFeatEffects() {
-  Hooks.on("createItem", async (item, _options, userId) => {
-    if (game.user?.id !== userId) return;
-    const actor = item.actor ?? (item.parent?.documentName === "Actor" ? item.parent : null);
-    if (!actor) return;
-    const deltas = effectDeltasFromItem(item);
-    if (!deltas) return;
-    await actor.update(buildEffectUpdates(actor, deltas, +1));
-  });
-
-  Hooks.on("deleteItem", async (item, _options, userId) => {
-    if (game.user?.id !== userId) return;
-    const actor = item.actor ?? (item.parent?.documentName === "Actor" ? item.parent : null);
-    if (!actor) return;
-    const deltas = effectDeltasFromItem(item);
-    if (!deltas) return;
-    await actor.update(buildEffectUpdates(actor, deltas, -1));
-  });
+  for (const [hook, sign] of [["createItem", 1], ["deleteItem", -1]]) {
+    Hooks.on(hook, async (item, _options, userId) => {
+      if (game.user?.id !== userId) return;
+      const actor = item.actor ?? (item.parent?.documentName === "Actor" ? item.parent : null);
+      const deltas = effectDeltasFromItem(item);
+      if (!actor || !deltas) return;
+      await queueActorWrite(actor, () => actor.update(buildEffectUpdates(actor, deltas, sign)));
+    });
+  }
 }

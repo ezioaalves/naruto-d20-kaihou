@@ -12,16 +12,16 @@
       "Occupation",
       "Community Compendium"
     ],
-    "classSkills": {},
-    "changes": [
-      {
+    "classSkills": [],
+    "changes": {
+      "0b90ba58": {
         "_id": "0b90ba58",
         "formula": "1",
         "target": "bonusFeats",
         "operator": "add",
         "priority": 0
       }
-    ],
+    },
     "links": {
       "supplements": []
     }
@@ -40,12 +40,12 @@
           {
             "label": "Balance",
             "slug": "acrobatics",
-            "key": "acr"
+            "key": "acrobatics"
           },
           {
             "label": "Climb",
             "slug": "climb",
-            "key": "clm"
+            "key": "climb"
           },
           {
             "label": "Concentration",
@@ -55,17 +55,17 @@
           {
             "label": "Diplomacy",
             "slug": "diplomacy",
-            "key": "dip"
+            "key": "diplomacy"
           },
           {
             "label": "Hide",
             "slug": "stealth",
-            "key": "ste"
+            "key": "stealth"
           },
           {
             "label": "Knowledge (Nin Lore)",
             "slug": "knowledge-ninja-lore",
-            "key": "lor"
+            "key": "lore"
           },
           {
             "label": "Ninjutsu",
@@ -75,17 +75,17 @@
           {
             "label": "Spot",
             "slug": "perception",
-            "key": "per"
+            "key": "perception"
           },
           {
             "label": "Swim",
             "slug": "swim",
-            "key": "swm"
+            "key": "swim"
           },
           {
             "label": "Survival",
             "slug": "survival",
-            "key": "sur"
+            "key": "survival"
           },
           {
             "label": "Taijutsu",

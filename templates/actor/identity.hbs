@@ -1,0 +1,76 @@
+<section class="{{#unless limited}}tab identity {{tabs.primary.identity.cssClass}}{{/unless}} kh-book" {{#unless limited}}data-tab="identity" data-group="primary"{{/unless}}>
+  {{#with kaihou.book}}
+  <div class="db-frontmatter">
+    <div class="kh-book-title">
+      {{localize "Kaihou.Sheet.Databook"}}
+      <span>{{village}} {{#if crest}}<img src="modules/naruto-d20-kaihou/assets/theme/icons/villages/{{crest}}.svg" alt="">{{/if}}</span>
+    </div>
+    <div class="kh-record">
+      {{{portrait}}}
+      <div>
+        <strong>{{name}}</strong>
+
+          {{#if alias}}<em>「{{alias}}」</em>{{/if}}
+          <div class="kh-badges">
+            {{#if rank}}<b>{{rank}}</b>{{/if}}
+            {{#if affiliations.clan}}<span>{{affiliations.clan}}</span>{{/if}}
+            {{#unless (eq rank affiliations.allegiance)}}{{#if affiliations.allegiance}}<span>{{affiliations.allegiance}}</span>{{/if}}{{/unless}}
+          </div>
+          <p>{{info}}</p>
+
+      </div>
+    </div>
+    {{#if abilityRadar}}
+      <article><h3>{{localize "Kaihou.Sheet.Abilities"}}</h3>{{{abilityRadar}}}</article>
+      <article><h3>{{localize "Kaihou.Sheet.Disciplines"}}</h3>{{{disciplineRadar}}}</article>
+    {{/if}}
+    {{#if missions}}
+      <article>
+        <h3>{{localize "Kaihou.Sheet.Missions"}}</h3>
+        <div class="db-missions">
+          {{#each missions.counts}}
+            <label>{{@key}}{{#if @root.edit}}<input type="number" min="0" step="1" name="flags.naruto-d20-kaihou.missions.{{@key}}" value="{{this}}">{{else}}<b>{{this}}</b>{{/if}}</label>
+          {{/each}}
+          <label>{{localize "NarutoD20.Common.Total"}}<b>{{missions.total}}</b></label>
+        </div>
+      </article>
+    {{/if}}
+    {{#if (or affiliations emblems)}}
+      <article class="kh-origin">
+        <h3>{{localize "Kaihou.Sheet.Origin"}}</h3>
+        {{#if affiliations}}
+          {{#if village}}<div>{{village}}</div>{{/if}}
+          {{#if affiliations.school}}<div>{{localize "Kaihou.Sheet.School"}} · {{affiliations.school}}</div>{{/if}}
+          {{#if affiliations.occupation}}<div>{{localize "Kaihou.Sheet.Occupation"}} · {{affiliations.occupation}}</div>{{/if}}
+          {{#if affiliations.race}}<div>{{localize "PF1.Race"}} · {{affiliations.race}}</div>{{/if}}
+          {{#if affiliations.bloodline}}<div>{{localize "Kaihou.Sheet.Bloodline"}} · {{affiliations.bloodline}}</div>{{/if}}
+        {{/if}}
+        <div class="kh-badges">{{> "modules/naruto-d20-kaihou/templates/actor/emblems.hbs" icons=emblems}}</div>
+      </article>
+    {{/if}}
+    {{#if physical}}
+      <article class="kh-wide"><h3>{{localize "Kaihou.Sheet.Reveal.physical"}}</h3>
+        <div class="kh-fields">
+          {{#each physical}}<label>{{localize label}}
+            {{#if @root.edit}}<input name="system.details.{{key}}" value="{{value}}">{{else}}<b>{{value}}</b>{{/if}}
+          </label>{{/each}}
+        </div>
+      </article>
+    {{/if}}
+    {{#if reveals}}
+      <article class="kh-wide">
+        <h3>{{localize "Kaihou.Sheet.Public"}}</h3>
+        <div class="kh-fields">
+          {{#each reveals}}
+            <label><input type="checkbox" name="flags.naruto-d20-kaihou.bingoBookVisibility.{{key}}" {{checked visible}}>{{localize label}}</label>
+          {{/each}}
+        </div>
+      </article>
+    {{/if}}
+    {{#unless @root.limited}}
+      <label>{{localize "Kaihou.Sheet.Party"}}<textarea data-note="party">{{partyNote}}</textarea></label>
+      <label>{{localize "Kaihou.Sheet.Private"}}<textarea data-note="private">{{privateNote}}</textarea></label>
+    {{/unless}}
+  </div>
+  {{/with}}
+</section>

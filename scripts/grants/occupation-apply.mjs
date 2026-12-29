@@ -1,10 +1,11 @@
+import { skillId } from "./skills.mjs";
 import {
   FEAT_PACK_IDS,
   MODULE_ID,
   TECHNIQUE_PACK_IDS,
   buildEmbeddedGrantData,
   findCompendiumItemByName,
-  linkRowFromDocument,
+  queueActorWrite,
   normalizeItemName,
 } from "./item-grants.mjs";
 
@@ -40,28 +41,21 @@ export function registerOccupationAutoRevert() {
 }
 
 export async function revertOccupationFromItem(actor, occupationItem, grant) {
-  const linkedFeats = Array.from(actor.items ?? []).filter((it) => {
-    const featGrant = it.getFlag?.(MODULE_ID, OCCUPATION_GRANT_FLAG);
-    return featGrant?.sourceOccupationItemId === occupationItem.id && featGrant?.grantKind === "feat";
+  const linked = Array.from(actor.items ?? []).filter((item) => {
+    const marker = item.getFlag?.(MODULE_ID, OCCUPATION_GRANT_FLAG);
+    return marker?.sourceOccupationItemId === occupationItem.id && marker.grantKind;
   });
-  const featIds = linkedFeats.map((it) => it.id).filter(Boolean);
-  if (featIds.length) {
-    await actor.deleteEmbeddedDocuments("Item", featIds);
-  }
-
-  const updates = {};
-  const wealthBonus = Number(grant.wealthBonus ?? 0) || 0;
-  if (wealthBonus) {
-    const current = Number(foundry.utils.getProperty(actor, "flags.naruto-d20.wealth") ?? 0) || 0;
-    updates["flags.naruto-d20.wealth"] = current - wealthBonus;
-  }
-  const reputationBonus = Number(grant.reputationBonus ?? 0) || 0;
-  if (reputationBonus) {
-    const current = Number(foundry.utils.getProperty(actor, "flags.naruto-d20.reputation") ?? 0) || 0;
-    updates["flags.naruto-d20.reputation"] = current - reputationBonus;
-  }
-  if (Object.keys(updates).length) {
-    await actor.update(updates);
+  await queueActorWrite(actor, () => dispatchOccupationPlan(actor,
+    planOccupationApplication(actor, grant, -1)));
+  if (!linked.length) return;
+  const confirmed = await foundry.applications.api.DialogV2.confirm({
+    window: { title: game.i18n.localize("Kaihou.RemoveGrants") },
+    content: linked.map(item => foundry.utils.escapeHTML(item.name)).join("<br>"),
+    defaultYes: false,
+  });
+  if (confirmed) {
+    const ids = linked.filter(item => actor.items.has(item.id)).map(item => item.id);
+    if (ids.length) await actor.deleteEmbeddedDocuments("Item", ids);
   }
 }
 
@@ -91,65 +85,45 @@ export async function applyOccupationFromItem(actor, occupationItem, occupation)
     );
   }
 
-  // Update the occupation item first so the Details tab (classSkills) and
-  // Links tab (supplements) reflect the player's choices. PF1e aggregates
-  // occupation.system.classSkills into the actor's class skill set; the
-  // supplements list is what we mirror the feat into below for visibility.
-  const itemUpdate = buildOccupationItemUpdate(
-    occupationItem,
-    occupation,
-    selections,
-    selectedFeatDoc,
-    selectedTechniqueDoc,
-  );
-  await occupationItem.update(itemUpdate);
-
-  // Wealth and reputation are actor-level flags, not item data — apply them
-  // directly to the actor (and reversed in the deleteItem hook).
-  const plan = planOccupationApplication(actor, occupation);
-  await dispatchOccupationPlan(actor, plan);
-
-  // Create the feat on the actor as a PF1e supplement of the occupation item.
-  // PF1e does not auto-create supplements when system.links.supplements is
-  // updated post-creation, so we materialise it here with flags.pf1.source
-  // (PF1e supplement convention) and our occupationGrant back-reference so
-  // the deleteItem hook can clean it up when the occupation is removed.
-  if (selectedFeatDoc && !actorHasNamedItem(actor, selectedFeatDoc.name)) {
-    const featData = buildEmbeddedGrantData(
-      selectedFeatDoc,
-      `flags.${MODULE_ID}.${OCCUPATION_GRANT_FLAG}`,
-      {
-        sourceOccupationSlug: occupation.slug,
-        sourceOccupationItemId: occupationItem.id,
-        grantKind: "feat",
-        grantName: selections.featName,
-      },
-    );
-    foundry.utils.setProperty(featData, "flags.pf1.source", selectedFeatDoc.uuid);
-    await actor.createEmbeddedDocuments("Item", [featData], { _pf1NoSupplements: true });
+  if (!actor.items.has(occupationItem.id)) return;
+  const grants = [];
+  for (const [kind, doc] of [["feat", selectedFeatDoc], ["technique", selectedTechniqueDoc]]) {
+    if (!doc || actorHasNamedItem(actor, doc.name)) continue;
+    grants.push(buildEmbeddedGrantData(doc, `flags.${MODULE_ID}.${OCCUPATION_GRANT_FLAG}`, {
+      sourceOccupationSlug: occupation.slug,
+      sourceOccupationItemId: occupationItem.id,
+      grantKind: kind,
+      grantName: doc.name,
+    }));
   }
+  if (grants.length) await actor.createEmbeddedDocuments("Item", grants);
+  await occupationItem.update(buildOccupationItemUpdate(
+    occupationItem, occupation, selections, selectedFeatDoc, selectedTechniqueDoc,
+  ));
+  await queueActorWrite(actor, () => dispatchOccupationPlan(actor,
+    planOccupationApplication(actor, occupation)));
 
   const appliedCount =
     mergedClassSkillKeys(occupation, selections).length +
-    (selectedFeatDoc ? 1 : 0) +
+    grants.length +
     (occupation.wealthBonus ? 1 : 0) +
     (occupation.reputationBonus ? 1 : 0);
   ui.notifications?.info(`${occupationItem.name}: applied ${appliedCount} occupation grant(s).`);
 }
 
-export function planOccupationApplication(actor, occupation) {
+export function planOccupationApplication(actor, occupation, sign = 1) {
   const updates = {};
 
   const wealthBonus = Number(occupation.wealthBonus ?? 0) || 0;
   if (wealthBonus) {
     const current = Number(foundry.utils.getProperty(actor, "flags.naruto-d20.wealth") ?? 0) || 0;
-    updates["flags.naruto-d20.wealth"] = current + wealthBonus;
+    updates["flags.naruto-d20.wealth"] = current + sign * wealthBonus;
   }
 
   const reputationBonus = Number(occupation.reputationBonus ?? 0) || 0;
   if (reputationBonus) {
     const current = Number(foundry.utils.getProperty(actor, "flags.naruto-d20.reputation") ?? 0) || 0;
-    updates["flags.naruto-d20.reputation"] = current + reputationBonus;
+    updates["flags.naruto-d20.reputation"] = current + sign * reputationBonus;
   }
 
   return { updates, creates: [], deletes: [] };
@@ -162,15 +136,11 @@ async function dispatchOccupationPlan(actor, plan) {
 }
 
 function buildOccupationItemUpdate(occupationItem, occupation, selections, selectedFeatDoc, selectedTechniqueDoc) {
-  const classSkills = {};
-  for (const key of mergedClassSkillKeys(occupation, selections)) {
-    classSkills[key] = true;
-  }
-
-  const links = [selectedFeatDoc, selectedTechniqueDoc].filter(Boolean).map((doc) => linkRowFromDocument(doc));
+  // Naruto cascades deletions by supplement UUID, including unrelated copies.
+  // Our grants are identified by their specific parent item instead.
   return {
-    "system.classSkills": classSkills,
-    "system.links.supplements": links,
+    "system.classSkills": mergedClassSkillKeys(occupation, selections),
+    "system.links.supplements": [],
     [`flags.${MODULE_ID}.${OCCUPATION_GRANT_FLAG}`]: {
       applied: true,
       sourceOccupationSlug: occupation.slug,
@@ -379,7 +349,7 @@ function fixedClassSkillKeys(occupation) {
 }
 
 function mergedClassSkillKeys(occupation, selections) {
-  return [...new Set([...fixedClassSkillKeys(occupation), ...(selections?.classSkillKeys ?? [])])];
+  return [...new Set([...fixedClassSkillKeys(occupation), ...(selections?.classSkillKeys ?? [])].map(skillId))];
 }
 
 function escapeHtml(value) {

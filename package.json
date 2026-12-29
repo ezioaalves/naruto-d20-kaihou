@@ -1,6 +1,6 @@
 {
   "name": "naruto-d20-kaihou",
-  "version": "2.1.25",
+  "version": "2.1.28",
   "description": "Kaihou-specific identity content module for Foundry VTT (Naruto D20).",
   "private": true,
   "type": "module",
@@ -29,12 +29,13 @@
     "generate-occupations": "python3 generators/generate-occupations.py",
     "validate-output": "python3 generators/validate-output.py",
     "test": "python3 -m pytest tests/ -v && npm run test:js && npm run test:css-fresh",
+    "test:visual": "node tools/visual-qa.mjs",
     "test:js": "vitest run",
     "test:js:watch": "vitest",
     "build:css": "sass scss/kaihou.scss styles/theme/zen.css --style=compressed --no-source-map --load-path=scss && sass scss/apps/_twenty-questions-wizard.scss styles/apps/twenty-questions-wizard.css --style=compressed --no-source-map --load-path=scss && sass scss/apps/_downtime.scss styles/apps/downtime.css --style=compressed --no-source-map --load-path=scss",
     "watch:css": "sass --watch scss/kaihou.scss:styles/theme/zen.css scss/apps/_twenty-questions-wizard.scss:styles/apps/twenty-questions-wizard.css scss/apps/_downtime.scss:styles/apps/downtime.css --load-path=scss",
     "build": "npm run pack:all && npm run build:css",
-    "test:css-fresh": "npm run build:css --silent && git diff --quiet styles/ || (echo 'CSS out of date - run npm run build:css and commit' && exit 1)"
+    "test:css-fresh": "node tools/check-css.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -46,6 +47,7 @@
     "sass": "^1.77.0",
     "stylelint": "^17.12.0",
     "stylelint-config-standard": "^40.0.0",
-    "vitest": "^1.6.1"
+    "vitest": "^1.6.1",
+    "playwright": "1.65.2"
   }
 }

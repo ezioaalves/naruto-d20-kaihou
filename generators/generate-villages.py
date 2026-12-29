@@ -32,7 +32,7 @@ def generate_uuid(slug: str) -> str:
 
 
 class SkillKeyMapper:
-    """Translate vault skill slugs to PF1e 3-letter keys via JSON mapping."""
+    """Translate vault skill slugs to PF1e skill IDs via JSON mapping."""
 
     def __init__(self, mapping_path: Path):
         with open(mapping_path) as f:
@@ -49,8 +49,10 @@ class SkillKeyMapper:
 
 def _change(target: str, value: int) -> dict[str, Any]:
     """Create a PF1e change entry for a given target and value."""
+    # Preserve existing change IDs across the PF1 save target rename.
+    seed = f"saves.{target}" if target in {"fort", "ref", "will"} else target
     return {
-        "_id": hashlib.md5(f"{target}-{value}".encode()).hexdigest()[:8],
+        "_id": hashlib.md5(f"{seed}-{value}".encode()).hexdigest()[:8],
         "formula": str(value),
         "target": target,
         "operator": "add",
@@ -74,11 +76,11 @@ def translate_minor_benefit(kind: str, value: int) -> dict[str, Any]:
     elif kind == "damage":
         out["changes"].append(_change("damage", value))
     elif kind == "will":
-        out["changes"].append(_change("saves.will", value))
+        out["changes"].append(_change("will", value))
     elif kind == "fort":
-        out["changes"].append(_change("saves.fort", value))
+        out["changes"].append(_change("fort", value))
     elif kind == "ref":
-        out["changes"].append(_change("saves.ref", value))
+        out["changes"].append(_change("ref", value))
     elif kind == "action_point":
         out["flags"]["actionPoints"] = value
     elif kind == "reputation":
@@ -111,7 +113,7 @@ def generate_one(yaml_path: Path, mapping_path: Path) -> dict[str, Any]:
         vault = yaml.safe_load(f)
 
     mapper = SkillKeyMapper(mapping_path)
-    class_skills = {mapper.translate(slug): True for slug in vault.get("class_skills", [])}
+    class_skills = list(dict.fromkeys(mapper.translate(slug) for slug in vault.get("class_skills", [])))
 
     benefit = vault["minor_benefit"]
     parts = translate_minor_benefit(benefit["kind"], benefit["value"])
@@ -123,7 +125,7 @@ def generate_one(yaml_path: Path, mapping_path: Path) -> dict[str, Any]:
         "description": {"value": description_html},
         "tags": vault.get("tags", []),
         "classSkills": class_skills,
-        "changes": parts["changes"],
+        "changes": {c["_id"]: c for c in parts["changes"]},
     }
     if parts["flags"]:
         system["flags"] = {"dictionary": parts["flags"]}

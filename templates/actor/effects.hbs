@@ -1,0 +1,6 @@
+<article class="kh-effects">
+  <h3>{{localize "Kaihou.Sheet.Active"}} {{#unless inBuffs}}<a data-action="tab" data-tab="buffs" data-group="primary">{{localize "PF1.Buffs"}} ↗</a>{{/unless}}</h3>
+  {{#each kaihou.effects}}
+    <a class="kh-effect" {{#if itemId}}data-kh-action="open" data-id="{{itemId}}"{{else if effectId}}data-kh-action="effect" data-id="{{effectId}}"{{else}}data-action="tab" data-group="primary" data-tab="buffs"{{/if}}><img src="{{img}}" alt=""><span>{{name}}</span><small>{{duration}}</small></a>
+  {{else}}{{localize "PF1.None"}}{{/each}}
+</article>

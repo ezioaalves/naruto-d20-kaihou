@@ -53,7 +53,7 @@ export class FinishValidationError extends Error {
  * failure. Throws a plain Error on actor.update / createEmbeddedDocuments
  * failures (callers should surface via ui.notifications).
  */
-export async function finishWizard(actor, state) {
+export async function finishWizard(actor, state, { confirmRemoval } = {}) {
   const validResult = validate(state);
   if (!validResult.ok) {
     throw new FinishValidationError(validResult.errors);
@@ -74,15 +74,23 @@ export async function finishWizard(actor, state) {
 
   const mergedPlan = mergePlans(plans);
 
+  const currentBio = actor.system.details.biography.value ?? "";
+  const strippedBio = stripBiography(currentBio);
+  const candidates = Array.from(actor.items ?? []).filter(item =>
+    mergedPlan.deletes.includes(item._id ?? item.id));
+  const removesLegacyAnswers = strippedBio !== currentBio;
+  if (candidates.length || removesLegacyAnswers) {
+    const approved = await confirmRemoval?.(candidates, removesLegacyAnswers);
+    if (!approved) return false;
+  }
+
   // § 5.1: persist narratives + strip legacy bio region BEFORE any grant
   // create/delete, so free-text answers are saved even if a later op throws.
   await actor.update({
     "flags.naruto-d20-kaihou.wizard.narratives": { ...state.narratives },
   });
 
-  const currentBio = actor.system.details.biography.value ?? "";
-  const strippedBio = stripBiography(currentBio);
-  if (strippedBio !== currentBio) {
+  if (removesLegacyAnswers) {
     await actor.update({ "system.details.biography.value": strippedBio });
   }
 
@@ -95,7 +103,7 @@ export async function finishWizard(actor, state) {
   // Filter deletes to ids that actually exist on the actor — Foundry throws on
   // missing ids and would abort the entire flow.
   const existingIds = new Set(Array.from(actor.items ?? []).map((i) => i._id ?? i.id));
-  const deletes = mergedPlan.deletes.filter((id) => existingIds.has(id));
+  const deletes = candidates.map(item => item._id ?? item.id).filter(id => existingIds.has(id));
   if (deletes.length > 0) {
     await actor.deleteEmbeddedDocuments("Item", deletes);
   }
@@ -152,7 +160,8 @@ async function planForField(actor, field, originalState, newState) {
     const revert = oldValue != null ? revertDragDropFeat(actor, marker) : null;
     if (!(wasSet && isObject)) return revert;
     const data = await fetchItemData(actor, newValue);
-    return mergeTwo(revert, data ? applyDragDropFeat(data, marker) : null);
+    if (!data) throw new Error("Cannot resolve the selected item for " + field);
+    return mergeTwo(revert, applyDragDropFeat(data, marker));
   }
 
   if (field === "q4_affinity") {
@@ -203,19 +212,19 @@ async function planForField(actor, field, originalState, newState) {
     return revert;
   }
 
-  // Q10 coupled — anchor on flaw, skip bonus feat (handled in the same plan).
-  if (field === "q10_bonus_feat_uuid") return null;
-  if (field === "q10_flaw_uuid") {
+  // Either member can change independently. Plan a pair exactly once.
+  if (field === "q10_bonus_feat_uuid" || field === "q10_flaw_uuid") {
+    if (field === "q10_bonus_feat_uuid" &&
+        JSON.stringify(originalState.q10_flaw_uuid) !== JSON.stringify(newState.q10_flaw_uuid)) return null;
     const hadOld =
       originalState.q10_flaw_uuid != null || originalState.q10_bonus_feat_uuid != null;
     const revert = hadOld ? revertQ10Coupled(actor) : null;
     const flawRef = newState.q10_flaw_uuid;
     const bonusRef = newState.q10_bonus_feat_uuid;
-    const flawData = flawRef && typeof flawRef === "object"
-      ? await fetchItemData(actor, flawRef) : null;
-    const bonusData = bonusRef && typeof bonusRef === "object"
-      ? await fetchItemData(actor, bonusRef) : null;
-    if (!flawData && !bonusData) return revert;
+    if (!flawRef && !bonusRef) return revert;
+    const resolve = ref => fetchItemData(actor, typeof ref === "string" ? { _id: ref } : ref);
+    const [flawData, bonusData] = await Promise.all([resolve(flawRef), resolve(bonusRef)]);
+    if (!flawData || !bonusData) throw new Error("Cannot resolve the flaw and bonus feat pair.");
     return mergeTwo(revert, applyQ10Coupled(flawData, bonusData));
   }
 
@@ -298,7 +307,7 @@ async function fetchItemData(actor, ref) {
   } else if (ref.id && ref.pack) {
     doc = await fromUuid(`Compendium.${ref.pack}.Item.${ref.id}`);
   } else if (ref._id) {
-    doc = actor.items.get(ref._id);
+    doc = actor.items.find(item => item.id === ref._id || item._id === ref._id);
   }
   return doc?.toObject?.() ?? null;
 }

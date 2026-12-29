@@ -74,7 +74,7 @@
 @use "components/index";
 
 // The bespoke databook character sheet is GLOBAL, scoped only by its own
-// guaranteed form class (.kaihou-databook-form, hardcoded in the template) — NOT
+// ApplicationV2 class (.kaihou-databook-form) — NOT
 // by the theme's body.naruto-zen / .naruto-zen-target tagging. Choosing the
 // Kaihou sheet must lay it out correctly regardless of the zen-theme toggle, so
 // its structural CSS can never depend on the theme render-hook tagging.

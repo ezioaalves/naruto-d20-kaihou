@@ -3,15 +3,12 @@
  *
  * Scope: applied inside `body.naruto-zen .naruto-zen-target { ... }`.
  * `&` resolves to `.naruto-zen-target`. We further qualify with PF1e's
- * own classes (`.pf1.actor.sheet`, `.window-app.sheet.item`) so unrelated
+ * own classes (`.pf1.actor.sheet`, `.application.pf1.sheet.item`) so unrelated
  * apps that happen to get tagged don't pick up sheet-shaped rules.
  *
- * PF1e (v11.11) sheets are Application V1, so the outer wrapper is
- * `.window-app.sheet`. Inside, the form carries `.pf1.actor.sheet` etc.
  */
-
 // ----- Actor sheet (character + NPC) -----------------------------------------
-&.window-app.sheet.actor {
+&.application.pf1.sheet.actor:not(.kaihou-databook-form) {
     .window-content {
         background-color: var(--k-paper); background-image: var(--k-surface-washed); background-repeat: no-repeat;
         background-size: cover;
@@ -147,12 +144,12 @@
     // No striping on skill / item lists — user prefers flat parchment rows.
     // (Stripe rules previously here painted with `background:` shorthand which
     // beat the `background-color: transparent` override in `_pf1-surfaces.scss`
-    // due to higher specificity from the `.naruto-zen-target.window-app.sheet.actor`
+    // due to higher specificity from the `.naruto-zen-target.application.pf1.sheet.actor:not(.kaihou-databook-form)`
     // chain. Saved as memory: `feedback_zen_theme_lists.md`.)
 }
 
 // ----- Item sheets -----------------------------------------------------------
-&.window-app.sheet.item {
+&.application.pf1.sheet.item {
     .window-content {
         background-color: var(--k-paper); background-image: var(--k-surface-washed); background-repeat: no-repeat;
         background-size: cover;
@@ -240,7 +237,6 @@
 // ----- Window header chrome (title bar) ─────────────────────────────────────
 // Foundry's window title bar — "CHARISMATIC NINJA" etc. Force the token so it
 // reads in both modes (Foundry's default is dark text on dark chrome in dark mode).
-&.window-app .window-header,
 &.application .window-header {
     .window-title {
         color: var(--k-on-dark);

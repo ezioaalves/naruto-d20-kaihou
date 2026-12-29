@@ -1,3 +1,4 @@
+import { parse as parseBiography } from "./biography-renderer.mjs";
 import { NUKENIN_ORIGIN, villageChoice } from "./village-choices.mjs";
 
 /**
@@ -86,35 +87,6 @@ function findItemByMarker(actor, markerKey) {
   return actor?.items?.find(
     (item) => item?.flags?.["naruto-d20-kaihou"]?.wizard?.[markerKey] === true,
   ) || null;
-}
-
-/**
- * Parses narrative answers from the actor's biography HTML.
- *
- * Looks for blocks like:
- *   <h3 data-q="5">Q5: Some Title</h3><p>Answer text</p>
- *
- * @param {string} biographyHtml - HTML string from actor.system.details.biography.value
- * @returns {Object} { q1: "", q2: "", ..., q20: "", ...other: "" }
- */
-function parseNarratives(biographyHtml) {
-  const narratives = {};
-
-  if (!biographyHtml || typeof biographyHtml !== "string") {
-    return narratives;
-  }
-
-  // Match <h3 data-q="N">...</h3><p>text</p> or similar patterns
-  const regex = /<h3[^>]*data-q="(\d+)"[^>]*>.*?<\/h3>\s*<p>([^<]*)<\/p>/gs;
-
-  let match;
-  while ((match = regex.exec(biographyHtml)) !== null) {
-    const questionNum = match[1];
-    const text = match[2].trim();
-    narratives[`q${questionNum}`] = text;
-  }
-
-  return narratives;
 }
 
 /**
@@ -240,7 +212,7 @@ export function loadFromActor(actor) {
     }
   } else {
     const biographyHtml = actor?.system?.details?.biography?.value || "";
-    Object.assign(state.narratives, parseNarratives(biographyHtml));
+    Object.assign(state.narratives, parseBiography(biographyHtml).narratives);
   }
 
   return state;
@@ -317,7 +289,7 @@ export function validate(state) {
   if (!isNukenin && state.q7_relationship === "outsider" && state.q7_outsider_class_skill == null) {
     errors.push({ field: "q7_outsider_class_skill", code: "SUB_REQUIRED" });
   }
-if (state.q13_mentor_technique_uuid != null && state.q13_class_skill == null) {
+  if (state.q13_mentor_technique_uuid != null && state.q13_class_skill == null) {
     errors.push({ field: "q13_class_skill", code: "SUB_REQUIRED" });
   }
 

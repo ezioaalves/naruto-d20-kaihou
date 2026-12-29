@@ -4,7 +4,6 @@ import {
   TECHNIQUE_PACK_IDS,
   buildEmbeddedGrantData,
   findCompendiumItemByName,
-  linkRowFromDocument,
   normalizeItemName,
 } from "./item-grants.mjs";
 
@@ -38,7 +37,7 @@ export async function applySchoolPackage(actor, schoolItem, school) {
 
   const created = [];
   const missing = [];
-  const linkRows = [];
+  const sources = [];
 
   for (const grant of grants) {
     const doc = await findCompendiumItemByName(grant.name, grant.packIds, grant.type);
@@ -48,11 +47,7 @@ export async function applySchoolPackage(actor, schoolItem, school) {
       continue;
     }
 
-    // Always record the link, even if the actor already has a matching item
-    // from elsewhere (e.g. a different wizard step) — the school should still
-    // show what it grants. Only the embedded-item creation is skipped for dupes.
-    linkRows.push(linkRowFromDocument(doc));
-
+    sources.push(doc.uuid);
     if (actorHasGrant(actor, school.slug, grant.name)) continue;
 
     const itemData = buildEmbeddedGrantData(
@@ -71,10 +66,8 @@ export async function applySchoolPackage(actor, schoolItem, school) {
   if (created.length) {
     await actor.createEmbeddedDocuments("Item", created);
   }
-  if (linkRows.length) {
-    await schoolItem.update({ "system.links.supplements": linkRows });
-  }
-
+  // Keep provenance separate from Naruto's cascade-delete supplement list.
+  if (sources.length) await schoolItem.update({ [`flags.${MODULE_ID}.schoolSources`]: sources });
   if (missing.length) {
     console.warn(`${MODULE_ID} | ${schoolItem.name}: could not find in compendia: ${missing.join(", ")}`);
     ui.notifications?.warn(

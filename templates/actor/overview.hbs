@@ -1,0 +1,21 @@
+<div class="kh-overview">
+  <div data-slot="hero"></div>
+  <article class="kh-progress"><div data-slot="level"></div></article>
+  <article class="kh-defense"><h3>{{localize "PF1.Defenses"}}</h3><div data-slot="defense"></div>{{> "modules/naruto-d20-kaihou/templates/actor/resistances.hbs"}}</article>
+  <article class="kh-classes"><div data-slot="classes"></div></article>
+  <article class="kh-health"><div data-slot="health"></div><div data-slot="speed"></div></article>
+  {{> "modules/naruto-d20-kaihou/templates/actor/effects.hbs"}}
+  <article><h3>{{localize "Kaihou.Sheet.Offense"}}</h3><div class="kh-offense"></div></article>
+  <article class="kh-frequent">
+    <h3>{{localize "Kaihou.Sheet.Frequent"}}</h3>
+    {{#each kaihou.frequent}}
+      <a class="item" data-item-id="{{id}}" {{#if @root.play}}data-action="useQuickItem"{{/if}}><img src="{{img}}" alt="" inert>{{name}}</a>
+    {{else}}<a data-action="tab" data-group="primary" data-tab="combat">{{localize "PF1.Combat"}} ↗</a>{{/each}}
+  </article>
+  {{#if edit}}
+    <article class="kh-wide kh-configuration">
+      <div data-slot="race"></div><div data-slot="alignment"></div><div data-slot="deity"></div>
+      <label><input type="checkbox" name="flags.naruto-d20-kaihou.showSpells" {{checked kaihou.showSpells}}>{{localize "Kaihou.Sheet.ShowSpells"}}</label>
+    </article>
+  {{/if}}
+</div>

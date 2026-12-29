@@ -13,16 +13,16 @@
       "Community Compendium",
       "Samurai Clans"
     ],
-    "classSkills": {},
-    "changes": [
-      {
+    "classSkills": [],
+    "changes": {
+      "0b90ba58": {
         "_id": "0b90ba58",
         "formula": "1",
         "target": "bonusFeats",
         "operator": "add",
         "priority": 0
       }
-    ],
+    },
     "links": {
       "supplements": []
     }
@@ -41,7 +41,7 @@
           {
             "label": "Balance",
             "slug": "acrobatics",
-            "key": "acr"
+            "key": "acrobatics"
           },
           {
             "label": "Chakra Control",
@@ -51,7 +51,7 @@
           {
             "label": "Climb",
             "slug": "climb",
-            "key": "clm"
+            "key": "climb"
           },
           {
             "label": "Iaijutsu Focus",
@@ -61,17 +61,17 @@
           {
             "label": "Knowledge (Tactics)",
             "slug": "knowledge-arcana",
-            "key": "kar"
+            "key": "knowledge.arcana"
           },
           {
             "label": "Listen",
             "slug": "perception",
-            "key": "per"
+            "key": "perception"
           },
           {
             "label": "Swim",
             "slug": "swim",
-            "key": "swm"
+            "key": "swim"
           }
         ],
         "featSelectCount": 1,

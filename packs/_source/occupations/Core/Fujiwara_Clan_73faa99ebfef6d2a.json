@@ -12,16 +12,16 @@
       "Occupation",
       "Core"
     ],
-    "classSkills": {},
-    "changes": [
-      {
+    "classSkills": [],
+    "changes": {
+      "0b90ba58": {
         "_id": "0b90ba58",
         "formula": "1",
         "target": "bonusFeats",
         "operator": "add",
         "priority": 0
       }
-    ],
+    },
     "links": {
       "supplements": []
     }
@@ -45,7 +45,7 @@
           {
             "label": "Decipher Script",
             "slug": "linguistics",
-            "key": "lin"
+            "key": "linguistics"
           },
           {
             "label": "Genjutsu",
@@ -55,7 +55,7 @@
           {
             "label": "Knowledge (ninja lore)",
             "slug": "knowledge-ninja-lore",
-            "key": "lor"
+            "key": "lore"
           },
           {
             "label": "Ninjutsu",
@@ -65,7 +65,7 @@
           {
             "label": "Survival",
             "slug": "survival",
-            "key": "sur"
+            "key": "survival"
           }
         ],
         "featSelectCount": 1,

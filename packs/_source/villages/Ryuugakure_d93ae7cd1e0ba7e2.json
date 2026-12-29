@@ -12,19 +12,19 @@
       "Village",
       "20 Perguntas Q1"
     ],
-    "classSkills": {
-      "khi": true,
-      "ckc": true
-    },
-    "changes": [
-      {
+    "classSkills": [
+      "knowledge.history",
+      "ckc"
+    ],
+    "changes": {
+      "fb425a24": {
         "_id": "fb425a24",
         "formula": "1",
-        "target": "saves.will",
+        "target": "will",
         "operator": "add",
         "priority": 0
       }
-    ]
+    }
   },
   "img": "modules/naruto-d20-kaihou/assets/theme/icons/villages/dragon.svg"
 }

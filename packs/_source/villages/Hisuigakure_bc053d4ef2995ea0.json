@@ -12,11 +12,11 @@
       "Village",
       "20 Perguntas Q1"
     ],
-    "classSkills": {
-      "kno": true,
-      "sen": true
-    },
-    "changes": []
+    "classSkills": [
+      "knowledge.nobility",
+      "senseMotive"
+    ],
+    "changes": {}
   },
   "img": "modules/naruto-d20-kaihou/assets/theme/icons/villages/imperial.svg"
 }

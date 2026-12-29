@@ -23,7 +23,7 @@ describe("Q13 sub-picker contract", () => {
     const skill  = p.creates.find((i) => i.flags["naruto-d20-kaihou"]?.wizard?.q13MentorSkill);
     expect(mentor).toBeDefined();
     expect(skill).toBeDefined();
-    expect(skill.system.classSkills).toEqual({nin: true});
+    expect(skill.system.classSkills).toEqual(["nin"]);
     expect(p.updates["flags.naruto-d20-kaihou.wizard.q13ClassSkill"]).toBe("nin");
   });
 

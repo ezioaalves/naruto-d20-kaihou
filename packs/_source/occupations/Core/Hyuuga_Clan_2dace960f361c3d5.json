@@ -12,16 +12,16 @@
       "Occupation",
       "Core"
     ],
-    "classSkills": {},
-    "changes": [
-      {
+    "classSkills": [],
+    "changes": {
+      "0b90ba58": {
         "_id": "0b90ba58",
         "formula": "1",
         "target": "bonusFeats",
         "operator": "add",
         "priority": 0
       }
-    ],
+    },
     "links": {
       "supplements": []
     }
@@ -40,7 +40,7 @@
           {
             "label": "Balance",
             "slug": "acrobatics",
-            "key": "acr"
+            "key": "acrobatics"
           },
           {
             "label": "Chakra Control",
@@ -50,22 +50,22 @@
           {
             "label": "Hide",
             "slug": "stealth",
-            "key": "ste"
+            "key": "stealth"
           },
           {
             "label": "Intimidate",
             "slug": "intimidate",
-            "key": "int"
+            "key": "intimidate"
           },
           {
             "label": "Knowledge (behavioral science)",
             "slug": "sense-motive",
-            "key": "sen"
+            "key": "senseMotive"
           },
           {
             "label": "Knowledge (ninja lore)",
             "slug": "knowledge-ninja-lore",
-            "key": "lor"
+            "key": "lore"
           },
           {
             "label": "Ninjutsu",
@@ -75,12 +75,12 @@
           {
             "label": "Search",
             "slug": "perception",
-            "key": "per"
+            "key": "perception"
           },
           {
             "label": "Sleight of Hand",
             "slug": "sleight-of-hand",
-            "key": "slt"
+            "key": "sleightOfHand"
           },
           {
             "label": "Taijutsu",

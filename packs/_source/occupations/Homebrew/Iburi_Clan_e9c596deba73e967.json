@@ -12,16 +12,16 @@
       "Occupation",
       "Homebrew"
     ],
-    "classSkills": {},
-    "changes": [
-      {
+    "classSkills": [],
+    "changes": {
+      "0b90ba58": {
         "_id": "0b90ba58",
         "formula": "1",
         "target": "bonusFeats",
         "operator": "add",
         "priority": 0
       }
-    ],
+    },
     "links": {
       "supplements": []
     }
@@ -45,12 +45,12 @@
           {
             "label": "Escape Artist",
             "slug": "escape-artist",
-            "key": "esc"
+            "key": "escapeArtist"
           },
           {
             "label": "Hide",
             "slug": "stealth",
-            "key": "ste"
+            "key": "stealth"
           },
           {
             "label": "Ninjutsu",

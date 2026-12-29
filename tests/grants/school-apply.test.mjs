@@ -64,9 +64,7 @@ describe("applySchoolPackage", () => {
 
     expect(actor.createEmbeddedDocuments).toHaveBeenCalledTimes(1);
     expect(schoolItem.update).toHaveBeenCalledWith({
-      "system.links.supplements": [
-        expect.objectContaining({ name: "Improved Initiative" }),
-      ],
+      "flags.naruto-d20-kaihou.schoolSources": [bonusFeat.uuid],
     });
   });
 
@@ -83,9 +81,7 @@ describe("applySchoolPackage", () => {
 
     expect(actor.createEmbeddedDocuments).not.toHaveBeenCalled();
     expect(schoolItem.update).toHaveBeenCalledWith({
-      "system.links.supplements": [
-        expect.objectContaining({ name: "Improved Initiative" }),
-      ],
+      "flags.naruto-d20-kaihou.schoolSources": [bonusFeat.uuid],
     });
   });
 

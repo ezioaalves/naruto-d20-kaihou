@@ -303,7 +303,18 @@ export default class TwentyQuestionsWizard extends KaihouApplication {
     if (this._renderLock) return;
     this._renderLock = true;
     try {
-      await finishWizard(this.actor, this.wizardState);
+      const completed = await finishWizard(this.actor, this.wizardState, {
+        confirmRemoval: (items, legacy) => {
+          const lines = items.map(item => foundry.utils.escapeHTML(item.name));
+          if (legacy) lines.push(game.i18n.localize("Kaihou.LegacyAnswers"));
+          return foundry.applications.api.DialogV2.confirm({
+            window: { title: game.i18n.localize("Kaihou.RemoveAnswers") },
+            content: lines.join("<br>"),
+            defaultYes: false,
+          });
+        },
+      });
+      if (completed === false) return;
       ui.notifications?.info(
         game.i18n.localize("NARUTO_D20_KAIHOU.WIZARD.FINISH_OK"),
       );

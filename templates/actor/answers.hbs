@@ -1,0 +1,9 @@
+<details class="kh-answers" data-sync="questions"><summary>{{localize "NARUTO_D20_KAIHOU.WIZARD.TITLE"}}</summary>
+  <button type="button" class="tqw-sheet-button"><i class="fa-solid fa-scroll"></i>{{localize "NARUTO_D20_KAIHOU.WIZARD.TITLE"}}</button>
+  {{#each rows}}
+    <details data-sync="answer-{{qid}}"><summary>{{qid}} · {{question}}</summary>
+      {{#if narrative}}<p>{{narrative}}</p>{{/if}}
+      {{#if mechanical}}<small>{{mechanical}}</small>{{/if}}
+    </details>
+  {{/each}}
+</details>

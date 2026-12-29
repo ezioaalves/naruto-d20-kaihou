@@ -12,16 +12,16 @@
       "Occupation",
       "Community Compendium"
     ],
-    "classSkills": {},
-    "changes": [
-      {
+    "classSkills": [],
+    "changes": {
+      "0b90ba58": {
         "_id": "0b90ba58",
         "formula": "1",
         "target": "bonusFeats",
         "operator": "add",
         "priority": 0
       }
-    ],
+    },
     "links": {
       "supplements": []
     }
@@ -39,14 +39,14 @@
           {
             "label": "Perform (dance)",
             "slug": "perform",
-            "key": "prf"
+            "key": "perform"
           }
         ],
         "classSkillOptions": [
           {
             "label": "Balance",
             "slug": "acrobatics",
-            "key": "acr"
+            "key": "acrobatics"
           },
           {
             "label": "Chakra Control",
@@ -61,17 +61,17 @@
           {
             "label": "Hide",
             "slug": "stealth",
-            "key": "ste"
+            "key": "stealth"
           },
           {
             "label": "Knowledge (art)",
             "slug": "knowledge-history",
-            "key": "khi"
+            "key": "knowledge.history"
           },
           {
             "label": "Knowledge (ninja lore)",
             "slug": "knowledge-ninja-lore",
-            "key": "lor"
+            "key": "lore"
           },
           {
             "label": "Ninjutsu",

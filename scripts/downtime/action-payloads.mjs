@@ -32,6 +32,9 @@ export function validateActionPayload(submission) {
   const { action, payload = {} } = submission ?? {};
   if (!PRIMARY_ACTIONS.includes(action)) return { ok: false, reason: "unknown-action" };
   if (action === "technique" && !payload.itemUuid) return { ok: false, reason: "technique-no-item" };
+  if (action === "technique" && !["learn-owned", "master-owned"].includes(payload.mode)) {
+    return { ok: false, reason: "unknown-technique-mode" };
+  }
   if (action === "other" && !payload.text) return { ok: false, reason: "other-no-text" };
   return { ok: true };
 }

@@ -12,16 +12,16 @@
       "Occupation",
       "Community Compendium"
     ],
-    "classSkills": {},
-    "changes": [
-      {
+    "classSkills": [],
+    "changes": {
+      "0b90ba58": {
         "_id": "0b90ba58",
         "formula": "1",
         "target": "bonusFeats",
         "operator": "add",
         "priority": 0
       }
-    ],
+    },
     "links": {
       "supplements": []
     }
@@ -40,7 +40,7 @@
           {
             "label": "Balance",
             "slug": "acrobatics",
-            "key": "acr"
+            "key": "acrobatics"
           },
           {
             "label": "Chakra Control",
@@ -50,27 +50,27 @@
           {
             "label": "Climb",
             "slug": "climb",
-            "key": "clm"
+            "key": "climb"
           },
           {
             "label": "Intimidate",
             "slug": "intimidate",
-            "key": "int"
+            "key": "intimidate"
           },
           {
             "label": "Knowledge (Ninja lore)",
             "slug": "knowledge-ninja-lore",
-            "key": "lor"
+            "key": "lore"
           },
           {
             "label": "Knowledge (Tactics)",
             "slug": "knowledge-arcana",
-            "key": "kar"
+            "key": "knowledge.arcana"
           },
           {
             "label": "Knowledge (The Underworld)",
             "slug": "knowledge-religion",
-            "key": "kre"
+            "key": "knowledge.religion"
           },
           {
             "label": "Ninjutsu",
@@ -80,12 +80,12 @@
           {
             "label": "Spot",
             "slug": "perception",
-            "key": "per"
+            "key": "perception"
           },
           {
             "label": "Swim",
             "slug": "swim",
-            "key": "swm"
+            "key": "swim"
           },
           {
             "label": "Taijutsu",

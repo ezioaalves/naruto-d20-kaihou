@@ -1,3 +1,4 @@
+import { skillId } from "../../grants/skills.mjs";
 /**
  * Mechanic appliers for each wizard pick-type.
  *
@@ -36,9 +37,6 @@ function withWizardMarker(itemData, markerKey) {
   return out;
 }
 
-function getDeepPath(obj, path) {
-  return path.split(".").reduce((acc, k) => (acc == null ? undefined : acc[k]), obj);
-}
 
 // ─── Q4 Affinity ──────────────────────────────────────────────────────────────
 export function applyQ4Affinity(_actor, value) {
@@ -96,7 +94,7 @@ export function applyQ7Outsider(featItemData, classSkillKey) {
   const p = emptyPlan();
   const feat = { ...(featItemData ?? {}) };
   if (classSkillKey) {
-    feat.system = { ...(feat.system ?? {}), classSkills: { [classSkillKey]: true } };
+    feat.system = { ...(feat.system ?? {}), classSkills: [skillId(classSkillKey)] };
   }
   p.creates.push(withWizardMarker(feat, "q7Outsider"));
   if (classSkillKey) {
@@ -194,7 +192,7 @@ export function applyQ13Mentor(techniqueItemData, mentorFeatData, classSkillKey)
   if (mentorFeatData) {
     const feat = { ...mentorFeatData };
     if (classSkillKey) {
-      feat.system = { ...(feat.system ?? {}), classSkills: { [classSkillKey]: true } };
+      feat.system = { ...(feat.system ?? {}), classSkills: [skillId(classSkillKey)] };
     }
     p.creates.push(withWizardMarker(feat, "q13MentorSkill"));
   }

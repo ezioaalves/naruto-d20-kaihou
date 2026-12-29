@@ -84,7 +84,6 @@
 // compendium browser) keep winning via specificity — no regression there.
 // Sidebar (#sidebar-content), hotbar, and canvas are NOT .window-app /
 // .application elements, so they are unaffected.
-.window-app .window-content,
 .application .window-content {
     background-color: var(--k-paper);
     background-image: var(--k-surface-washed);
@@ -147,7 +146,6 @@ dialog.application {
     inset: unset;
 }
 
-.window-app.dialog,
 .application.dialog {
     .window-content,
     .dialog-content {
@@ -315,10 +313,10 @@ aside[role="tooltip"].pf1.source-breakdown {
 
 
 // ─── Settings forms ──────────────────────────────────────────────────────────
-.window-app.module-management,
-.window-app.permission-config,
-.window-app.client-settings,
-.window-app.settings {
+.application.module-management,
+.application.permission-config,
+.application.client-settings,
+.application.settings {
     .window-content {
         background-color: var(--k-paper); background-image: var(--k-surface-washed); background-repeat: no-repeat;
         background-size: cover;
@@ -975,4 +973,160 @@ textarea:not(.kaihou-databook-form *) {
 select.chakra-nature-select {
     color: var(--k-ink);
     background-color: var(--k-paper);
+}
+
+// PF1 12 resolves these on the themed application itself. Keep window
+// controls and UI outside the parchment content on their native palette.
+.application.pf1:is(.sheet, .item, .action, .trait-selector, .action-dialog) .window-content {
+    --pf1-control-color: var(--k-seal-deep);
+    --pf1-text-link: var(--k-seal-deep);
+
+    :is(.controls, .item-controls) a:not(.disabled, [aria-disabled="true"]) {
+        color: var(--pf1-control-color);
+        &:hover, &:focus-visible {
+            text-shadow: none;
+            background-color: var(--k-row-hover);
+            outline: 1px solid currentColor;
+            outline-offset: 1px;
+        }
+    }
+
+    :is(.controls, .item-controls) a:is(.disabled, [aria-disabled="true"]) {
+        color: var(--k-disabled);
+        opacity: 1;
+        text-shadow: none;
+        cursor: default;
+    }
+}
+
+.application.pf1.item .window-content {
+
+    :is(.hint, .info.placeholder, .source, .source-info) {
+        color: var(--k-secondary);
+    }
+
+    .tab.advanced .active-effects .active-effect-list .list-header {
+        --pf1-control-color: var(--k-on-dark);
+        background: var(--k-table-head);
+        color: var(--k-on-dark);
+        h4, .controls a {
+            color: var(--k-on-dark);
+            text-shadow: none;
+        }
+    }
+}
+
+.application.pf1.changelog .window-content {
+    --pf1-text-link: var(--k-seal-deep);
+    --color-text-subtle: var(--k-secondary);
+    color: var(--k-ink);
+
+    :is(.content, footer, .version-cycle) a {
+        color: var(--k-seal-deep);
+        &:hover { text-decoration: underline; text-shadow: none; }
+    }
+    .version-cycle a:not([data-action]) { color: var(--k-disabled); }
+    .version-header { color: var(--k-ink); }
+    nav.section-navigation { flex-wrap: wrap; }
+    nav.section-navigation a.tab,
+    aside.sidebar .version-group .version-list li.version {
+        background: var(--k-paper-raised);
+        color: var(--k-ink);
+        text-shadow: none;
+        &:hover { box-shadow: inset 0 -2px currentColor; }
+        &.active {
+            background: var(--k-seal-deep);
+            color: var(--k-on-dark);
+            --color-text-subtle: var(--k-on-dark);
+        }
+        :is(.title, .date, s) { color: inherit; }
+    }
+}
+
+.application.pf1.item .window-content {
+    .sheet-header .header-details:has(> .item-name + .content-source) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+        align-items: center;
+        gap: 3px 8px;
+        min-width: 0;
+        > .content-source {
+            position: static;
+            justify-content: flex-end;
+            .source { opacity: 1; }
+            max-width: 12em;
+            overflow-wrap: anywhere;
+            min-width: 0;
+        }
+        > :is(.summary-text, .summary) { grid-column: 1 / -1; }
+        > .item-name {
+            margin: 0;
+            height: auto;
+            color: var(--k-ink);
+            input[type=text] {
+                width: 100%;
+                min-width: 0;
+                font: 700 1.375rem/1.2 var(--k-font-display);
+                height: 1.6em;
+                padding-inline: 4px;
+                color: var(--k-ink);
+                background: var(--k-paper-raised);
+                &.unidentified { font-size: 1rem; color: var(--k-secondary); }
+            }
+            .clarifier { color: var(--k-secondary); }
+        }
+        input.level { min-width: 4em; }
+    }
+
+    .sidebar .form-fields { align-items: center; }
+    :is(.sidebar, .header-details) input:is([type=text], [type=number]) {
+        color: var(--k-ink);
+        &::placeholder { color: var(--k-secondary); opacity: 1; }
+    }
+
+    .actions .item-list-header {
+        background: var(--k-table-head);
+        &, h3, .item-uses i, .item-controls a:not(.disabled) { color: var(--k-on-dark); }
+    }
+    :is(.card-notes, .actions .action-part, .item-link) a:not(.disabled, [aria-disabled=true]) {
+        color: var(--k-seal-deep);
+        &:hover { text-decoration: underline; }
+    }
+}
+
+.application.pf1 .window-content :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--k-seal-deep);
+    outline-offset: 1px;
+    box-shadow: 0 0 0 4px var(--k-on-dark);
+}
+
+.application.pf1.sheet.item .window-content {
+    --color-text-subtle: var(--k-secondary);
+
+    .tab table thead th {
+        background: var(--k-table-head);
+        color: var(--k-on-dark);
+        text-shadow: none;
+    }
+    .sidebar .unit, .action-part .item-uses :is(.sep, .max),
+    .item-list .item .item-detail.item-priority {
+        color: var(--k-secondary);
+        opacity: 1;
+    }
+    a:is(.html-editor, .trait-selector, .entry-selector):not(.disabled) {
+        color: var(--k-seal-deep);
+        opacity: 1;
+    }
+}
+
+// PF1 uses the same info-box cap on hazard, vehicle and spellcasting sheets.
+.application.pf1.sheet:is(.vehicle, .haunt, .trap, .spellcasting) .window-content .info-box > h5 {
+    background: var(--k-table-head);
+    color: var(--k-on-dark);
+    text-shadow: none;
+    :is(a.rollable, .unit) { color: inherit; }
+}
+
+.application.naruto-d20-technique-sheet .window-content .item-list-header .perform-hint {
+    color: var(--k-on-dark);
 }

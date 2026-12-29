@@ -1,0 +1,13 @@
+<article class="kh-ready">
+  <h3>{{localize "Kaihou.Sheet.Ready"}} <a data-action="tab" data-tab="chakra" data-group="primary">{{localize "NarutoD20.ChakraTab.Label"}} ↗</a></h3>
+  {{#each kaihou.catalogue.favorites}}
+    <div class="item kh-ready-row" data-item-id="{{id}}" data-disc="{{disc}}">
+      <img src="{{img}}" alt=""><strong data-kh-action="open" data-id="{{id}}">{{name}}</strong><span>{{discipline}}</span>
+      <span>{{localize "NarutoD20.Technique.Rank.Label"}} {{rank}}</span><b>{{chakraCost}} CP</b>
+      <div>{{#if @root.editable}}{{#unless learning.effectivelyLearned}}<button type="button" data-kh-action="learn" data-id="{{id}}">{{localize "Kaihou.Sheet.Learn"}}</button>{{/unless}}{{/if}}
+      {{#if (and @root.play (and hasActions canUse))}}<button type="button" data-action="useItem">{{localize "Kaihou.Sheet.Use"}}</button>{{/if}}</div>
+    </div>
+  {{else}}
+    <a data-action="tab" data-group="primary" data-tab="chakra">{{localize "NarutoD20.App.BrowseTechniques"}} ↗</a>
+  {{/each}}
+</article>

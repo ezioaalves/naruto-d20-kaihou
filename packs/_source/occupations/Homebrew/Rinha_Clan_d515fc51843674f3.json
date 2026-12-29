@@ -12,16 +12,16 @@
       "Occupation",
       "Homebrew"
     ],
-    "classSkills": {},
-    "changes": [
-      {
+    "classSkills": [],
+    "changes": {
+      "0b90ba58": {
         "_id": "0b90ba58",
         "formula": "1",
         "target": "bonusFeats",
         "operator": "add",
         "priority": 0
       }
-    ],
+    },
     "links": {
       "supplements": []
     }
@@ -45,7 +45,7 @@
           {
             "label": "Knowledge (earth and life sciences)",
             "slug": "knowledge-nature",
-            "key": "kna"
+            "key": "knowledge.nature"
           },
           {
             "label": "Ninjutsu",
@@ -55,17 +55,17 @@
           {
             "label": "Search",
             "slug": "perception",
-            "key": "per"
+            "key": "perception"
           },
           {
             "label": "Survival",
             "slug": "survival",
-            "key": "sur"
+            "key": "survival"
           },
           {
             "label": "Treat Injury",
             "slug": "heal",
-            "key": "hea"
+            "key": "heal"
           }
         ],
         "featSelectCount": 1,

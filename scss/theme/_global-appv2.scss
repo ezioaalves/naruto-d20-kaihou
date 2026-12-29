@@ -14,8 +14,13 @@
             colors.$nzen-linear-gradient-second
         );
         .window-title {
-            font-family: colors.$font-secondary;
-            font-size: 1.25rem;
+            font-family: var(--k-font-display);
+            align-self: center;
+            margin: 0;
+            padding-block: 0;
+            line-height: 1.2;
+            height: auto;
+            font-size: min(1.125rem, calc(var(--header-height, 32px) * 0.65));
             color: var(--k-on-dark);
         }
     }

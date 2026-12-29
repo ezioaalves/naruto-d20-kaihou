@@ -12,19 +12,19 @@
       "Village",
       "20 Perguntas Q1"
     ],
-    "classSkills": {
-      "kar": true,
-      "int": true
-    },
-    "changes": [
-      {
+    "classSkills": [
+      "knowledge.arcana",
+      "intimidate"
+    ],
+    "changes": {
+      "095886bf": {
         "_id": "095886bf",
         "formula": "1",
-        "target": "saves.fort",
+        "target": "fort",
         "operator": "add",
         "priority": 0
       }
-    ]
+    }
   },
   "img": "modules/naruto-d20-kaihou/assets/theme/icons/villages/lion.svg"
 }

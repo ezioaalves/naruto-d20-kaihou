@@ -12,16 +12,16 @@
       "Occupation",
       "Core"
     ],
-    "classSkills": {},
-    "changes": [
-      {
+    "classSkills": [],
+    "changes": {
+      "0b90ba58": {
         "_id": "0b90ba58",
         "formula": "1",
         "target": "bonusFeats",
         "operator": "add",
         "priority": 0
       }
-    ],
+    },
     "links": {
       "supplements": []
     }
@@ -40,17 +40,17 @@
           {
             "label": "Acrobatics",
             "slug": "acrobatics",
-            "key": "acr"
+            "key": "acrobatics"
           },
           {
             "label": "Appraise",
             "slug": "appraise",
-            "key": "apr"
+            "key": "appraise"
           },
           {
             "label": "Bluff",
             "slug": "bluff",
-            "key": "blf"
+            "key": "bluff"
           },
           {
             "label": "Chakra Control",
@@ -60,32 +60,32 @@
           {
             "label": "Climb",
             "slug": "climb",
-            "key": "clm"
+            "key": "climb"
           },
           {
             "label": "Craft Armor",
             "slug": "craft-armor",
-            "key": "crf"
+            "key": "craft"
           },
           {
             "label": "Diplomacy",
             "slug": "diplomacy",
-            "key": "dip"
+            "key": "diplomacy"
           },
           {
             "label": "Disable Device",
             "slug": "disable-device",
-            "key": "dev"
+            "key": "disableDevice"
           },
           {
             "label": "Disguise",
             "slug": "disguise",
-            "key": "dis"
+            "key": "disguise"
           },
           {
             "label": "Escape Artist",
             "slug": "escape-artist",
-            "key": "esc"
+            "key": "escapeArtist"
           },
           {
             "label": "Fly",
@@ -105,72 +105,72 @@
           {
             "label": "Handle Animal",
             "slug": "handle-animal",
-            "key": "han"
+            "key": "handleAnimal"
           },
           {
             "label": "Heal",
             "slug": "heal",
-            "key": "hea"
+            "key": "heal"
           },
           {
             "label": "Intimidate",
             "slug": "intimidate",
-            "key": "int"
+            "key": "intimidate"
           },
           {
             "label": "Knowledge Arcana",
             "slug": "knowledge-arcana",
-            "key": "kar"
+            "key": "knowledge.arcana"
           },
           {
             "label": "Knowledge Dungeoneering",
             "slug": "knowledge-dungeoneering",
-            "key": "kdu"
+            "key": "knowledge.dungeoneering"
           },
           {
             "label": "Knowledge Engineering",
             "slug": "knowledge-engineering",
-            "key": "ken"
+            "key": "knowledge.engineering"
           },
           {
             "label": "Knowledge History",
             "slug": "knowledge-history",
-            "key": "khi"
+            "key": "knowledge.history"
           },
           {
             "label": "Knowledge Local",
             "slug": "knowledge-local",
-            "key": "klo"
+            "key": "knowledge.local"
           },
           {
             "label": "Knowledge Nature",
             "slug": "knowledge-nature",
-            "key": "kna"
+            "key": "knowledge.nature"
           },
           {
             "label": "Knowledge Ninja Lore",
             "slug": "knowledge-ninja-lore",
-            "key": "lor"
+            "key": "lore"
           },
           {
             "label": "Knowledge Nobility",
             "slug": "knowledge-nobility",
-            "key": "kno"
+            "key": "knowledge.nobility"
           },
           {
             "label": "Knowledge Planes",
             "slug": "knowledge-planes",
-            "key": "kpl"
+            "key": "knowledge.planes"
           },
           {
             "label": "Knowledge Religion",
             "slug": "knowledge-religion",
-            "key": "kre"
+            "key": "knowledge.religion"
           },
           {
             "label": "Linguistics",
             "slug": "linguistics",
-            "key": "lin"
+            "key": "linguistics"
           },
           {
             "label": "Ninjutsu",
@@ -180,52 +180,52 @@
           {
             "label": "Perception",
             "slug": "perception",
-            "key": "per"
+            "key": "perception"
           },
           {
             "label": "Perform",
             "slug": "perform",
-            "key": "prf"
+            "key": "perform"
           },
           {
             "label": "Profession",
             "slug": "profession",
-            "key": "pro"
+            "key": "profession"
           },
           {
             "label": "Ride",
             "slug": "ride",
-            "key": "rid"
+            "key": "ride"
           },
           {
             "label": "Sense Motive",
             "slug": "sense-motive",
-            "key": "sen"
+            "key": "senseMotive"
           },
           {
             "label": "Sleight Of Hand",
             "slug": "sleight-of-hand",
-            "key": "slt"
+            "key": "sleightOfHand"
           },
           {
             "label": "Spellcraft",
             "slug": "spellcraft",
-            "key": "spl"
+            "key": "spellcraft"
           },
           {
             "label": "Stealth",
             "slug": "stealth",
-            "key": "ste"
+            "key": "stealth"
           },
           {
             "label": "Survival",
             "slug": "survival",
-            "key": "sur"
+            "key": "survival"
           },
           {
             "label": "Swim",
             "slug": "swim",
-            "key": "swm"
+            "key": "swim"
           },
           {
             "label": "Taijutsu",
@@ -235,7 +235,7 @@
           {
             "label": "Use Magic Device",
             "slug": "use-magic-device",
-            "key": "umd"
+            "key": "useMagicDevice"
           }
         ],
         "featSelectCount": 1,

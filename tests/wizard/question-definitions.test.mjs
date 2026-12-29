@@ -91,7 +91,6 @@ describe("QUESTION_DEFINITIONS", () => {
 });
 
 describe("browse config kind validation", () => {
-  const ALLOWED_KINDS = ["pack", "pf1Browser", "compendium"];
   const questions = QUESTION_DEFINITIONS;
 
   // `browse` may be a single config or an array of targets (one button each).
@@ -102,21 +101,11 @@ describe("browse config kind validation", () => {
     return out;
   };
 
-  it("every browse config uses an allowed kind", () => {
+  it("links each browse button directly to a package and pack", () => {
     for (const q of questions) {
       for (const b of collectBrowses(q)) {
-        expect(ALLOWED_KINDS).toContain(b.kind);
-      }
-    }
-  });
-
-  it("compendium-kind browse configs have a pack field", () => {
-    for (const q of questions) {
-      for (const b of collectBrowses(q)) {
-        if (b.kind === "compendium") {
-          expect(typeof b.pack).toBe("string");
-          expect(b.pack.length).toBeGreaterThan(0);
-        }
+        expect(b.kind).toBe("pack");
+        expect(b.id).toMatch(/^[\w-]+\.[\w-]+$/);
       }
     }
   });

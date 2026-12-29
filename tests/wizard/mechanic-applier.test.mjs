@@ -77,7 +77,7 @@ describe("applyQ7Loyalist (pack feat)", () => {
 describe("applyQ7Outsider (pack feat)", () => {
   it("creates the marked pack feat with the chosen class skill and snapshot flag", () => {
     const plan = applyQ7Outsider(packFeat("Village Outsider"), "sur");
-    expect(plan.creates[0].system.classSkills).toEqual({ sur: true });
+    expect(plan.creates[0].system.classSkills).toEqual(["survival"]);
     expect(plan.creates[0].flags["naruto-d20-kaihou"].wizard.q7Outsider).toBe(true);
     expect(plan.updates).toEqual({
       "flags.naruto-d20-kaihou.wizard.q7OutsiderClassSkill": "sur",
@@ -215,7 +215,7 @@ describe("applyQ13Mentor (pack Mentor's Lesson)", () => {
     expect(tech.system.learning.learned).toBe(true);
     expect(tech.flags["naruto-d20-kaihou"].wizard.q13Mentor).toBe(true);
     expect(feat.name).toBe("Mentor's Lesson");
-    expect(feat.system.classSkills).toEqual({ gen: true });
+    expect(feat.system.classSkills).toEqual(["gnj"]);
     expect(feat.flags["naruto-d20-kaihou"].wizard.q13MentorSkill).toBe(true);
     expect(plan.updates["flags.naruto-d20-kaihou.wizard.q13ClassSkill"]).toBe("gen");
   });

@@ -10,7 +10,7 @@ import {
   recordResult,
 } from "./ledger.mjs";
 import { validateSubmission } from "./messages.mjs";
-import { validateActionPayload } from "./action-payloads.mjs";
+import { validateActionPayload, decideRollPolicy } from "./action-payloads.mjs";
 
 const MODULE_ID = "naruto-d20-kaihou";
 
@@ -81,6 +81,10 @@ export async function promptCurrentBlock(block) {
   }
   const chosen = block ?? suggestion.block;
   const id = makeBlockId(suggestion.calendarId, suggestion.date, chosen);
+  if (getLedger()[id]) {
+    ui.notifications.warn(game.i18n.localize("Kaihou.BlockExists"));
+    return null;
+  }
   const recipients = resolveRecipients(await ensureRoster(), resolveActorFor);
   let record = createBlockRecord({
     id,
@@ -113,22 +117,34 @@ async function runAndRecord(submissionId) {
   const current = getCurrentBlockRecord();
   if (!current) return null;
   const sub = current.submissions[submissionId];
-  if (!sub) return null;
+  if (!sub || sub.action !== "technique" || sub.rollResult) return null;
   const { runTechniqueAttempt, getTechniqueApi } = await import("./technique-adapter.mjs");
   const result = await runTechniqueAttempt({
     submission: sub,
     api: getTechniqueApi(),
     resolveItem: (uuid) => (typeof fromUuid === "function" ? fromUuid(uuid) : null),
   });
-  return writeRecord(recordResult(current, submissionId, result));
+  const latest = getLedger()[current.id];
+  return writeRecord(recordResult(latest, submissionId, result));
+}
+
+// Serialize GM mutations. Two players can submit against the same ledger tick.
+let pending = Promise.resolve();
+function enqueue(operation) {
+  pending = pending.then(operation, operation);
+  return pending;
 }
 
 export async function runSubmission(submissionId) {
   if (!submissionId) return null;
-  return runAndRecord(submissionId);
+  return enqueue(() => runAndRecord(submissionId));
 }
 
-export async function closeBlockCollection() {
+export function closeBlockCollection() {
+  return enqueue(closeCurrentBlock);
+}
+
+async function closeCurrentBlock() {
   const r = getCurrentBlockRecord();
   if (!r) {
     ui.notifications?.warn("No open block to close.");
@@ -180,26 +196,28 @@ async function onModeChange(on) {
 }
 
 /** Called as GM when a player submits an action. */
-async function onSubmitAction(submission) {
+function onSubmitAction(submission) {
+  const senderId = this.socketdata?.userId;
+  return enqueue(() => acceptSubmission(senderId, submission));
+}
+
+async function acceptSubmission(userId, submission) {
   const record = getCurrentBlockRecord();
-  const check = validateSubmission(record, { userId: submission.userId, submission }, userOwnsActor);
-  if (!check.ok) {
-    console.warn(`${MODULE_ID} | rejected submission: ${check.reason}`);
-    return;
-  }
-  const payloadCheck = validateActionPayload(submission);
-  if (!payloadCheck.ok) {
-    console.warn(`${MODULE_ID} | rejected payload: ${payloadCheck.reason}`);
-    return;
-  }
-  await writeRecord(upsertSubmission(record, submission));
-  if (submission.rollPolicy === "auto" && submission.action === "technique") {
-    await runAndRecord(submission.id);
-  }
+  if (!userId || !submission || submission.blockId !== record?.id) return false;
+  const check = validateSubmission(record, { userId, submission }, userOwnsActor);
+  if (!check.ok || !validateActionPayload(submission).ok) return false;
+  const recipient = record.recipients.find(r => r.userId === userId && r.actorUuid === submission.actorUuid);
+  if (recipient?.status !== "pending" || !submission.id || submission.id in record.submissions) return false;
+  const rollPolicy = decideRollPolicy(submission.action, submission.requestScene);
+  await writeRecord(upsertSubmission(record, {
+    ...submission, actorName: recipient.actorName, rollPolicy, rollResult: null,
+  }));
+  if (rollPolicy === "auto") await runAndRecord(submission.id);
   // Live-refresh the GM console if it's open. Dynamic import: gm-console.mjs
   // statically imports this module, so a static import here would be a cycle.
   const { default: DowntimeConsole } = await import("../apps/downtime/gm-console.mjs");
   DowntimeConsole.instance?.render(false);
+  return true;
 }
 
 /** Register the four socketlib handlers. Called from kaihou.mjs on socketlib.ready. */
@@ -245,11 +263,7 @@ export function registerDowntimeKernel() {
     runSubmission,
     closeBlockCollection,
     postBlockSummary,
-    closeCollection: async () => {
-      const r = getCurrentBlockRecord();
-      if (!r) { ui.notifications?.warn("No open block to close."); return null; }
-      return writeRecord(closeCollection(r));
-    },
+    closeCollection: closeBlockCollection,
     resolveBlock: async (id) => {
       const ledger = getLedger();
       if (!ledger[id]) return null;

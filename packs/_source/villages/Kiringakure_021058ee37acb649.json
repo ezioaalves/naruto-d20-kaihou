@@ -12,19 +12,19 @@
       "Village",
       "20 Perguntas Q1"
     ],
-    "classSkills": {
-      "rid": true,
-      "sur": true
-    },
-    "changes": [
-      {
+    "classSkills": [
+      "ride",
+      "survival"
+    ],
+    "changes": {
+      "26cc1eba": {
         "_id": "26cc1eba",
         "formula": "1",
         "target": "init",
         "operator": "add",
         "priority": 0
       }
-    ]
+    }
   },
   "img": "modules/naruto-d20-kaihou/assets/theme/icons/villages/unicorn.svg"
 }

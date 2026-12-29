@@ -44,9 +44,11 @@ def test_grants_bonus_feat_change():
     data = generate_schools.generate_one(_active_fixture_school())
     changes = data["system"]["changes"]
     assert len(changes) == 1
-    assert changes[0]["target"] == "bonusFeats"
-    assert changes[0]["operator"] == "add"
-    assert changes[0]["formula"] == "1"
+    change, = changes.values()
+    assert changes[change["_id"]] == change
+    assert change["target"] == "bonusFeats"
+    assert change["operator"] == "add"
+    assert change["formula"] == "1"
 
 
 def test_has_foundry_leveldb_key():

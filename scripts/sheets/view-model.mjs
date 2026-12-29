@@ -63,7 +63,7 @@ function buildMissions(m = {}) {
   return { counts, total };
 }
 
-function buildResources(sys = {}, nd = {}) {
+function buildResources(sys, nd, actor) {
   const hp = sys.attributes?.hp ?? {};
   const pool = nd?.chakra?.pool ?? {};
   const reserve = nd?.chakra?.reserve ?? {};
@@ -81,7 +81,7 @@ function buildResources(sys = {}, nd = {}) {
       ref: num(saves.ref?.total),
       will: num(saves.will?.total),
     },
-    per: num(sys.skills?.per?.mod),
+    per: num(actor?.getSkillInfo?.("perception")?.mod),
   };
 }
 
@@ -102,7 +102,7 @@ function buildNatures(nd = {}, kh = {}) {
   };
 }
 
-export function buildKaihouViewModel(actor) {
+export function buildKaihouViewModel(actor, { charts = true, resources = true } = {}) {
   const sys = actor?.system ?? {};
   const flags = actor?.flags ?? {};
   const kh = flags[KH] ?? {};
@@ -122,11 +122,11 @@ export function buildKaihouViewModel(actor) {
         race:   sys.details?.race   ?? "",
       },
     },
-    radars: {
+    radars: charts && {
       abilities: ABILITY_AXES.map((k) => ({ key: k, label: k.toUpperCase(), value: num(sys.abilities?.[k]?.total) })),
-      disciplines: DISCIPLINE_AXES.map((a) => ({ ...a, value: num(sys.skills?.[a.key]?.rank) })),
+      disciplines: DISCIPLINE_AXES.map((a) => ({ ...a, value: num(actor?.getSkillInfo?.(a.key)?.rank) })),
     },
     natures: buildNatures(nd, kh),
-    resources: buildResources(sys, nd),
+    resources: resources && buildResources(sys, nd, actor),
   };
 }

@@ -32,8 +32,8 @@ def test_generate_one_basic_shape():
 
 def test_class_skills_translated_to_pf1e_keys():
     data = generate_villages.generate_one(FIXTURE_PATH, MAPPING_PATH)
-    # fixture uses acrobatics + knowledge-history → acr + khi
-    assert data["system"]["classSkills"] == {"acr": True, "khi": True}
+    # fixture uses acrobatics + knowledge-history
+    assert data["system"]["classSkills"] == ["acrobatics", "knowledge.history"]
 
 
 def test_unknown_skill_slug_raises():
@@ -62,35 +62,35 @@ def test_minor_benefit_hp(tmp_path):
     fp = _make_fixture(tmp_path, "hp", 2)
     data = generate_villages.generate_one(fp, MAPPING_PATH)
     changes = data["system"]["changes"]
-    assert any(c["target"] == "mhp" and c["formula"] == "2" and c["operator"] == "add" for c in changes)
+    assert any(c["target"] == "mhp" and c["formula"] == "2" and c["operator"] == "add" for c in changes.values())
 
 
 def test_minor_benefit_init(tmp_path):
     fp = _make_fixture(tmp_path, "init", 1)
     data = generate_villages.generate_one(fp, MAPPING_PATH)
-    assert any(c["target"] == "init" and c["formula"] == "1" for c in data["system"]["changes"])
+    assert any(c["target"] == "init" and c["formula"] == "1" for c in data["system"]["changes"].values())
 
 
 def test_minor_benefit_damage(tmp_path):
     fp = _make_fixture(tmp_path, "damage", 1)
     data = generate_villages.generate_one(fp, MAPPING_PATH)
-    assert any(c["target"] == "damage" and c["formula"] == "1" for c in data["system"]["changes"])
+    assert any(c["target"] == "damage" and c["formula"] == "1" for c in data["system"]["changes"].values())
 
 
 def test_minor_benefit_starting_boat(tmp_path):
     fp = _make_fixture(tmp_path, "starting_boat", 1)
     data = generate_villages.generate_one(fp, MAPPING_PATH)
-    assert data["system"]["changes"] == []
+    assert data["system"]["changes"] == {}
     assert "starting boat" in data["system"]["description"]["value"].lower()
     mapper = generate_villages.SkillKeyMapper(MAPPING_PATH)
-    assert mapper.translate("athletics") == "ath"
+    assert mapper.translate("athletics") == "athletics"
 
 
-@pytest.mark.parametrize("kind,target", [("will", "saves.will"), ("fort", "saves.fort"), ("ref", "saves.ref")])
+@pytest.mark.parametrize("kind,target", [("will", "will"), ("fort", "fort"), ("ref", "ref")])
 def test_minor_benefit_saves(tmp_path, kind, target):
     fp = _make_fixture(tmp_path, kind, 1)
     data = generate_villages.generate_one(fp, MAPPING_PATH)
-    assert any(c["target"] == target and c["formula"] == "1" for c in data["system"]["changes"])
+    assert any(c["target"] == target and c["formula"] == "1" for c in data["system"]["changes"].values())
 
 
 def test_minor_benefit_action_point(tmp_path):
@@ -111,7 +111,7 @@ def test_minor_benefit_point_build_doc_only(tmp_path):
     fp = _make_fixture(tmp_path, "point_build", 2)
     data = generate_villages.generate_one(fp, MAPPING_PATH)
     # No mechanical change for point_build
-    assert data["system"].get("changes", []) == []
+    assert data["system"]["changes"] == {}
     # But description should mention the +2 point-buy
     desc = data["system"].get("description", {}).get("value", "")
     assert "+2" in desc and ("point" in desc.lower() or "build" in desc.lower())

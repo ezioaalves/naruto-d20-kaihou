@@ -24,7 +24,7 @@ $discipline-color: (
 );
 
 // ----- Chakra tab ------------------------------------------------------------
-.tab.chakra {
+&:not(.kaihou-databook-form) .tab.chakra {
     background-color: var(--k-paper); background-image: var(--k-surface-washed); background-repeat: no-repeat; background-position: top center;
     background-size: cover;
     padding: 0.5rem;
@@ -303,7 +303,7 @@ $discipline-color: (
 }
 
 // ----- Technique item sheet --------------------------------------------------
-&.window-app.technique {
+&.application.technique {
     .window-content {
         background-color: var(--k-paper); background-image: var(--k-surface-washed); background-repeat: no-repeat;
         background-size: cover;
@@ -456,7 +456,7 @@ $discipline-color: (
 
 // ----- Technique compendium browser -----------------------------------------
 .technique-browser,
-&.window-app.compendium-browser {
+&.application.compendium-browser {
     .window-content {
         background-color: var(--k-paper); background-image: var(--k-surface-washed); background-repeat: no-repeat;
         background-size: cover;

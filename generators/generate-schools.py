@@ -145,11 +145,12 @@ def generate_one(school: dict[str, Any]) -> dict[str, Any]:
     validate_school(school)
     uuid = generate_uuid(school["slug"])
     techniques = [t["name"] for t in school["starting_techniques"]]
+    bonus = _bonus_feat_change()
     system: dict[str, Any] = {
         "subType": "trait",
         "description": {"value": _description_to_html(school)},
         "tags": school.get("tags", []),
-        "changes": [_bonus_feat_change()],
+        "changes": {bonus["_id"]: bonus},
     }
     out: dict[str, Any] = {
         "_id": uuid,

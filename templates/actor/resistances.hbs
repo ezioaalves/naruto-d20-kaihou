@@ -1,0 +1,7 @@
+<div class="kh-resistances">
+  {{#each kaihou.defenses.dr}}<span>{{localize "PF1.DamRed"}} · {{text}}</span>{{/each}}
+  {{#each kaihou.defenses.eres}}<span>{{localize "PF1.EnRes"}} · {{text}}</span>{{/each}}
+  {{#each kaihou.defenses.conditions}}<span>{{text}}</span>{{/each}}
+  {{#each kaihou.defenses.immunities}}<span>{{localize "PF1.Immune"}} · {{text}}</span>{{/each}}
+  {{#each kaihou.defenses.dv}}<span>{{localize "PF1.DamVuln"}} · {{text}}</span>{{/each}}
+</div>

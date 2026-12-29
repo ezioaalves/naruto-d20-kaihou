@@ -1,23 +1,31 @@
-# Cross-module contract: naruto-d20 ⇄ naruto-d20-kaihou
+# Kaihou integration with PF1 12 and Naruto D20 3
 
-Kaihou ships a campaign character sheet (`KaihouCharacterSheet extends
-pf1.applications.actor.ActorSheetPFCharacter`). For naruto-d20's chakra-tab
-injection and synckit button to keep working on it, both sides honour:
+## Actor sheets
 
-## naruto-d20 keeps stable (already true today)
-- Injects the chakra tab via `ActorSheetPF.prototype._renderInner`, appending:
-  - `<a data-tab="chakra" data-group="primary">` into `nav.sheet-navigation.tabs[data-group='primary']`
-  - the chakra panel into `section.primary-body`
-- The synckit button via `ActorSheetPF.prototype._getHeaderButtons`.
+PF1 owns the actor form, editability, permission checks, tab navigation and mechanical parts.
+Kaihou registers subclasses of `CharacterSheetPF` and `NPCSheetPF` at init. Both use the
+same sheet mixin and preserve the existing sheet name for saved configurations.
 
-## Kaihou guarantees
-- Its sheet preserves both anchor selectors (never removes nav or primary-body).
-- It only ADDS sibling nodes; it never re-renders chakra fields itself.
+- Naruto extends the parent sheet parts and tabs at setup. Read `super.PARTS` dynamically
+  and call the parent `_getTabsConfig` before adding Bingo-book (`identity`). Never edit the shared tab array.
+- Keep the PF1 main root, notification partial, primary tab attributes and part slots. Naruto
+  supplies Chakra, Hero Statistics, learn checks and Sync Techniques. Respect `hasChakra`.
+- Add answers only when the Biography part renders for an owner. Its editor belongs to PF1.
+  Bind events to each new part once. When PF1 selects Limited, render only the public
+  Bingo-book projection. Keep the actor, notes and answers out of its template context.
+- Only GMs configure `flags.naruto-d20-kaihou.bingoBookVisibility`. Omitted sections are private.
+  The optional `flags.naruto-d20-kaihou.showSpells` controls tab visibility for existing spell
+  profiles. Hiding the tab leaves PF1 spell data intact.
+- Read discipline ranks through `actor.getSkillInfo(id)`. The five Naruto IDs remain
+  `nin`, `gnj`, `tai`, `fui` and `ckc`. Store PF1 class skill IDs as arrays on items.
 
-## Optional (nice-to-have) general getters for naruto-d20
-Purely general-purpose, usable by any sheet — not Kaihou-specific:
-1. A documented getter for affinities + advanced/Kekkei-Genkai nature
-   (Kaihou currently reads `flags["naruto-d20"].chakra.nature.{primary,secondary}`
-   for basics and falls back to a Kaihou flag for the advanced nature).
-2. A documented export of the discipline→skill-key map
-   (Kaihou currently hard-codes `nin/fui/ckc/tai/gnj`).
+## Grants and downtime
+
+Kaihou handles only items carrying its own flags. Naruto applies its own occupations and
+cascades removal of PF1 supplements by compendium source. Record Kaihou provenance separately
+in `schoolSources`, `schoolGrant` and `occupationGrant`. Revert only children of the removed
+parent with explicit confirmation. Actor counters share a per-actor queue on the creating client.
+
+Use `game.modules.get("naruto-d20").api` for technique queries and attempts. Socketlib routes
+player submissions to the GM. Validate its sender against the open block, assigned character
+and item owner. Calendaria supplies clock and block suggestions when available.

@@ -53,8 +53,20 @@ globalThis.game = {
   },
 };
 
-import {finishWizard} from "../../scripts/apps/wizard/finish-orchestrator.mjs";
+import {finishWizard as finishWithConfirmation} from "../../scripts/apps/wizard/finish-orchestrator.mjs";
 import {MANTIS_ORIGIN, NUKENIN_ORIGIN} from "../../scripts/apps/wizard/village-choices.mjs";
+
+function finishWizard(actor, state) {
+  return finishWithConfirmation(actor, state, { confirmRemoval: async () => true });
+}
+
+it("does not write or delete when a legacy biography migration is declined", async () => {
+  const actor = makeActor({ system: { details: { biography: { value: "<!-- 20Q:START -->old<!-- 20Q:END -->" } } } });
+  await expect(finishWithConfirmation(actor, validState())).resolves.toBe(false);
+  expect(actor.update).not.toHaveBeenCalled();
+  expect(actor.createEmbeddedDocuments).not.toHaveBeenCalled();
+  expect(actor.deleteEmbeddedDocuments).not.toHaveBeenCalled();
+});
 
 function makeActor(overrides = {}) {
   return {
@@ -584,7 +596,7 @@ describe("re-answer replaces, never stacks", () => {
     // Exactly ONE new outsider created (not stacked)
     expect(outsiderCreates).toHaveLength(1);
     // The new outsider has the new class skill
-    expect(outsiderCreates[0].system?.classSkills?.ste).toBe(true);
+    expect(outsiderCreates[0].system?.classSkills).toEqual(["stealth"]);
   });
 
   // ── Test 5: Clear optional question ──────────────────────────────────────

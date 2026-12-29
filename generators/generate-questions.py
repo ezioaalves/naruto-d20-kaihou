@@ -103,7 +103,7 @@ def generate_one(yaml_path: Path, mapping_path: Path) -> dict[str, Any]:
         "subType": "trait",
         "description": {"value": description_html},
         "tags": vault.get("tags", []),
-        "changes": parts["changes"],
+        "changes": {c["_id"]: c for c in parts["changes"]},
     }
     if parts["flags"]:
         system["flags"] = {"dictionary": parts["flags"]}

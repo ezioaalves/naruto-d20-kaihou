@@ -12,11 +12,11 @@
       "Village",
       "20 Perguntas Q1"
     ],
-    "classSkills": {
-      "kre": true,
-      "lin": true
-    },
-    "changes": [],
+    "classSkills": [
+      "knowledge.religion",
+      "linguistics"
+    ],
+    "changes": {},
     "flags": {
       "dictionary": {
         "actionPoints": 1

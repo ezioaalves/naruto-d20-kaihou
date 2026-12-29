@@ -12,16 +12,16 @@
       "Occupation",
       "Community Compendium"
     ],
-    "classSkills": {},
-    "changes": [
-      {
+    "classSkills": [],
+    "changes": {
+      "0b90ba58": {
         "_id": "0b90ba58",
         "formula": "1",
         "target": "bonusFeats",
         "operator": "add",
         "priority": 0
       }
-    ],
+    },
     "links": {
       "supplements": []
     }
@@ -40,7 +40,7 @@
           {
             "label": "Balance",
             "slug": "acrobatics",
-            "key": "acr"
+            "key": "acrobatics"
           },
           {
             "label": "Chakra Control",
@@ -50,7 +50,7 @@
           {
             "label": "Climb",
             "slug": "climb",
-            "key": "clm"
+            "key": "climb"
           },
           {
             "label": "Genjutsu",
@@ -60,27 +60,27 @@
           {
             "label": "Handle Animal",
             "slug": "handle-animal",
-            "key": "han"
+            "key": "handleAnimal"
           },
           {
             "label": "Intimidate",
             "slug": "intimidate",
-            "key": "int"
+            "key": "intimidate"
           },
           {
             "label": "Knowledge (earth and life sciences)",
             "slug": "knowledge-nature",
-            "key": "kna"
+            "key": "knowledge.nature"
           },
           {
             "label": "Knowledge (Ninja Lore)",
             "slug": "knowledge-ninja-lore",
-            "key": "lor"
+            "key": "lore"
           },
           {
             "label": "Listen",
             "slug": "perception",
-            "key": "per"
+            "key": "perception"
           },
           {
             "label": "Ninjutsu",
@@ -90,12 +90,12 @@
           {
             "label": "Sense Motive",
             "slug": "sense-motive",
-            "key": "sen"
+            "key": "senseMotive"
           },
           {
             "label": "Survival",
             "slug": "survival",
-            "key": "sur"
+            "key": "survival"
           },
           {
             "label": "Taijutsu",

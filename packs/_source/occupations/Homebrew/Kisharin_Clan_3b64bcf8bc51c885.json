@@ -12,16 +12,16 @@
       "Occupation",
       "Homebrew"
     ],
-    "classSkills": {},
-    "changes": [
-      {
+    "classSkills": [],
+    "changes": {
+      "0b90ba58": {
         "_id": "0b90ba58",
         "formula": "1",
         "target": "bonusFeats",
         "operator": "add",
         "priority": 0
       }
-    ],
+    },
     "links": {
       "supplements": []
     }
@@ -40,7 +40,7 @@
           {
             "label": "Craft (mechanical)",
             "slug": "craft-mechanics",
-            "key": "crf"
+            "key": "craft"
           },
           {
             "label": "Ninjutsu",
@@ -50,12 +50,12 @@
           {
             "label": "Sleight of Hand",
             "slug": "sleight-of-hand",
-            "key": "slt"
+            "key": "sleightOfHand"
           },
           {
             "label": "Spot",
             "slug": "perception",
-            "key": "per"
+            "key": "perception"
           },
           {
             "label": "Taijutsu",

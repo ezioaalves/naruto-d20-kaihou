@@ -14,14 +14,10 @@ const TARGET_CLASS = "naruto-zen-target";
 const SETTING_KEY = "themeEnabled";
 
 const TARGET_SELECTORS = [
-  ".window-app.sheet",
-  ".window-app.dialog",
-  ".window-app.compendium",
-  ".window-app.filepicker",
-  ".window-app.technique",
-  ".window-app.compendium-browser",
-  // v13 Journal Entry sheet renders as ApplicationV2 `.application.journal-entry.sheet`
-  // (no `.window-app`). Tag it so the journal structural partial applies.
+  ".application.sheet",
+  ".application.dialog",
+  ".application.compendium",
+  ".application.filepicker",
   ".application.journal-entry",
   ".journal-entry.sheet",
 ];
@@ -106,14 +102,10 @@ Hooks.once("ready", () => {
 
 // ─── Render hooks (tag tracked surfaces) ──────────────────────────────
 
-Hooks.on("renderApplication", (_app, html) => {
-  if (shouldTagApp(html)) tagElement(html);
-});
-
 Hooks.on("renderApplicationV2", (_app, html) => {
   if (shouldTagApp(html)) tagElement(html);
 });
 
-Hooks.on("renderChatMessage", (_msg, html) => {
+Hooks.on("renderChatMessageHTML", (_msg, html) => {
   tagElement(html);
 });

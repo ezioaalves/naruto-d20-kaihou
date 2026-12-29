@@ -12,16 +12,16 @@
       "Occupation",
       "Homebrew"
     ],
-    "classSkills": {},
-    "changes": [
-      {
+    "classSkills": [],
+    "changes": {
+      "0b90ba58": {
         "_id": "0b90ba58",
         "formula": "1",
         "target": "bonusFeats",
         "operator": "add",
         "priority": 0
       }
-    ],
+    },
     "links": {
       "supplements": []
     }
@@ -50,22 +50,22 @@
           {
             "label": "Intimidate",
             "slug": "intimidate",
-            "key": "int"
+            "key": "intimidate"
           },
           {
             "label": "Knowledge (civics)",
             "slug": "knowledge-nobility",
-            "key": "kno"
+            "key": "knowledge.nobility"
           },
           {
             "label": "Knowledge (ninja lore)",
             "slug": "knowledge-ninja-lore",
-            "key": "lor"
+            "key": "lore"
           },
           {
             "label": "Knowledge (tactics)",
             "slug": "knowledge-arcana",
-            "key": "kar"
+            "key": "knowledge.arcana"
           },
           {
             "label": "Ninjutsu",

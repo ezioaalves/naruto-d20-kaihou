@@ -83,13 +83,15 @@ def validate_trait_item(data: dict, filename: str) -> tuple[bool, list[str]]:
     elif system["subType"] != "trait":
         errors.append(f"system.subType must be 'trait', got '{system['subType']}'")
 
-    # Validate system.changes (required, must be list)
-    if "changes" not in system:
-        errors.append("missing required field: system.changes")
-    elif not isinstance(system["changes"], list):
-        errors.append(
-            f"system.changes must be array, got {type(system['changes']).__name__}"
-        )
+    changes = system.get("changes")
+    if not isinstance(changes, dict):
+        errors.append("system.changes must be an object keyed by change ID")
+    else:
+        for key, change in changes.items():
+            if not key or not isinstance(change, dict) or change.get("_id") != key:
+                errors.append(f"invalid system.changes entry: {key}")
+            elif change.get("target") not in {"fort", "ref", "will", "mhp", "init", "damage", "bonusFeats"}:
+                errors.append(f"unexpected change target: {change.get('target')}")
 
     # Validate system.description (required)
     if "description" not in system:
@@ -109,22 +111,11 @@ def validate_trait_item(data: dict, filename: str) -> tuple[bool, list[str]]:
                 f"got {type(desc['value']).__name__}"
             )
 
-    # Validate system.classSkills (optional, but if present must be dict)
-    if "classSkills" in system:
-        class_skills = system["classSkills"]
-        if not isinstance(class_skills, dict):
-            errors.append(
-                f"system.classSkills must be object or absent, "
-                f"got {type(class_skills).__name__}"
-            )
-        else:
-            # Each key should be a 3-letter skill code, each value should be boolean
-            for code, enabled in class_skills.items():
-                if not isinstance(enabled, bool):
-                    errors.append(
-                        f"system.classSkills.{code} must be boolean, "
-                        f"got {type(enabled).__name__}"
-                    )
+    skills = system.get("classSkills", [])
+    if not isinstance(skills, list) or not all(isinstance(k, str) and k for k in skills):
+        errors.append("system.classSkills must be an array of skill IDs")
+    elif len(set(skills)) != len(skills):
+        errors.append("duplicate class skill")
 
     return (len(errors) == 0, errors)
 

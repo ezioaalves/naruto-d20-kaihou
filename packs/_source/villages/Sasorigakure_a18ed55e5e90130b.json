@@ -12,11 +12,11 @@
       "Village",
       "20 Perguntas Q1"
     ],
-    "classSkills": {
-      "klo": true,
-      "blf": true
-    },
-    "changes": [],
+    "classSkills": [
+      "knowledge.local",
+      "bluff"
+    ],
+    "changes": {},
     "flags": {
       "dictionary": {
         "reputation": 1

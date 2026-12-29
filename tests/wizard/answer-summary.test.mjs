@@ -6,6 +6,20 @@ function markedItem(_id, markerKey, name) {
 }
 
 describe("buildAnswerRows", () => {
+  it("reads a large inventory once and keeps the first matching marker", () => {
+    let scans = 0;
+    const items = {
+      *[Symbol.iterator]() {
+        scans++;
+        for (let i = 0; i < 250; i++) yield {};
+        yield markedItem("a", "q9Level1Feat", "Dodge");
+        yield markedItem("b", "q9Level1Feat", "Mobility");
+      },
+    };
+    expect(buildAnswerRows({ items })[0].mechanical).toBe("Dodge");
+    expect(scans).toBe(1);
+  });
+
   it("returns empty array for an untouched actor", () => {
     expect(buildAnswerRows({ items: [], flags: {}, system: {} })).toEqual([]);
   });

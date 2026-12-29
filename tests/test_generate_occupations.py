@@ -46,10 +46,10 @@ def test_parse_occupation_extracts_choices_and_source():
 def test_old_skill_names_translate_to_current_actor_keys():
     occupation = _fixture_occupation()
     options = {option["label"]: option["key"] for option in occupation["class_skill_options"]}
-    assert options["Balance"] == "acr"
-    assert options["Gather Information"] == "dip"
-    assert options["Knowledge (tactics)"] == "kar"
-    assert options["Treat Injury"] == "hea"
+    assert options["Balance"] == "acrobatics"
+    assert options["Gather Information"] == "diplomacy"
+    assert options["Knowledge (tactics)"] == "knowledge.arcana"
+    assert options["Treat Injury"] == "heal"
 
 
 def test_fixed_class_skill_and_select_any_of_count_are_parsed():
@@ -60,16 +60,16 @@ def test_fixed_class_skill_and_select_any_of_count_are_parsed():
     )
     fixed = generate_occupations._parse_fixed_skill_options(block, mapper)
     count, options, _raw = generate_occupations._parse_skill_options(block, mapper)
-    assert fixed == [{"label": "Perform (dance)", "slug": "perform", "key": "prf"}]
+    assert fixed == [{"label": "Perform (dance)", "slug": "perform", "key": "perform"}]
     assert count == 2
-    assert [option["key"] for option in options] == ["acr", "tai"]
+    assert [option["key"] for option in options] == ["acrobatics", "tai"]
 
 
 def test_generate_one_uses_trait_item_shape_without_preselecting_all_skills():
     data = generate_occupations.generate_one(_fixture_occupation())
     assert data["type"] == "feat"
     assert data["system"]["subType"] == "trait"
-    assert data["system"]["classSkills"] == {}
+    assert data["system"]["classSkills"] == []
     assert data["system"]["links"]["supplements"] == []
     assert data["img"].startswith("modules/naruto-d20-kaihou/assets/theme/icons/")
 
@@ -78,9 +78,11 @@ def test_grants_bonus_feat_change_when_feat_options_present():
     data = generate_occupations.generate_one(_fixture_occupation())
     changes = data["system"]["changes"]
     assert len(changes) == 1
-    assert changes[0]["target"] == "bonusFeats"
-    assert changes[0]["operator"] == "add"
-    assert changes[0]["formula"] == "1"
+    change, = changes.values()
+    assert changes[change["_id"]] == change
+    assert change["target"] == "bonusFeats"
+    assert change["operator"] == "add"
+    assert change["formula"] == "1"
 
 
 def test_description_notes_source():

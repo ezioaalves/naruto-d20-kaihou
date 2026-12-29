@@ -12,16 +12,16 @@
       "Occupation",
       "Community Compendium"
     ],
-    "classSkills": {},
-    "changes": [
-      {
+    "classSkills": [],
+    "changes": {
+      "0b90ba58": {
         "_id": "0b90ba58",
         "formula": "1",
         "target": "bonusFeats",
         "operator": "add",
         "priority": 0
       }
-    ],
+    },
     "links": {
       "supplements": []
     }
@@ -40,12 +40,12 @@
           {
             "label": "Balance",
             "slug": "acrobatics",
-            "key": "acr"
+            "key": "acrobatics"
           },
           {
             "label": "Climb",
             "slug": "climb",
-            "key": "clm"
+            "key": "climb"
           },
           {
             "label": "Chakra Control",
@@ -55,22 +55,22 @@
           {
             "label": "Craft (Mechanical)",
             "slug": "craft-mechanics",
-            "key": "crf"
+            "key": "craft"
           },
           {
             "label": "Hide",
             "slug": "stealth",
-            "key": "ste"
+            "key": "stealth"
           },
           {
             "label": "Knowledge (ninja lore)",
             "slug": "knowledge-ninja-lore",
-            "key": "lor"
+            "key": "lore"
           },
           {
             "label": "Listen",
             "slug": "perception",
-            "key": "per"
+            "key": "perception"
           },
           {
             "label": "Ninjutsu",
@@ -80,12 +80,12 @@
           {
             "label": "Sleight of Hand",
             "slug": "sleight-of-hand",
-            "key": "slt"
+            "key": "sleightOfHand"
           },
           {
             "label": "Survival",
             "slug": "survival",
-            "key": "sur"
+            "key": "survival"
           }
         ],
         "featSelectCount": 1,
