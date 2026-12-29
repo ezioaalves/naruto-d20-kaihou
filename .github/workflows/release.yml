@@ -84,7 +84,6 @@ jobs:
             styles \
             templates \
             lang \
-            data \
             packs \
             assets \
             README.md \
